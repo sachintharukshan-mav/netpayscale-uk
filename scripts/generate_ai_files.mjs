@@ -35,9 +35,9 @@ const SITE = {
   shortName: "NetPayScale UK",
   url: "https://netpayscale.uk",
   description:
-    "Official 2026/27 UK NHS Salary & Pension Calculator for 1.3M+ Agenda for Change healthcare staff. Computes net take-home pay, 3.3% AfC pay steps, London Weighting (HCAS), NHS 2015 CARE Pension tiers, Section 2 unsocial hours, Maternity Pay (OMP/SMP), Sick Pay, and Annual Leave.",
-  contact: "editorial@netpayscale.uk",
-  updated: "2026-11-10",
+    "Independent 2026/27 UK NHS Salary & Pension Calculator for 1.3M+ Agenda for Change healthcare staff. Computes net take-home pay, 3.3% AfC pay steps, London Weighting (HCAS), NHS 2015 CARE Pension tiers, Employer On-Costs, Section 2 unsocial hours, Maternity Pay (OMP/SMP), Sick Pay, and Annual Leave.",
+  contact: "contact@netpayscale.uk",
+  updated: "2026-12-06",
 };
 
 function fmtGBP(val) {
@@ -83,7 +83,7 @@ function calculateNet(annualBase, opts = {}) {
   const proRataBase = annualBase * fte;
   const hcas = calculateHcas(annualBase, hcasRegion, fte);
   const hourly = annualBase / 1955.357;
-  const nightMult = bandSlug === "band-2" || bandSlug === "band-3" ? 0.44 : 0.30;
+  const nightMult = bandSlug === "band-2" ? 0.41 : bandSlug === "band-3" ? 0.35 : 0.30;
   const unsocialAnnual = nightHoursPerWeek * 52.143 * hourly * nightMult;
 
   const grossTotal = proRataBase + hcas + unsocialAnnual;
@@ -108,9 +108,9 @@ function calculateNet(annualBase, opts = {}) {
     tax = b1 * 0.2 + b2 * 0.4 + b3 * 0.45;
   } else {
     const sBands = [
-      { width: 2306, rate: 0.19 },
-      { width: 11685, rate: 0.20 },
-      { width: 17101, rate: 0.21 },
+      { width: 3967, rate: 0.19 },
+      { width: 12989, rate: 0.20 },
+      { width: 14136, rate: 0.21 },
       { width: 31338, rate: 0.42 },
       { width: 50140, rate: 0.45 },
       { width: Infinity, rate: 0.48 },
@@ -171,7 +171,7 @@ function renderHomeMd() {
     })
     .join("\n");
 
-  return `# ${SITE.name} — 2026/27 Official Agenda for Change Take-Home Pay Reference
+  return `# ${SITE.name} — 2026/27 Independent Agenda for Change Take-Home Pay Reference
 
 > ${SITE.description}
 
@@ -280,7 +280,7 @@ function renderSickPayMd() {
     .map((b) => {
       const sal = b.points[0].annualSalary;
       const fullPay = calculateNet(sal, { bandSlug: b.slug });
-      const cappedGross = Math.min(sal, sal * 0.5 + 118.75 * 52.143);
+      const cappedGross = Math.min(sal, sal * 0.5 + 123.25 * 52.143);
       const halfCalc = calculateNet(cappedGross, { bandSlug: b.slug });
       return `| ${b.band} Entry (${fmtGBP(sal)}) | ${fmtGBP(fullPay.netMonthly)}/mo | ${fmtGBP(halfCalc.netMonthly)}/mo | -${fmtGBP(fullPay.netMonthly - halfCalc.netMonthly)}/mo |`;
     })
@@ -304,9 +304,9 @@ Last updated: ${SITE.updated}
 | After 5 years completed service | **6 months** | **6 months** | 12 months |
 
 ## Statutory Sick Pay (SSP) Integration Rules (2026/27)
-- **2026/27 Statutory Sick Pay (SSP) Rate:** **£118.75 per week** (~£514.58/month), payable for up to 28 weeks.
+- **2026/27 Statutory Sick Pay (SSP) Rate:** **£123.25 per week** (~£534.08/month) or 80% of average weekly earnings if lower, payable from Day 1 for up to 28 weeks with no Lower Earnings Limit.
 - **Full Pay Phase:** 100% of normal basic salary + HCAS + regularly scheduled unsocial hours enhancements (inclusive of SSP).
-- **Half Pay Phase:** 50% of normal salary **plus** £118.75/wk SSP, capped so that total gross pay does not exceed 100% normal full pay.
+- **Half Pay Phase:** 50% of normal salary **plus** £123.25/wk SSP, capped so that total gross pay does not exceed 100% normal full pay.
 
 ## 2026/27 Full Pay vs. Half Pay + SSP Monthly Net Take-Home by Band
 
@@ -326,7 +326,7 @@ function renderMaternityMd() {
     .map((b) => {
       const sal = b.points[0].annualSalary;
       const wkGross = sal / 52.143;
-      const smp = 187.18;
+      const smp = 194.32;
       const wk1_8 = wkGross * 8;
       const wk9_26 = Math.min(wkGross, wkGross * 0.5 + smp) * 18;
       const wk27_39 = Math.min(wkGross * 0.9, smp) * 13;
@@ -337,9 +337,9 @@ function renderMaternityMd() {
     })
     .join("\n");
 
-  return `# NHS Maternity Pay Calculator 2026/27 — Section 15 OMP & SMP 52-Week Breakdown
+  return `# NHS Maternity Pay Calculator 2026/27 — Section 15 OMP, SMP & 2 Jobs Breakdown
 
-> Calculate your 2026/27 NHS Occupational Maternity Pay (OMP), Statutory Maternity Pay (SMP £187.18/wk), Equal Monthly Spread option, and Holiday Accrual across all 52 weeks.
+> Calculate your 2026/27 NHS Occupational Maternity Pay (OMP), Statutory Maternity Pay (SMP £194.32/wk, LEL £129/wk), dual-contract 2-job SMP rules, Equal Monthly Spread option, and Holiday Accrual across all 52 weeks.
 
 Canonical: ${SITE.url}/maternity-pay-calculator/
 Last updated: ${SITE.updated}
@@ -348,8 +348,8 @@ Last updated: ${SITE.updated}
 To qualify for NHS Occupational Maternity Pay (Section 15), you must have **12 months of continuous NHS service** by the beginning of the 11th week before your Expected Week of Childbirth (EWC) and commit to returning to NHS employment for at least 3 months:
 
 1. **Weeks 1 to 8 (8 Weeks):** **100% Full Pay** (inclusive of SMP).
-2. **Weeks 9 to 26 (18 Weeks):** **50% Half Pay + Statutory Maternity Pay (£187.18/week)**, capped at 100% normal full pay.
-3. **Weeks 27 to 39 (13 Weeks):** **Statutory Maternity Pay (£187.18/week)** (or 90% of average weekly earnings if lower).
+2. **Weeks 9 to 26 (18 Weeks):** **50% Half Pay + Statutory Maternity Pay (£194.32/week)**, capped at 100% normal full pay.
+3. **Weeks 27 to 39 (13 Weeks):** **Statutory Maternity Pay (£194.32/week = £842.05/calendar month)** (or 90% of average weekly earnings if lower).
 4. **Weeks 40 to 52 (13 Weeks):** **Unpaid Maternity Leave** (many staff use accrued annual leave + 8 bank holidays to bridge this phase on 100% full pay).
 
 ## 2026/27 Total 52-Week Maternity Pay & Equal Monthly Spread by Band
@@ -403,8 +403,8 @@ function renderBankShiftMd() {
     .map((b) => {
       const sal = b.points[0].annualSalary;
       const baseHr = +(sal / 1955.357).toFixed(2);
-      const nightMult = b.slug === "band-2" || b.slug === "band-3" ? 1.44 : 1.30;
-      const sunMult = b.slug === "band-2" || b.slug === "band-3" ? 1.88 : 1.60;
+      const nightMult = b.slug === "band-2" ? 1.41 : b.slug === "band-3" ? 1.35 : 1.30;
+      const sunMult = b.slug === "band-2" ? 1.83 : b.slug === "band-3" ? 1.69 : 1.60;
       const nightHr = (baseHr * nightMult).toFixed(2);
       const sunHr = (baseHr * sunMult).toFixed(2);
       const wtdDayShift = (baseHr * 11.5 * 1.1207).toFixed(2);
@@ -424,7 +424,8 @@ Last updated: ${SITE.updated}
 
 | Pay Band Group | Standard Day | Nights (8pm–6am) & Saturdays | Sundays & Public Bank Holidays | Overtime (>37.5h/wk, Bands 2–7) | Bank Shift WTD Holiday Uplift |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Band 2 & Band 3** | 1.00x (Plain Time) | **1.44x (+44%)** | **1.88x (+88%)** | **1.50x (Time-and-a-half)** | +12.07% rolled-up |
+| **Band 2** | 1.00x (Plain Time) | **1.41x (+41%)** | **1.83x (+83%)** | **1.50x (Time-and-a-half)** | +12.07% rolled-up |
+| **Band 3** | 1.00x (Plain Time) | **1.35x (+35%)** | **1.69x (+69%)** | **1.50x (Time-and-a-half)** | +12.07% rolled-up |
 | **Bands 4 to 9** | 1.00x (Plain Time) | **1.30x (+30%)** | **1.60x (+60%)** | **1.50x (Bands 4–7)** | +12.07% rolled-up |
 
 ## 2026/27 Hourly Bank Rates & 11.5-Hour Paid Long Shift Gross Earnings (Including +12.07% WTD)
@@ -477,7 +478,7 @@ function renderBandMd(bandObj) {
 
   return `# NHS ${bName} Salary 2026/27 — Pay Scale Steps, Hourly Rate & Monthly Net Take-Home
 
-> Official 2026/27 NHS Agenda for Change ${bName} (${roleSummary}) salary breakdown: ${fmtGBP(entry.annualSalary)} to ${fmtGBP(top.annualSalary)} gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
+> Independent 2026/27 NHS Agenda for Change ${bName} (${roleSummary}) salary breakdown: ${fmtGBP(entry.annualSalary)} to ${fmtGBP(top.annualSalary)} gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
 
 Canonical: ${SITE.url}/bands/${slug}/
 Last updated: ${SITE.updated}
@@ -675,7 +676,7 @@ Last updated: ${SITE.updated}
 function renderEmbedMd() {
   return `# Embed Free NHS Salary & Pension Calculator Widget (2026/27)
 
-> Official embed instructions and code generator for nursing blogs, NHS Trust intranets, unions, and healthcare recruitment agencies. Add an interactive Agenda for Change take-home pay calculator to your website.
+> Embed instructions and code generator for nursing blogs, NHS Trust intranets, unions, and healthcare recruitment agencies. Add an interactive Agenda for Change take-home pay calculator to your website.
 
 Canonical: ${SITE.url}/embed/
 Last updated: ${SITE.updated}
@@ -705,7 +706,7 @@ Customize the embed widget URL with query parameters:
 - **region**: Set default London weighting (\`?region=inner\`, \`?region=outer\`, \`?region=fringe\`, \`?region=standard\`).
 
 ## 3. Features
-- Official 2026/27 Agenda for Change (+3.3%) pay points
+- Confirmed 2026/27 Agenda for Change (+3.3%) pay points
 - Real-time take-home pay, HMRC PAYE tax, Class 1 NI, and 2015 CARE Pension tiers (5.2% to 12.5%)
 - London Weighting (HCAS) support up to +£8,746/yr
 - Zero external tracking or advertising scripts; sub-50ms Cloudflare edge delivery
@@ -720,18 +721,19 @@ Customize the embed widget URL with query parameters:
 function renderUnsocialHoursMd() {
   return `# NHS Unsocial Hours & Night Shift Pay Calculator 2026/27 (Agenda for Change Section 2)
 
-> Official NHS Section 2 unsocial hours guidance, night shift enhancements (+30% / +44%), Saturday uplifts, and Sunday/Bank Holiday double-time equivalents (+60% / +88%) across Bands 2 to 9.
+> Independent NHS Section 2 Table 2 unsocial hours guidance, night shift enhancements (+41% Band 2, +35% Band 3, +30% Bands 4–9), Saturday uplifts, and Sunday/Bank Holiday enhancements (+83% Band 2, +69% Band 3, +60% Bands 4–9) across Bands 2 to 9.
 
 Canonical: ${SITE.url}/unsocial-hours-calculator/
 Last updated: ${SITE.updated}
 
-## 1. Agenda for Change Section 2 Statutory Terms
+## 1. Agenda for Change Section 2 Table 2 Statutory Terms
 
 Under NHS Agenda for Change Terms and Conditions of Service (Section 2: Maintaining round the clock services):
 
 | Pay Band Group | Weekday Nights (20:00 – 06:00) | Saturdays (Midnight to Midnight) | Sundays & Public Holidays |
 | :--- | :--- | :--- | :--- |
-| **Bands 1, 2 & 3** (HCAs & Support Staff) | Plain Time + 44% (1.44x) | Plain Time + 44% (1.44x) | Plain Time + 88% (1.88x) |
+| **Band 2** (HCAs & Support Staff) | Plain Time + 41% (1.41x) | Plain Time + 41% (1.41x) | Plain Time + 83% (1.83x) |
+| **Band 3** (Senior HCAs & ECAs) | Plain Time + 35% (1.35x) | Plain Time + 35% (1.35x) | Plain Time + 69% (1.69x) |
 | **Bands 4 to 9** (Nurses, Midwives, AHPs, Leaders) | Plain Time + 30% (1.30x) | Plain Time + 30% (1.30x) | Plain Time + 60% (1.60x) |
 
 ## 2. Band 5 Staff Nurse Hourly Rates (2026/27 Entry Point)
@@ -758,7 +760,7 @@ Under NHS Agenda for Change Terms and Conditions of Service (Section 2: Maintain
 function renderAgencyVsBankMd() {
   return `# NHS Bank vs. Agency vs. Substantive Pay Calculator 2026/27 — Inside IR35 Umbrella vs. +12.07% WTR Holiday Pay
 
-> Compare exact net take-home pay and hidden costs between Permanent NHS Substantive contracts, Trust Staff Bank (+12.07% WTR holiday pay uplift), and Agency Nursing Inside IR35 (after 13.8% Employer NI, 0.5% Apprenticeship Levy, and umbrella fees).
+> Compare exact net take-home pay and hidden costs between Permanent NHS Substantive contracts, Trust Staff Bank (+12.07% WTR holiday pay uplift), and Agency Nursing Inside IR35 (after 15% Employer NI above £5,000/yr, 0.5% Apprenticeship Levy, and umbrella fees).
 
 Canonical: ${SITE.url}/agency-vs-bank-calculator/
 Last updated: ${SITE.updated}
@@ -766,7 +768,7 @@ Last updated: ${SITE.updated}
 ---
 
 ## Quick Answer (NHS Bank vs. Agency Nursing)
-Under UK Agenda for Change rules, an **NHS Staff Bank** shift includes a statutory **+12.07% Working Time Regulations (WTR) holiday pay uplift** with zero middleman deductions and access to the 2015 CARE pension (+23.78% employer deposit). Conversely, **Agency nursing inside IR35** requires the worker to pay **Employer NI (13.8%)**, **Apprenticeship Levy (0.5%)**, and weekly umbrella fees (£20–£30/wk) from their headline rate, eroding **35% to 45%** of the advertised pay.
+Under UK Agenda for Change rules, an **NHS Staff Bank** shift includes a statutory **+12.07% Working Time Regulations (WTR) holiday pay uplift** with zero middleman deductions and access to the 2015 CARE pension (+23.78% employer deposit). Conversely, **Agency nursing inside IR35** requires the worker to pay **Employer NI (15% above £96/wk)**, **Apprenticeship Levy (0.5%)**, and weekly umbrella fees (£20–£30/wk) from their headline rate, eroding **35% to 45%** of the advertised pay.
 
 ---
 
@@ -776,11 +778,11 @@ Under UK Agenda for Change rules, an **NHS Staff Bank** shift includes a statuto
 | :--- | :--- | :--- | :--- |
 | **Contractual Security** | Guaranteed permanent contracted hours | Zero-hours flexibility | Zero-hours (vulnerable to shift cancellations) |
 | **Holiday Pay Accrual** | 27–33 days + 8 Bank Holidays paid | **+12.07% WTR uplift** paid on every hour | Rolled-up from headline rate (no extra funding) |
-| **Employer NI (13.8%)** | Paid by NHS Trust (zero worker deduction) | Paid by NHS Trust (zero worker deduction) | **Deducted from worker assignment rate** |
+| **Employer NI (15% >£5,000/yr)** | Paid by NHS Trust (zero worker deduction) | Paid by NHS Trust (zero worker deduction) | **Deducted from worker assignment rate** |
 | **Apprenticeship Levy (0.5%)** | Paid by NHS Trust | Paid by NHS Trust | **Deducted from worker assignment rate** |
 | **Umbrella Margin** | £0 / None | £0 / None | **−£20 to −£30 per week (−£100/mo)** |
 | **NHS 2015 CARE Pension** | Automatic (1/54th pot + 23.78% employer) | Opt-in available (Trust contributes) | Zero NHS pension (usually basic 3% NEST) |
-| **Occupational Sick Pay** | Up to 6 months full + 6 months half pay | Statutory Sick Pay only | Statutory Sick Pay only (£118.75/wk) |
+| **Occupational Sick Pay** | Up to 6 months full + 6 months half pay | Statutory Sick Pay only | Statutory Sick Pay only (£123.25/wk) |
 | **Death in Service Benefit** | 2x annual salary tax-free lump sum | Eligible if contributing to NHS pension | Zero life assurance coverage |
 
 ---
@@ -790,12 +792,9 @@ Under UK Agenda for Change rules, an **NHS Staff Bank** shift includes a statuto
 When an agency quotes an assignment rate of **£36.00/hour** for 37.5 hours/week (£1,350/wk gross):
 1. **Umbrella Margin:** −£25.00/wk
 2. **Apprenticeship Levy (0.5%):** −£6.75/wk
-3. **Employer Class 1 NI (13.8% on earnings >£175/wk):** −£162.15/wk
-4. **Worker Gross Taxable Pay:** £1,156.10/wk (£30.83/hr effective gross, losing −£5.17/hr before employee tax!)
-5. **Employee PAYE Tax (20%) + Employee NI (8%):** −£255.45/wk
-6. **Net Take-Home Cash in Bank:** **£900.65/wk** (£24.02/hr true net).
-
-Over **33% to 45%** of headline agency pay vanishes to employment taxes and umbrella fees.
+3. **Employer Class 1 NI (15% on earnings >£96/wk):** −£162.89/wk (solved algebraically so gross + Employer NI fits inside assignment rate)
+4. **Worker Gross Taxable Pay:** ~£1,155.36/wk (£30.81/hr effective gross, losing −£5.19/hr before employee tax!)
+5. **Employee PAYE Tax (20% / 40%) + Employee NI (8% / 2%):** deducted from taxable gross.
 
 ---
 
@@ -829,7 +828,7 @@ function renderTrustsMd() {
 
   return `# Top 50 NHS Trusts & Hospital Pay Directory 2026/27 (London Weighting HCAS)
 
-> Official directory of the 50 largest NHS Hospital Trusts and Health Boards in the UK: exact High Cost Area Supplement (HCAS) allowances, starting Band 5 gross and net monthly take-home pay, and hospital sites.
+> Independent directory of the 50 largest NHS Hospital Trusts and Health Boards in the UK: exact High Cost Area Supplement (HCAS) allowances, starting Band 5 gross and net monthly take-home pay, and hospital sites.
 
 Canonical: ${SITE.url}/trusts/
 Last updated: ${SITE.updated}
@@ -860,7 +859,7 @@ function renderTrustDetailMd(t) {
   const hospitals = t.majorHospitals.join(", ");
   return `# ${t.name} (${t.code}) - 2026/27 Salary Scales & Pay Bands
 
-> Official 2026/27 Agenda for Change salary and take-home pay tables for ${t.name} (${t.code}). Includes ${t.hcasRate}, starting Band 5 take-home pay, and hospital site allocations.
+> Independent 2026/27 Agenda for Change salary and take-home pay tables for ${t.name} (${t.code}). Includes ${t.hcasRate}, starting Band 5 take-home pay, and hospital site allocations.
 
 Canonical: ${SITE.url}/trusts/${t.id}/
 Last updated: ${SITE.updated}
@@ -902,7 +901,7 @@ function renderRolesMd() {
 
   return `# NHS Job Roles & Clinical Career Salary Directory 2026/27 (41 Careers)
 
-> Official 2026/27 NHS Agenda for Change salary, hourly rate, and net monthly take-home pay directory across 41 clinical, allied health, scientific, and leadership job titles (Bands 2 to 9).
+> Independent 2026/27 NHS Agenda for Change salary, hourly rate, and net monthly take-home pay directory across 41 clinical, allied health, scientific, and leadership job titles (Bands 2 to 9).
 
 Canonical: ${SITE.url}/roles/
 Last updated: ${SITE.updated}
@@ -929,9 +928,8 @@ function renderRoleDetailMd(r) {
   const outerEntry = calculateNet(entryPt.annualSalary, { bandSlug: r.bandSlug, hcasRegion: "outer" });
   const fringeEntry = calculateNet(entryPt.annualSalary, { bandSlug: r.bandSlug, hcasRegion: "fringe" });
   const scotEntry = calculateNet(entryPt.annualSalary, { bandSlug: r.bandSlug, scotland: true });
-  const isB23 = r.bandSlug === "band-2" || r.bandSlug === "band-3";
-  const nightRate = (entryPt.hourlyRate * (isB23 ? 1.44 : 1.30)).toFixed(2);
-  const sunRate = (entryPt.hourlyRate * (isB23 ? 1.88 : 1.60)).toFixed(2);
+  const nightRate = (entryPt.hourlyRate * (r.bandSlug === "band-2" ? 1.41 : r.bandSlug === "band-3" ? 1.35 : 1.30)).toFixed(2);
+  const sunRate = (entryPt.hourlyRate * (r.bandSlug === "band-2" ? 1.83 : r.bandSlug === "band-3" ? 1.69 : 1.60)).toFixed(2);
 
   const stepRows = r.points
     .map((pt) => {
@@ -942,7 +940,7 @@ function renderRoleDetailMd(r) {
 
   return `# NHS ${r.roleName} Salary 2026/27 (${r.band}) — Pay Scale, Hourly Rate & Take-Home Pay
 
-> Official 2026/27 NHS ${r.roleName} (${r.band}) salary UK: ${fmtGBP(entryPt.annualSalary)} to ${fmtGBP(topPt.annualSalary)} gross per year (£${entryPt.hourlyRate.toFixed(2)}/hr). Monthly net take-home pay is ${fmtGBP(entryCalc.netMonthly)}/mo at entry and ${fmtGBP(topCalc.netMonthly)}/mo at top step after PAYE tax, NI, and ${entryCalc.pensionRate}% CARE pension.
+> Independent 2026/27 NHS ${r.roleName} (${r.band}) salary UK: ${fmtGBP(entryPt.annualSalary)} to ${fmtGBP(topPt.annualSalary)} gross per year (£${entryPt.hourlyRate.toFixed(2)}/hr). Monthly net take-home pay is ${fmtGBP(entryCalc.netMonthly)}/mo at entry and ${fmtGBP(topCalc.netMonthly)}/mo at top step after PAYE tax, NI, and ${entryCalc.pensionRate}% CARE pension.
 
 Canonical: ${SITE.url}/roles/${r.roleSlug}/
 Last updated: ${SITE.updated}
@@ -981,14 +979,14 @@ function renderScotlandPayMd() {
 
   return `# NHS Scotland Pay Calculator 2026/27 — 35-Hour Week, S1257L Tax & Take-Home Pay
 
-> Official 2026/27 NHS Scotland Agenda for Change salary, 35.0-hour working week (1,825 hrs/yr), and Scottish 6-band Income Tax (S1257L: 19%–48%) calculator.
+> Independent 2026/27 NHS Scotland Agenda for Change salary, 35.0-hour working week (1,825 hrs/yr), and Scottish 6-band Income Tax (S1257L: 19%–48%) calculator.
 
 Canonical: ${SITE.url}/scotland-pay-calculator/
 Last updated: ${SITE.updated}
 
 ## 1. Key NHS Scotland 2026/27 Pay & Working Week Rules
 - **35.0-Hour Full-Time Working Week:** Full-time NHS Scotland staff work 35.0 hours/week (1,825 hours/year) vs 37.5 hours/week (1,955.36 hours/year) in NHS England—delivering a **+7.14% higher effective hourly rate** and **130.36 extra free hours per year**.
-- **Scottish Devolved Income Tax (S1257L):** Starter 19% (£12,571–£14,876), Basic 20% (£14,877–£26,561), Intermediate 21% (£26,562–£43,662), Higher 42% (£43,663–£75,000), Advanced 45% (£75,001–£125,140), Top 48% (>£125,140).
+- **Scottish Devolved Income Tax (S1257L, 2026/27):** Starter 19% (£12,571–£16,537), Basic 20% (£16,538–£29,526), Intermediate 21% (£29,527–£43,662), Higher 42% (£43,663–£75,000), Advanced 45% (£75,001–£125,140), Top 48% (>£125,140).
 
 ## 2. NHS Scotland vs. NHS England Entry Pay Comparison (Bands 2 to 9)
 
@@ -1032,9 +1030,8 @@ ${rows}
 function renderHourlyRateMd() {
   const rows = nhsData.bands
     .flatMap((b) => {
-      const isB23 = b.band === "Band 2" || b.band === "Band 3";
-      const nightM = isB23 ? 1.44 : 1.3;
-      const sunM = isB23 ? 1.88 : 1.6;
+      const nightM = b.band === "Band 2" ? 1.41 : b.band === "Band 3" ? 1.35 : 1.3;
+      const sunM = b.band === "Band 2" ? 1.83 : b.band === "Band 3" ? 1.69 : 1.6;
       return b.points.map((pt) => {
         return `| ${b.band} ${pt.step} | ${fmtGBP(pt.annualSalary)} | £${pt.hourlyRate.toFixed(2)}/hr | £${(pt.hourlyRate * nightM).toFixed(2)}/hr | £${(pt.hourlyRate * sunM).toFixed(2)}/hr | £${(pt.hourlyRate * 1.1207).toFixed(2)}/hr |`;
       });
@@ -1043,7 +1040,7 @@ function renderHourlyRateMd() {
 
   return `# NHS Hourly Pay Rates 2026/27 (Bands 2 to 9) — Basic, Night, Weekend, Overtime & Bank Chart
 
-> Complete 2026/27 NHS Agenda for Change hourly rate chart across all 25 spine points (Bands 2 to 9), comparing Basic (1.0x), Night/Saturday (+44%/+30%), Sunday/BH (+88%/+60%), and Bank (+12.07% WTR) hourly rates.
+> Complete 2026/27 NHS Agenda for Change hourly rate chart across all 25 spine points (Bands 2 to 9), comparing Basic (1.0x), Night/Saturday (+41%/+35%/+30%), Sunday/BH (+83%/+69%/+60%), and Bank (+12.07% WTR) hourly rates.
 
 Canonical: ${SITE.url}/hourly-rate-calculator/
 Last updated: ${SITE.updated}
@@ -1072,7 +1069,7 @@ function renderPayRise2027Md() {
 
   return `# NHS Pay Rise 2027/28 Calculator — 2.4% DHSC Proposal (19 Oct 2026) & Band 2–9 Net Take-Home
 
-> Official analysis and net take-home calculator for the 2027/28 NHS Agenda for Change pay round following the Department of Health and Social Care (DHSC) and NHS England joint written evidence to the NHS Pay Review Body (19 October 2026) proposing a 2.4% uplift.
+> Independent analysis and net take-home calculator for the 2027/28 NHS Agenda for Change pay round following the Department of Health and Social Care (DHSC) and NHS England joint written evidence to the NHS Pay Review Body (19 October 2026) proposing a 2.4% uplift.
 
 Canonical: ${SITE.url}/nhs-pay-rise-2027/
 Last updated: 2026-11-01
@@ -1100,9 +1097,9 @@ Canonical: ${SITE.url}/nhs-payslip-explained/
 Last updated: 2026-11-01
 
 ## 1. Most Searched NHS ESR Payslip Codes
-- **Night Duty EN / Unsocial EN (Section 2):** Weekday night enhancement (8pm–6am) paid at +44% (Bands 2–3) or +30% (Bands 4–9). Pensionable.
-- **Saturday EN (Section 2):** Saturday enhancement paid at +44% (Bands 2–3) or +30% (Bands 4–9). Pensionable.
-- **Sunday EN / Bank Hol EN (Section 2):** Sunday and Public Holiday enhancement paid at +88% (Bands 2–3) or +60% (Bands 4–9). Pensionable.
+- **Night Duty EN / Unsocial EN (Section 2 Table 2):** Weekday night enhancement (8pm–6am) paid at +41% (Band 2), +35% (Band 3), or +30% (Bands 4–9). Pensionable.
+- **Saturday EN (Section 2 Table 2):** Saturday enhancement paid at +41% (Band 2), +35% (Band 3), or +30% (Bands 4–9). Pensionable.
+- **Sunday EN / Bank Hol EN (Section 2 Table 2):** Sunday and Public Holiday enhancement paid at +83% (Band 2), +69% (Band 3), or +60% (Bands 4–9). Pensionable.
 - **AfC Absence (Section 13.9):** Pensionable holiday pay top-up paid automatically during annual leave based on your average regular unsocial hours enhancements.
 - **AfC Absence NP (Section 13.9):** Non-pensionable ('NP') holiday pay top-up calculated on regularly worked overtime.
 - **WTD Pay (+12.07%):** Working Time Directive rolled-up statutory holiday pay paid on NHS Staff Bank shifts.
@@ -1178,10 +1175,10 @@ function renderWalesPayMd() {
 
   return `# NHS Wales (GIG Cymru) Pay Calculator 2026/27 — 36.5-Hour Week, Band 2–9 Scales & Take-Home Pay
 
-> Official 2026/27 NHS Wales (GIG Cymru) Agenda for Change salary, 36.5-hour reduced working week (+2.74% higher hourly rate), and C1257L Welsh Income Tax take-home pay calculator across all 7 Welsh Health Boards.
+> Independent 2026/27 NHS Wales (GIG Cymru) Agenda for Change salary, 36.5-hour reduced working week (+2.74% higher hourly rate), and C1257L Welsh Income Tax take-home pay calculator across all 7 Welsh Health Boards.
 
 Canonical: ${SITE.url}/wales-pay-calculator/
-Last updated: 2026-11-03
+Last updated: ${SITE.updated}
 
 ## 1. Key NHS Wales (GIG Cymru) 2026/27 Pay & Working Week Rules
 - **2026/27 +3.3% Consolidated Pay Award:** Effective 1 April 2026 across all 7 Welsh Health Boards and 3 NHS Wales Trusts.
@@ -1193,6 +1190,46 @@ Last updated: 2026-11-03
 | Band | Entry Gross (Monthly Net) | Top Step Gross (Monthly Net) | Wales 36.5h Hourly Rate | England 37.5h Hourly Rate |
 | :--- | :--- | :--- | :--- | :--- |
 ${rows}
+`;
+}
+
+function renderOnCostsMd() {
+  const rows = nhsData.bands
+    .map((b) => {
+      const sal = b.points[0].annualSalary;
+      const empPen = Math.round(sal * 0.2378);
+      const empNi = Math.round(Math.max(0, sal - 5000) * 0.15);
+      const levy = Math.round(sal * 0.005);
+      const total = sal + empPen + empNi + levy;
+      const pct = (((total - sal) / sal) * 100).toFixed(1);
+      return `| ${b.band} Entry | ${fmtGBP(sal)} | ${fmtGBP(empPen)} (23.78%) | ${fmtGBP(empNi)} (15%) | ${fmtGBP(levy)} (0.5%) | **${fmtGBP(total)}** (+${pct}%) |`;
+    })
+    .join("\n");
+
+  return `# NHS Salary On-Costs Calculator 2026/27 — Employer NI (15%), Pension (23.78%) & NIHR Grant Costing
+
+> Calculate full 2026/27 UK NHS employer salary on-costs across Agenda for Change Bands 2–9: 23.78% England/Wales Employer Pension (14.38% local Trust + 9.4% central DHSC), 22.5% Scotland SPPA, 23.2% Northern Ireland HSC, 15% Employer Class 1 NI above £5,000, and 0.5% Apprenticeship Levy.
+
+Canonical: ${SITE.url}/nhs-on-costs-calculator/
+Last updated: ${SITE.updated}
+
+## 1. 2026/27 Statutory NHS Employer On-Cost Rates
+- **Employer Class 1 Secondary NIC:** **15.0%** on all earnings above **£5,000/year** (£96/week / £417/month Secondary Threshold).
+- **Employer NHS Pension (England & Wales):** **23.78%** total statutory rate (23.7% contribution + 0.08% admin levy; local NHS Trusts physically pay 14.38% while 9.4% is funded centrally by DHSC).
+- **Employer NHS Pension (Scotland SPPA):** **22.5%**.
+- **Employer NHS Pension (Northern Ireland HSC):** **23.2%**.
+- **Apprenticeship Levy:** **0.5%** for NHS Trusts and UK universities with annual pay bills exceeding £3 million.
+
+## 2. 2026/27 England Entry-Step NHS Salary On-Costs Matrix (Full Statutory Rate, No HCAS)
+
+| NHS Band | Basic Gross | Employer Pension (23.78%) | Employer NI (15% >£5k) | Apprenticeship Levy | Total Annual Employer Cost |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+${rows}
+
+## Related
+- [NHS Salary On-Costs Calculator (Interactive HTML + CSV Export)](${SITE.url}/nhs-on-costs-calculator/)
+- [NHS Take-Home Pay Calculator](${SITE.url}/)
+- [NHS Pension Calculator (2015 CARE Scheme)](${SITE.url}/pension-calculator/)
 `;
 }
 
@@ -1226,7 +1263,7 @@ const markdownRegistry = [
     fileOut: path.join(PUBLIC_DIR, "sick-pay-calculator.md"),
     title: "NHS Sick Pay & Half-Pay Calculator 2026/27 (Section 14)",
     description:
-      "NHS Occupational Sick Pay entitlements by years of service (1 to 6 months Full Pay + 2 to 6 months Half Pay) and Statutory Sick Pay (£118.75/wk).",
+      "NHS Occupational Sick Pay entitlements by years of service (1 to 6 months Full Pay + 2 to 6 months Half Pay) and Statutory Sick Pay (£123.25/wk).",
     category: "core",
     render: renderSickPayMd,
   },
@@ -1234,9 +1271,9 @@ const markdownRegistry = [
     route: "/maternity-pay-calculator/",
     mdPath: "/maternity-pay-calculator.md",
     fileOut: path.join(PUBLIC_DIR, "maternity-pay-calculator.md"),
-    title: "NHS Maternity Pay Calculator 2026/27 (OMP + SMP Section 15)",
+    title: "NHS Maternity Pay Calculator 2026/27 (OMP + SMP & 2 Jobs)",
     description:
-      "52-week NHS Occupational Maternity Pay timeline (8 wks 100%, 18 wks 50% + SMP £187.18/wk, 13 wks SMP, 13 wks unpaid), equal spread, and leave accrual.",
+      "52-week NHS Occupational Maternity Pay timeline (8 wks 100%, 18 wks 50% + SMP £194.32/wk, 13 wks SMP, 13 wks unpaid), dual-contract 2-job rules, equal spread, and leave accrual.",
     category: "core",
     render: renderMaternityMd,
   },
@@ -1256,7 +1293,7 @@ const markdownRegistry = [
     fileOut: path.join(PUBLIC_DIR, "bank-shift-calculator.md"),
     title: "NHS Bank Shift, Overtime & Section 2 Unsocial Hours Calculator 2026/27",
     description:
-      "Section 2 unsocial hours multipliers (+44%/+88% Bands 2–3, +30%/+60% Bands 4–9), 1.5x overtime, +12.07% WTD holiday uplift, and net shift pay.",
+      "Section 2 Table 2 unsocial hours multipliers (+41%/+83% Band 2, +35%/+69% Band 3, +30%/+60% Bands 4–9), 1.5x overtime, +12.07% WTD holiday uplift, and net shift pay.",
     category: "core",
     render: renderBankShiftMd,
   },
@@ -1316,7 +1353,7 @@ const markdownRegistry = [
     fileOut: path.join(PUBLIC_DIR, "unsocial-hours-calculator.md"),
     title: "NHS Unsocial Hours & Night Shift Pay Calculator 2026/27",
     description:
-      "Official Agenda for Change Section 2 unsocial hours calculator: weekday nights (+30%/+44%), Saturdays, and Sundays/Bank Holidays (+60%/+88%) gross and net take-home pay.",
+      "Independent Agenda for Change Section 2 Table 2 unsocial hours calculator: weekday nights (+41%/+35%/+30%), Saturdays, and Sundays/Bank Holidays (+83%/+69%/+60%) gross and net take-home pay.",
     category: "core",
     render: renderUnsocialHoursMd,
   },
@@ -1336,7 +1373,7 @@ const markdownRegistry = [
     fileOut: path.join(PUBLIC_DIR, "trusts.md"),
     title: "Top 50 NHS Trusts & Hospital Pay Directory 2026/27",
     description:
-      "Official directory of the 50 largest UK NHS Hospital Trusts, London Weighting (HCAS) zones, starting Band 5 gross and net pay, and hospital sites.",
+      "Independent directory of the 50 largest UK NHS Hospital Trusts, London Weighting (HCAS) zones, starting Band 5 gross and net pay, and hospital sites.",
     category: "core",
     render: renderTrustsMd,
   },
@@ -1346,7 +1383,7 @@ const markdownRegistry = [
     fileOut: path.join(PUBLIC_DIR, "roles.md"),
     title: "NHS Job Roles & Clinical Career Salary Directory 2026/27 (41 Careers)",
     description:
-      "Official directory of 41 NHS clinical, allied health, scientific, and leadership job roles (Bands 2 to 9) with starting and top gross and net monthly pay.",
+      "Independent directory of 41 NHS clinical, allied health, scientific, and leadership job roles (Bands 2 to 9) with starting and top gross and net monthly pay.",
     category: "core",
     render: renderRolesMd,
   },
@@ -1430,6 +1467,16 @@ const markdownRegistry = [
     category: "core",
     render: renderWalesPayMd,
   },
+  {
+    route: "/nhs-on-costs-calculator/",
+    mdPath: "/nhs-on-costs-calculator.md",
+    fileOut: path.join(PUBLIC_DIR, "nhs-on-costs-calculator.md"),
+    title: "NHS Salary On-Costs Calculator 2026/27 (Employer NI, Pension & NIHR Grants)",
+    description:
+      "2026/27 NHS employer salary on-costs calculator: 23.78% England/Wales pension (14.38% local / 9.4% central), 22.5% Scotland, 23.2% NI, 15% Employer NI (>£5k), and 0.5% Apprenticeship Levy.",
+    category: "core",
+    render: renderOnCostsMd,
+  },
   ...nhsData.bands.map((b) => {
     const slug = b.slug;
     const roleSummary = b.typicalRoles.slice(0, 2).join(", ");
@@ -1448,7 +1495,7 @@ const markdownRegistry = [
     mdPath: `/trusts/${t.id}.md`,
     fileOut: path.join(PUBLIC_DIR, "trusts", `${t.id}.md`),
     title: `${t.name} Salary 2026/27: Pay Bands & Monthly Take-Home`,
-    description: `Official 2026/27 Agenda for Change salary scale for ${t.name} (${t.code}). Starting Band 5 pay: £${t.band5StartingGross.toLocaleString("en-GB")}/yr (~£${t.band5StartingNetMonthly.toLocaleString("en-GB")}/mo net) with ${t.hcasRate}.`,
+    description: `Independent 2026/27 Agenda for Change salary scale for ${t.name} (${t.code}). Starting Band 5 pay: £${t.band5StartingGross.toLocaleString("en-GB")}/yr (~£${t.band5StartingNetMonthly.toLocaleString("en-GB")}/mo net) with ${t.hcasRate}.`,
     category: "trusts",
     render: () => renderTrustDetailMd(t),
   })),
@@ -1457,7 +1504,7 @@ const markdownRegistry = [
     mdPath: `/roles/${r.roleSlug}.md`,
     fileOut: path.join(PUBLIC_DIR, "roles", `${r.roleSlug}.md`),
     title: `NHS ${r.roleName} Salary 2026/27 (${r.band}): Pay Scale & Take-Home Pay`,
-    description: `Official 2026/27 NHS ${r.roleName} (${r.band}) salary (${fmtGBP(r.points[0].annualSalary)}–${fmtGBP(r.points[r.points.length - 1].annualSalary)}), hourly rates, London HCAS, and net monthly pay.`,
+    description: `Independent 2026/27 NHS ${r.roleName} (${r.band}) salary (${fmtGBP(r.points[0].annualSalary)}–${fmtGBP(r.points[r.points.length - 1].annualSalary)}), hourly rates, London HCAS, and net monthly pay.`,
     category: "roles",
     render: () => renderRoleDetailMd(r),
   })),
@@ -1481,7 +1528,7 @@ const catalogPayload = {
   url: SITE.url,
   updated: SITE.updated,
   totalMarkdownRoutes: markdownRegistry.length,
-  totalHtmlRoutes: 620,
+  totalHtmlRoutes: 130,
   routes: markdownRegistry.map((r) => ({
     htmlUrl: `${SITE.url}${r.route}`,
     markdownUrl: `${SITE.url}${r.mdPath}`,
@@ -1530,20 +1577,20 @@ ${bandLinks}
 ${trustLinks}
 - [Full Directory of 50 Verified NHS Trusts](${SITE.url}/trusts/): All major UK hospital trusts, health boards, and London weighting allowances.
 
-## Popular Role & Regional Salary Benchmarks (HTML)
-- [Band 5 Nurse Salary — Inner London](${SITE.url}/calculator/band-5-nurse-salary-inner-london/): £32,073 base + £6,415 HCAS = £38,488 gross (£2,367/mo net take-home)
-- [Band 6 Senior Paramedic Salary — Scotland](${SITE.url}/calculator/band-6-senior-paramedic-salary-scotland/): £38,619 to £46,580 gross under Scottish 6-band Income Tax
-- [Band 7 Clinical Manager Salary — Manchester](${SITE.url}/calculator/band-7-clinical-manager-salary-manchester/): £47,810 to £54,710 gross (£2,855 to £3,190/mo net take-home)
-- [Band 8a Matron Salary — Inner London](${SITE.url}/calculator/band-8a-matron-salary-inner-london/): £55,690 base + £8,746 HCAS = £64,436 gross
+## Popular NHS Role Pillars & Benchmarks (HTML)
+- [NHS Staff Nurse Salary (Band 5)](${SITE.url}/roles/nurse/): £32,073–£39,043 gross (£2,040–£2,381/mo net; Inner London £2,384/mo entry)
+- [NHS Advanced Clinical Practitioner / ACP Salary (Band 7)](${SITE.url}/roles/acp/): £49,387–£56,515 gross (£2,934–£3,309/mo net)
+- [NHS Paramedic Salary (Band 5/6)](${SITE.url}/roles/paramedic/): £32,073–£39,043 gross at Band 5, progressing to £39,959–£48,117 at Band 6
+- [NHS Matron Salary (Band 8a)](${SITE.url}/roles/matron/): £57,528–£64,750 gross (£3,353–£3,663/mo net)
 
 ## Machine-readable
 - [Full content](${SITE.url}/llms-full.txt): Every core calculator, Band 2–9 pay table, and NHS Trust pay scale concatenated in one Markdown file
 - [Markdown catalog](${SITE.url}/api/md/_catalog): JSON index of all Markdown endpoints
-- [Sitemap](${SITE.url}/sitemap.xml): Complete XML sitemap of all 569 canonical HTML pages
+- [Sitemap](${SITE.url}/sitemap.xml): Complete XML sitemap of all 130 canonical HTML pages
 - [AI usage policy](${SITE.url}/ai.txt): Permissions, attribution rules, and crawler scope (ai-txt v1.1.1)
 
 ## Optional & Legal
-- [About Us & Statutory Methodology](${SITE.url}/about/): Official NHS Employers, NHSBSA, and HMRC sources
+- [About Us & Statutory Methodology](${SITE.url}/about/): Primary NHS Employers, NHSBSA, and HMRC sources & statutory changelog
 - [Privacy Policy](${SITE.url}/privacy/): Zero-server-storage client-side calculation privacy guarantee
 - [Terms of Service](${SITE.url}/terms/): Terms of use and financial disclaimer
 - [Contact Us](${SITE.url}/contact/): Editorial and payroll verification inquiries
@@ -1600,7 +1647,7 @@ allow = /
 allow = /bands/*
 allow = /trusts/*
 allow = /roles/*
-allow = /calculator/*
+allow = /nhs-on-costs-calculator/
 allow = /pension-calculator/
 allow = /sick-pay-calculator/
 allow = /maternity-pay-calculator/
@@ -1707,6 +1754,7 @@ const coreUrls = [
   { loc: `${SITE.url}/salary-sacrifice-mileage-calculator/`, priority: "0.95", changefreq: "weekly" },
   { loc: `${SITE.url}/northern-ireland-pay-calculator/`, priority: "0.95", changefreq: "daily" },
   { loc: `${SITE.url}/wales-pay-calculator/`, priority: "0.95", changefreq: "weekly" },
+  { loc: `${SITE.url}/nhs-on-costs-calculator/`, priority: "0.95", changefreq: "weekly" },
   { loc: `${SITE.url}/about/`, priority: "0.70", changefreq: "monthly" },
   { loc: `${SITE.url}/privacy/`, priority: "0.60", changefreq: "monthly" },
   { loc: `${SITE.url}/terms/`, priority: "0.60", changefreq: "monthly" },

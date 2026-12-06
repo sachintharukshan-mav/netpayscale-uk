@@ -1,9 +1,9 @@
 # Swansea Bay University Health Board (7A6) - 2026/27 Salary Scales & Pay Bands
 
-> Official 2026/27 Agenda for Change salary and take-home pay tables for Swansea Bay University Health Board (7A6). Includes Welsh NHS (GIG Cymru), starting Band 5 take-home pay, and hospital site allocations.
+> Independent 2026/27 Agenda for Change salary and take-home pay tables for Swansea Bay University Health Board (7A6). Includes Welsh NHS (GIG Cymru), starting Band 5 take-home pay, and hospital site allocations.
 
 Canonical: https://netpayscale.uk/trusts/swansea-bay-university/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key Trust Facts
 - **Trust Name:** Swansea Bay University Health Board (Swansea Bay (GIG Cymru))

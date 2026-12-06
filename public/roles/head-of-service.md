@@ -1,9 +1,9 @@
 # NHS Head of Clinical Services Salary 2026/27 (Band 8b) — Pay Scale, Hourly Rate & Take-Home Pay
 
-> Official 2026/27 NHS Head of Clinical Services (Band 8b) salary UK: £66,582 to £77,368 gross per year (£34.05/hr). Monthly net take-home pay is £3,742/mo at entry and £4,136/mo at top step after PAYE tax, NI, and 10.7% CARE pension.
+> Independent 2026/27 NHS Head of Clinical Services (Band 8b) salary UK: £66,582 to £77,368 gross per year (£34.05/hr). Monthly net take-home pay is £3,742/mo at entry and £4,136/mo at top step after PAYE tax, NI, and 10.7% CARE pension.
 
 Canonical: https://netpayscale.uk/roles/head-of-service/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key 2026/27 Pay Facts for NHS Head of Clinical Services (Band 8b)
 - **Agenda for Change Band:** Band 8b
@@ -11,7 +11,7 @@ Last updated: 2026-11-10
 - **Top Step Gross Salary:** £77,368/yr (£39.57/hr)
 - **Basic Daytime Hourly Rate:** £34.05/hr | **Night/Saturday Rate:** £44.27/hr | **Sunday/BH Rate:** £54.48/hr
 - **Monthly Net Take-Home (National):** **£3,742/mo** (Entry) to **£4,136/mo** (Top Step)
-- **Regional Entry Net Pay:** Inner London (+20%): **£4,118/mo** | Outer London (+15%): **£4,005/mo** | Fringe (+5%): **£3,839/mo** | Scotland: **£3,593/mo**
+- **Regional Entry Net Pay:** Inner London (+20%): **£4,118/mo** | Outer London (+15%): **£4,005/mo** | Fringe (+5%): **£3,839/mo** | Scotland: **£3,597/mo**
 
 ## 2. Head of Clinical Services (Band 8b) Pay Step Progression Table (2026/27)
 

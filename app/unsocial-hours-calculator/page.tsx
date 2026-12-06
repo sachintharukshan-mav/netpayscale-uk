@@ -17,8 +17,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Unsocial Hours & Night Shift Pay Calculator 2026/27 | Section 2 Rates",
+  title: { absolute: "NHS Unsocial Hours & Night Shift Calculator 2026/27" },
   description:
     "Calculate your exact NHS unsocial hours pay for night shifts (8pm–6am), Saturdays, and Sundays/Bank Holidays under Agenda for Change Section 2. Instant gross and clean net take-home cash for Bands 2 to 9.",
   alternates: {

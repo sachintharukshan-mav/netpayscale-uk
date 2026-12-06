@@ -1,9 +1,9 @@
 # Wirral University Teaching Hospital NHS Foundation Trust (RBL) - 2026/27 Salary Scales & Pay Bands
 
-> Official 2026/27 Agenda for Change salary and take-home pay tables for Wirral University Teaching Hospital NHS Foundation Trust (RBL). Includes Standard National (No HCAS), starting Band 5 take-home pay, and hospital site allocations.
+> Independent 2026/27 Agenda for Change salary and take-home pay tables for Wirral University Teaching Hospital NHS Foundation Trust (RBL). Includes Standard National (No HCAS), starting Band 5 take-home pay, and hospital site allocations.
 
 Canonical: https://netpayscale.uk/trusts/wirral-university-teaching/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key Trust Facts
 - **Trust Name:** Wirral University Teaching Hospital NHS Foundation Trust (Wirral (Arrowe Park))

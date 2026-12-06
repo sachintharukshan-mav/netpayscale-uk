@@ -1,9 +1,9 @@
 # NHS Band 9 Salary 2026/27 — Pay Scale Steps, Hourly Rate & Monthly Net Take-Home
 
-> Official 2026/27 NHS Agenda for Change Band 9 (Director of Nursing, Chief Operating Officer, Director of Clinical Strategy) salary breakdown: £112,782 to £129,783 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
+> Independent 2026/27 NHS Agenda for Change Band 9 (Director of Nursing, Chief Operating Officer, Director of Clinical Strategy) salary breakdown: £112,782 to £129,783 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
 
 Canonical: https://netpayscale.uk/bands/band-9/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## Band 9 Overview (Director of Nursing, Chief Operating Officer, Director of Clinical Strategy)
 - **2026/27 Gross Salary Range:** **£112,782** (Entry) to **£129,783** (Top Step)
@@ -15,9 +15,9 @@ Last updated: 2026-11-10
 
 | Pay Step (Tenure) | Annual Gross | Hourly Rate | Pension Tier (Mo) | Rest of UK Net/Mo | Scotland Net/Mo | Fringe (+5%) Net/Mo | Outer London (+15%) Net/Mo | Inner London (+20%) Net/Mo |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Entry (0 yrs) | £112,782 | £57.68/hr | 12.5% (£1,175/mo) | **£5,626/mo** | £5,353/mo | £5,710/mo | £5,817/mo | £5,888/mo |
-| After 2 years (Mid) (2 yrs) | £119,583 | £61.16/hr | 12.5% (£1,246/mo) | **£5,835/mo** | £5,527/mo | £5,897/mo | £6,004/mo | £6,076/mo |
-| After 5 years (Top) (5 yrs) | £129,783 | £66.37/hr | 12.5% (£1,352/mo) | **£6,115/mo** | £5,752/mo | £6,178/mo | £6,271/mo | £6,328/mo |
+| Entry (0 yrs) | £112,782 | £57.68/hr | 12.5% (£1,175/mo) | **£5,626/mo** | £5,357/mo | £5,710/mo | £5,817/mo | £5,888/mo |
+| After 2 years (Mid) (2 yrs) | £119,583 | £61.16/hr | 12.5% (£1,246/mo) | **£5,835/mo** | £5,531/mo | £5,897/mo | £6,004/mo | £6,076/mo |
+| After 5 years (Top) (5 yrs) | £129,783 | £66.37/hr | 12.5% (£1,352/mo) | **£6,115/mo** | £5,756/mo | £6,178/mo | £6,271/mo | £6,328/mo |
 
 ## Band 9 Entry (£112,782) Full-Time, Part-Time Pro-Rata & Night Shift Matrix
 

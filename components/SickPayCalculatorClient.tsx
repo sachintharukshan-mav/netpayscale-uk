@@ -7,7 +7,7 @@ import { formatCurrency } from "@/lib/formatters";
 import { HeartPulse, Sparkles, ShieldAlert, CheckCircle2, Info } from "lucide-react";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 
-const SSP_WEEKLY_2026 = 118.75; // Statutory Sick Pay weekly rate (£514.58/mo)
+const SSP_WEEKLY_2026 = 123.25; // 2026/27 Statutory Sick Pay weekly rate (£534.08/mo)
 
 const SICK_PAY_TIERS = [
   { id: "yr1", label: "During 1st Year of Service", fullMonths: 1, halfMonths: 2 },
@@ -56,9 +56,9 @@ export function SickPayCalculatorClient() {
     const fullMonthlyNet = normalPay.netPay.monthly;
 
     // Half Pay Phase under AfC Section 14:
-    // 50% of normal gross pay (including regular unsocial enhancements) + Statutory Sick Pay (£118.75/wk = £514.58/mo),
+    // 50% of normal gross pay (including regular unsocial enhancements) + Statutory Sick Pay (£123.25/wk = £534.08/mo),
     // capped so Half Pay + SSP never exceeds 100% Full Pay.
-    const sspMonthly = (SSP_WEEKLY_2026 * 52) / 12; // £514.58/mo
+    const sspMonthly = (SSP_WEEKLY_2026 * 52) / 12; // £534.08/mo
     const halfPayMonthlyGross = Math.min(fullMonthlyGross, fullMonthlyGross * 0.5 + sspMonthly);
     const halfPayAnnualizedGross = halfPayMonthlyGross * 12;
 
@@ -381,7 +381,7 @@ export function SickPayCalculatorClient() {
                 <span className="text-sm font-bold text-amber-200">/mo</span>
               </p>
               <p className="text-xs text-slate-300 mt-1">
-                £118.75/week statutory rate
+                £123.25/week statutory rate (2026/27)
               </p>
             </div>
           </div>
@@ -504,7 +504,7 @@ export function SickPayCalculatorClient() {
               Why NHS Half Pay Gives You {sickModel.halfPayRetentionPct}% (Not 50%) of Your Normal Take-Home Pay:
             </p>
             <p>
-              During the Half Pay phase, two things boost your net monthly pay: first, <strong>Statutory Sick Pay (£118.75/week = £514.58/month)</strong> is added on top of your 50% occupational half pay; second, your £12,570 tax-free Personal Allowance and National Insurance threshold remain unchanged while your gross pay drops, cutting your monthly tax and NI bill dramatically.
+              During the Half Pay phase, two things boost your net monthly pay: first, <strong>Statutory Sick Pay (£123.25/week = £534.08/month in 2026/27)</strong> is added on top of your 50% occupational half pay; second, your £12,570 tax-free Personal Allowance and National Insurance threshold remain unchanged while your gross pay drops, cutting your monthly tax and NI bill dramatically.
             </p>
           </div>
         </div>

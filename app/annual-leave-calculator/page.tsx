@@ -5,7 +5,7 @@ import AdPlaceholder from "@/components/AdPlaceholder";
 import { ChevronRight, Calendar, Clock, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "NHS Annual Leave & Bank Holiday Hours Calculator 2026/27 | Pro-Rata & 11.5h Shifts",
+  title: { absolute: "NHS Annual Leave Calculator 2026/27: Hours & Bank Hols" },
   description:
     "Calculate your 2026/27 NHS annual leave and bank holiday entitlement in hours and shifts (7.5h, 11.5h, 12h). Covers 0–5 years (27 days), 5–10 years (29 days), and 10+ years (33 days) plus 8 pro-rata bank holidays.",
   alternates: {

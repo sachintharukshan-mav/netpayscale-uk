@@ -1,9 +1,9 @@
 # University Hospitals Plymouth NHS Trust (RK9) - 2026/27 Salary Scales & Pay Bands
 
-> Official 2026/27 Agenda for Change salary and take-home pay tables for University Hospitals Plymouth NHS Trust (RK9). Includes Standard National (No HCAS), starting Band 5 take-home pay, and hospital site allocations.
+> Independent 2026/27 Agenda for Change salary and take-home pay tables for University Hospitals Plymouth NHS Trust (RK9). Includes Standard National (No HCAS), starting Band 5 take-home pay, and hospital site allocations.
 
 Canonical: https://netpayscale.uk/trusts/university-hospitals-plymouth/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key Trust Facts
 - **Trust Name:** University Hospitals Plymouth NHS Trust (Plymouth (Derriford))

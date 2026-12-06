@@ -45,8 +45,8 @@ assert(fs.existsSync(catalogPath), 'api/md/_catalog exists in static export');
 const llmsFullContent = fs.readFileSync(llmsFullPath, 'utf8');
 assert(llmsFullContent.length > 10000 && llmsFullContent.length < 500000, `llms-full.txt length is within optimal LLM context window (${llmsFullContent.length} chars)`);
 const catalogData = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-assert(catalogData.totalMarkdownRoutes === 125, `api/md/_catalog lists all 125 core, band, trust & role Markdown routes (actual: ${catalogData.totalMarkdownRoutes})`);
-assert(catalogData.totalHtmlRoutes === 620, `api/md/_catalog reports 620 total HTML routes (actual: ${catalogData.totalHtmlRoutes})`);
+assert(catalogData.totalMarkdownRoutes === 126, `api/md/_catalog lists all 126 core, band, trust & role Markdown routes (actual: ${catalogData.totalMarkdownRoutes})`);
+assert(catalogData.totalHtmlRoutes === 130, `api/md/_catalog reports 130 total canonical HTML routes (actual: ${catalogData.totalHtmlRoutes})`);
 
 // 2. Sitemap.xml check
 const sitemapPath = path.join(outDir, 'sitemap.xml');
@@ -57,7 +57,7 @@ const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 const locMatches = [...sitemapContent.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 console.log(`Found ${locMatches.length} URLs in sitemap.xml`);
 
-assert(locMatches.length === 129, `Sitemap contains 129 indexable canonical URLs (27 core/calculators + 11 band hubs + 50 trust hubs + 41 role pillar hubs; /calculator/ and the 490 role-region spokes are noindex and excluded; actual: ${locMatches.length})`);
+assert(locMatches.length === 130, `Sitemap contains 130 indexable canonical URLs (28 core/calculators + 11 band hubs + 50 trust hubs + 41 role pillar hubs; /calculator/ and the 490 role-region spokes are 301-retired and excluded; actual: ${locMatches.length})`);
 assert(locMatches[0] === 'https://netpayscale.uk/', `Homepage in sitemap is exact canonical: https://netpayscale.uk/ (actual: ${locMatches[0]})`);
 
 let nonTrailingSlashCount = 0;
@@ -79,7 +79,7 @@ const sitemapIndexMatches = [...sitemapIndexContent.matchAll(/<loc>(.*?)<\/loc>/
 assert(sitemapIndexMatches.length === 4, `sitemap-index.xml points to 4 child sitemaps (actual: ${sitemapIndexMatches.length})`);
 
 const childSitemaps = [
-  { file: 'sitemap-core.xml', count: 27 },
+  { file: 'sitemap-core.xml', count: 28 },
   { file: 'sitemap-bands.xml', count: 11 },
   { file: 'sitemap-trusts.xml', count: 50 },
   { file: 'sitemap-roles.xml', count: 41 }
@@ -100,7 +100,7 @@ for (const child of childSitemaps) {
     }
   }
 }
-assert(totalSegmentedUrls === 129, `Segmented child sitemaps sum to exactly 129 URLs matching master sitemap.xml (actual: ${totalSegmentedUrls})`);
+assert(totalSegmentedUrls === 130, `Segmented child sitemaps sum to exactly 130 URLs matching master sitemap.xml (actual: ${totalSegmentedUrls})`);
 
 
 // 3. Homepage HTML Audit (Canonical, Meta, Schema)
@@ -175,6 +175,7 @@ const siblingCalculators = [
   'salary-sacrifice-mileage-calculator',
   'northern-ireland-pay-calculator',
   'wales-pay-calculator',
+  'nhs-on-costs-calculator',
 ];
 for (const calcSlug of siblingCalculators) {
   const cPath = path.join(outDir, calcSlug, 'index.html');
@@ -222,7 +223,12 @@ for (const calcSlug of siblingCalculators) {
     }
     if (calcSlug === 'maternity-pay-calculator') {
       assert(cHtml.includes('"@type":"WebApplication"'), 'Maternity Pay Calculator contains WebApplication schema');
-      assert(cHtml.includes('Maternity Pay Calculator for 2 Jobs') && cHtml.includes('748.72') && cHtml.includes('811.11'), 'Maternity Pay Calculator covers 2 Jobs (Dual Contracts) and £187.18 × 4 (£748.72 vs £811.11/mo ESR)');
+      assert(cHtml.includes('Maternity Pay Calculator for 2 Jobs') && cHtml.includes('777.28') && cHtml.includes('842.05'), 'Maternity Pay Calculator covers 2 Jobs (Dual Contracts) and £194.32 × 4 (£777.28 vs £842.05/mo ESR)');
+    }
+    if (calcSlug === 'nhs-on-costs-calculator') {
+      assert(cHtml.includes('"@type":"WebApplication"'), 'NHS On-Costs Calculator contains WebApplication schema');
+      assert(cHtml.includes('23.78%') && cHtml.includes('14.38%') && cHtml.includes('15.0%'), 'NHS On-Costs Calculator covers 23.78%/14.38% Employer Pension and 15% Employer NI');
+      assert(cHtml.includes('tabindex="0"') && cHtml.includes('role="region"'), 'NHS On-Costs Calculator implements accessible responsive-table container');
     }
     if (calcSlug === 'sick-pay-calculator') {
       assert(cHtml.includes('"@type":"WebApplication"'), 'Sick Pay Calculator contains WebApplication schema');
@@ -405,7 +411,7 @@ for (const rSlug of allRoleSlugs) {
     rHtml.includes('"@type":"Occupation"') &&
     rHtml.includes('"@type":"FAQPage"') &&
     rHtml.includes('"@type":"BreadcrumbList"') &&
-    rHtml.includes('Direct Answer · 2026/27 Official NHS') &&
+    rHtml.includes('Direct Answer · 2026/27 NHS') &&
     rHtml.includes('data-share-widget="whatsapp-copy-breakdown"') &&
     fs.existsSync(path.join(outDir, 'roles', `${rSlug}.md`));
   if (hasAll) roleSchemaPassCount++;

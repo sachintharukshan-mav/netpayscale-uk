@@ -1,9 +1,9 @@
 # NHS Specialist Physiotherapist Salary 2026/27 (Band 6) — Pay Scale, Hourly Rate & Take-Home Pay
 
-> Official 2026/27 NHS Specialist Physiotherapist (Band 6) salary UK: £39,959 to £48,117 gross per year (£20.44/hr). Monthly net take-home pay is £2,430/mo at entry and £2,866/mo at top step after PAYE tax, NI, and 9.8% CARE pension.
+> Independent 2026/27 NHS Specialist Physiotherapist (Band 6) salary UK: £39,959 to £48,117 gross per year (£20.44/hr). Monthly net take-home pay is £2,430/mo at entry and £2,866/mo at top step after PAYE tax, NI, and 9.8% CARE pension.
 
 Canonical: https://netpayscale.uk/roles/specialist-physiotherapist/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key 2026/27 Pay Facts for NHS Specialist Physiotherapist (Band 6)
 - **Agenda for Change Band:** Band 6
@@ -11,7 +11,7 @@ Last updated: 2026-11-10
 - **Top Step Gross Salary:** £48,117/yr (£24.61/hr)
 - **Basic Daytime Hourly Rate:** £20.44/hr | **Night/Saturday Rate:** £26.57/hr | **Sunday/BH Rate:** £32.70/hr
 - **Monthly Net Take-Home (National):** **£2,430/mo** (Entry) to **£2,866/mo** (Top Step)
-- **Regional Entry Net Pay:** Inner London (+20%): **£2,857/mo** | Outer London (+15%): **£2,750/mo** | Fringe (+5%): **£2,537/mo** | Scotland: **£2,424/mo**
+- **Regional Entry Net Pay:** Inner London (+20%): **£2,857/mo** | Outer London (+15%): **£2,750/mo** | Fringe (+5%): **£2,537/mo** | Scotland: **£2,428/mo**
 
 ## 2. Specialist Physiotherapist (Band 6) Pay Step Progression Table (2026/27)
 

@@ -1,9 +1,9 @@
 # NHS Head of Nursing Salary 2026/27 (Band 8c) — Pay Scale, Hourly Rate & Take-Home Pay
 
-> Official 2026/27 NHS Head of Nursing (Band 8c) salary UK: £79,504 to £91,609 gross per year (£40.66/hr). Monthly net take-home pay is £4,226/mo at entry and £4,735/mo at top step after PAYE tax, NI, and 12.5% CARE pension.
+> Independent 2026/27 NHS Head of Nursing (Band 8c) salary UK: £79,504 to £91,609 gross per year (£40.66/hr). Monthly net take-home pay is £4,226/mo at entry and £4,735/mo at top step after PAYE tax, NI, and 12.5% CARE pension.
 
 Canonical: https://netpayscale.uk/roles/head-of-nursing/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key 2026/27 Pay Facts for NHS Head of Nursing (Band 8c)
 - **Agenda for Change Band:** Band 8c
@@ -11,7 +11,7 @@ Last updated: 2026-11-10
 - **Top Step Gross Salary:** £91,609/yr (£46.85/hr)
 - **Basic Daytime Hourly Rate:** £40.66/hr | **Night/Saturday Rate:** £52.86/hr | **Sunday/BH Rate:** £65.06/hr
 - **Monthly Net Take-Home (National):** **£4,226/mo** (Entry) to **£4,735/mo** (Top Step)
-- **Regional Entry Net Pay:** Inner London (+20%): **£4,594/mo** | Outer London (+15%): **£4,484/mo** | Fringe (+5%): **£4,321/mo** | Scotland: **£4,060/mo**
+- **Regional Entry Net Pay:** Inner London (+20%): **£4,594/mo** | Outer London (+15%): **£4,484/mo** | Fringe (+5%): **£4,321/mo** | Scotland: **£4,064/mo**
 
 ## 2. Head of Nursing (Band 8c) Pay Step Progression Table (2026/27)
 

@@ -8,8 +8,7 @@ import { AffiliateCards } from "@/components/AffiliateCards";
 import { ChevronRight, CalendarClock, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Back Pay & 3.3% Pay Rise Calculator 2026/27 | Net Arrears After Tax & Pension",
+  title: { absolute: "NHS Back Pay Calculator 2026/27: 3.3% Arrears After Tax" },
   description:
     "Calculate your exact 2026/27 NHS 3.3% Agenda for Change back-pay lump sum from 1 April after PAYE tax, National Insurance, NHS Pension, and Student Loan deductions.",
   alternates: {

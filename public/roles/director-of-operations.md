@@ -1,9 +1,9 @@
 # NHS Director of Operations Salary 2026/27 (Band 8d) — Pay Scale, Hourly Rate & Take-Home Pay
 
-> Official 2026/27 NHS Director of Operations (Band 8d) salary UK: £94,356 to £108,814 gross per year (£48.26/hr). Monthly net take-home pay is £4,851/mo at entry and £5,459/mo at top step after PAYE tax, NI, and 12.5% CARE pension.
+> Independent 2026/27 NHS Director of Operations (Band 8d) salary UK: £94,356 to £108,814 gross per year (£48.26/hr). Monthly net take-home pay is £4,851/mo at entry and £5,459/mo at top step after PAYE tax, NI, and 12.5% CARE pension.
 
 Canonical: https://netpayscale.uk/roles/director-of-operations/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key 2026/27 Pay Facts for NHS Director of Operations (Band 8d)
 - **Agenda for Change Band:** Band 8d
@@ -11,7 +11,7 @@ Last updated: 2026-11-10
 - **Top Step Gross Salary:** £108,814/yr (£55.65/hr)
 - **Basic Daytime Hourly Rate:** £48.26/hr | **Night/Saturday Rate:** £62.74/hr | **Sunday/BH Rate:** £77.22/hr
 - **Monthly Net Take-Home (National):** **£4,851/mo** (Entry) to **£5,459/mo** (Top Step)
-- **Regional Entry Net Pay:** Inner London (+20%): **£5,219/mo** | Outer London (+15%): **£5,109/mo** | Fringe (+5%): **£4,946/mo** | Scotland: **£4,644/mo**
+- **Regional Entry Net Pay:** Inner London (+20%): **£5,219/mo** | Outer London (+15%): **£5,109/mo** | Fringe (+5%): **£4,946/mo** | Scotland: **£4,648/mo**
 
 ## 2. Director of Operations (Band 8d) Pay Step Progression Table (2026/27)
 

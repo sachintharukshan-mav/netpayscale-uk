@@ -1,9 +1,9 @@
 # Embed Free NHS Salary & Pension Calculator Widget (2026/27)
 
-> Official embed instructions and code generator for nursing blogs, NHS Trust intranets, unions, and healthcare recruitment agencies. Add an interactive Agenda for Change take-home pay calculator to your website.
+> Embed instructions and code generator for nursing blogs, NHS Trust intranets, unions, and healthcare recruitment agencies. Add an interactive Agenda for Change take-home pay calculator to your website.
 
 Canonical: https://netpayscale.uk/embed/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Quick Embed Code Snippet
 
@@ -30,7 +30,7 @@ Customize the embed widget URL with query parameters:
 - **region**: Set default London weighting (`?region=inner`, `?region=outer`, `?region=fringe`, `?region=standard`).
 
 ## 3. Features
-- Official 2026/27 Agenda for Change (+3.3%) pay points
+- Confirmed 2026/27 Agenda for Change (+3.3%) pay points
 - Real-time take-home pay, HMRC PAYE tax, Class 1 NI, and 2015 CARE Pension tiers (5.2% to 12.5%)
 - London Weighting (HCAS) support up to +£8,746/yr
 - Zero external tracking or advertising scripts; sub-50ms Cloudflare edge delivery

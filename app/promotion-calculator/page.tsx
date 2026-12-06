@@ -8,8 +8,7 @@ import { AffiliateCards } from "@/components/AffiliateCards";
 import { ChevronRight, TrendingUp, AlertTriangle, ShieldCheck, HelpCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Band Promotion & Pension Trap Calculator 2026/27 | Band 5 to Band 6 Worth It?",
+  title: { absolute: "NHS Band Promotion Calculator 2026/27: Band 5 to 6 Trap" },
   description:
     "Is Band 6 worth it? Calculate your exact NHS net take-home pay increase from Band 5 to Band 6 (or any band), including the £50/month promotion trap, NHS pension tier jumps (8.3% to 9.8%), and unsocial hours shift losses.",
   alternates: {

@@ -11,8 +11,7 @@ import EeatVerificationBlock from "@/components/EeatVerificationBlock";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Hourly Pay Rates 2026/27 (Bands 2 to 9): Basic, Night, Sunday, Overtime & Bank Chart",
+  title: { absolute: "NHS Hourly Pay Rates 2026/27 (Bands 2–9 & Night Chart)" },
   description:
     "2026/27 NHS Agenda for Change hourly rates from Band 2 (£12.92/hr) to Band 9 (£66.37/hr): basic, night (+41%/+35%/+30%), Sunday (+83%/+69%/+60%), and Bank rates.",
   alternates: {
@@ -39,11 +38,10 @@ export const metadata: Metadata = {
 
 export default function HourlyRateCalculatorPage() {
   const spineHourlyRows = nhsData.bands.flatMap((bandObj) => {
-    const isBand2Or3 = bandObj.band === "Band 2" || bandObj.band === "Band 3";
-    const nightMult = isBand2Or3 ? 1.44 : 1.3;
-    const sundayMult = isBand2Or3 ? 1.88 : 1.6;
-    const nightLabel = isBand2Or3 ? "+44%" : "+30%";
-    const sundayLabel = isBand2Or3 ? "+88%" : "+60%";
+    const nightMult = bandObj.band === "Band 2" ? 1.41 : bandObj.band === "Band 3" ? 1.35 : 1.3;
+    const sundayMult = bandObj.band === "Band 2" ? 1.83 : bandObj.band === "Band 3" ? 1.69 : 1.6;
+    const nightLabel = bandObj.band === "Band 2" ? "+41%" : bandObj.band === "Band 3" ? "+35%" : "+30%";
+    const sundayLabel = bandObj.band === "Band 2" ? "+83%" : bandObj.band === "Band 3" ? "+69%" : "+60%";
     const isOvertimeEligible = !bandObj.band.startsWith("Band 8") && bandObj.band !== "Band 9";
 
     return bandObj.points.map((pt, idx) => {

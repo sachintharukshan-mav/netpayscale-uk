@@ -1,9 +1,9 @@
 # NHS Band 8b Salary 2026/27 — Pay Scale Steps, Hourly Rate & Monthly Net Take-Home
 
-> Official 2026/27 NHS Agenda for Change Band 8b (Senior Matron, Consultant Clinical Psychologist, Head of Clinical Services) salary breakdown: £66,582 to £77,368 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
+> Independent 2026/27 NHS Agenda for Change Band 8b (Senior Matron, Consultant Clinical Psychologist, Head of Clinical Services) salary breakdown: £66,582 to £77,368 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
 
 Canonical: https://netpayscale.uk/bands/band-8b/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## Band 8b Overview (Senior Matron, Consultant Clinical Psychologist, Head of Clinical Services)
 - **2026/27 Gross Salary Range:** **£66,582** (Entry) to **£77,368** (Top Step)
@@ -15,9 +15,9 @@ Last updated: 2026-11-10
 
 | Pay Step (Tenure) | Annual Gross | Hourly Rate | Pension Tier (Mo) | Rest of UK Net/Mo | Scotland Net/Mo | Fringe (+5%) Net/Mo | Outer London (+15%) Net/Mo | Inner London (+20%) Net/Mo |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Entry (0 yrs) | £66,582 | £34.05/hr | 10.7% (£594/mo) | **£3,742/mo** | £3,593/mo | £3,839/mo | £4,005/mo | £4,118/mo |
-| After 2 years (Mid) (2 yrs) | £70,896 | £36.26/hr | 12.5% (£739/mo) | **£3,863/mo** | £3,710/mo | £3,959/mo | £4,122/mo | £4,231/mo |
-| After 5 years (Top) (5 yrs) | £77,368 | £39.57/hr | 12.5% (£806/mo) | **£4,136/mo** | £3,973/mo | £4,231/mo | £4,394/mo | £4,504/mo |
+| Entry (0 yrs) | £66,582 | £34.05/hr | 10.7% (£594/mo) | **£3,742/mo** | £3,597/mo | £3,839/mo | £4,005/mo | £4,118/mo |
+| After 2 years (Mid) (2 yrs) | £70,896 | £36.26/hr | 12.5% (£739/mo) | **£3,863/mo** | £3,714/mo | £3,959/mo | £4,122/mo | £4,231/mo |
+| After 5 years (Top) (5 yrs) | £77,368 | £39.57/hr | 12.5% (£806/mo) | **£4,136/mo** | £3,977/mo | £4,231/mo | £4,394/mo | £4,504/mo |
 
 ## Band 8b Entry (£66,582) Full-Time, Part-Time Pro-Rata & Night Shift Matrix
 

@@ -3,14 +3,12 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
 import nhsData from "@/data/nhs_afc_2026.json";
+import { BAND_INSIGHTS } from "@/data/band_insights";
 import { calculateNHSPay } from "@/lib/calculator";
 import { formatCurrency, formatHourlyRate } from "@/lib/formatters";
 import { getAllRoleHubs } from "@/lib/pseo-matrix";
 import Calculator from "@/components/Calculator";
 import AdPlaceholder from "@/components/AdPlaceholder";
-import AffiliateCards from "@/components/AffiliateCards";
-import FAQSection from "@/components/FAQSection";
-import EeatVerificationBlock from "@/components/EeatVerificationBlock";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 
 interface Props {
@@ -61,12 +59,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? formatCurrency(entryCalc.baseSalary.annual)
       : `${formatCurrency(entryCalc.baseSalary.annual)}–${formatCurrency(topCalc.baseSalary.annual)}`;
 
-  const title = `NHS ${bandObj.band} Pay Scale 2026/27 (${netRangeLabel} Net)`;
+  const fullTitle = `NHS ${bandObj.band} Pay Scale 2026/27 (${netRangeLabel} Net)`;
   const description = `2026/27 NHS ${bandObj.band} pay (${grossRangeLabel}, +3.3% AfC uplift). Monthly take-home pay after PAYE tax, NI, ${entryCalc.pensionTierLabel} CARE pension, and London HCAS.`;
   const canonicalUrl = `https://netpayscale.uk/bands/${bandObj.slug}/`;
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: {
       canonical: canonicalUrl,
@@ -78,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "ai-summary": description,
     },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: "NetPayScale UK",
@@ -89,13 +87,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: "https://netpayscale.uk/og-image.png",
           width: 1200,
           height: 630,
-          alt: title,
+          alt: fullTitle,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
       images: ["https://netpayscale.uk/og-image.png"],
     },
@@ -109,6 +107,8 @@ export default async function BandHubPage({ params }: Props) {
   if (!bandObj) {
     notFound();
   }
+
+  const insight = BAND_INSIGHTS[bandObj.slug];
 
   const stepCalculations = bandObj.points.map((pt, idx) => ({
     point: pt,
@@ -127,6 +127,7 @@ export default async function BandHubPage({ params }: Props) {
 
   const entryCalc = stepCalculations[0].calc;
   const topCalc = stepCalculations[stepCalculations.length - 1].calc;
+  const workedCalc = insight ? calculateNHSPay(insight.workedExample.input) : null;
 
   const regionalComparisons = [
     {
@@ -189,6 +190,13 @@ export default async function BandHubPage({ params }: Props) {
 
   const canonicalUrl = `https://netpayscale.uk/bands/${bandObj.slug}/`;
 
+  const bandFaqs = insight?.faqs ?? [
+    {
+      question: `What is the NHS ${bandObj.band} salary and take-home pay in 2026/27?`,
+      answer: `For the 2026/27 Agenda for Change pay year (+3.3% uplift), an NHS ${bandObj.band} starts at ${formatCurrency(entryCalc.baseSalary.annual)}/year (${formatHourlyRate(entryCalc.hourlyRate)}) and rises to ${formatCurrency(topCalc.baseSalary.annual)}/year (${formatHourlyRate(topCalc.hourlyRate)}) at the top step. Monthly net take-home pay is ${formatCurrency(entryCalc.netPay.monthly)}/month at entry and ${formatCurrency(topCalc.netPay.monthly)}/month at the top step.`,
+    },
+  ];
+
   const schemaMarkup = {
     "@context": "https://schema.org",
     "@graph": [
@@ -218,7 +226,7 @@ export default async function BandHubPage({ params }: Props) {
       {
         "@type": "Occupation",
         name: `NHS ${bandObj.band} (${bandObj.typicalRoles.slice(0, 3).join(", ")})`,
-        description: `Official 2026/27 NHS Agenda for Change ${bandObj.band} pay scale, hourly rates, and net monthly take-home pay.`,
+        description: `2026/27 NHS Agenda for Change ${bandObj.band} pay scale, hourly rates, and net monthly take-home pay.`,
         estimatedSalary: [
           {
             "@type": "MonetaryAmountDistribution",
@@ -232,32 +240,14 @@ export default async function BandHubPage({ params }: Props) {
       },
       {
         "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: `What is the NHS ${bandObj.band} salary and take-home pay in 2026/27?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `For the 2026/27 Agenda for Change pay year (+3.3% uplift), an NHS ${bandObj.band} starts at ${formatCurrency(entryCalc.baseSalary.annual)}/year (${formatHourlyRate(entryCalc.hourlyRate)}) and rises to ${formatCurrency(topCalc.baseSalary.annual)}/year (${formatHourlyRate(topCalc.hourlyRate)}) at the top of the band. After standard UK PAYE tax, National Insurance, and NHS Pension (${entryCalc.pensionTierLabel}) deductions, monthly net take-home pay is ${formatCurrency(entryCalc.netPay.monthly)}/month at entry and ${formatCurrency(topCalc.netPay.monthly)}/month at the top step.`,
-            },
+        mainEntity: bandFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.answer,
           },
-          {
-            "@type": "Question",
-            name: `How much is the NHS ${bandObj.band} hourly rate in 2026/27?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Based on a standard 37.5-hour Agenda for Change week (1,955.36 annual hours), the NHS ${bandObj.band} basic hourly rate starts at ${formatHourlyRate(entryCalc.hourlyRate)} and reaches ${formatHourlyRate(topCalc.hourlyRate)} at the top experience step.`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: `What is the NHS Pension contribution rate for ${bandObj.band}?`,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Under the 2015 NHS CARE Pension Scheme, an entry-level ${bandObj.band} contributes ${entryCalc.pensionTierLabel} (${formatCurrency(entryCalc.pensionContribution.monthly)}/month pre-tax), while the top step contributes ${topCalc.pensionTierLabel} (${formatCurrency(topCalc.pensionContribution.monthly)}/month pre-tax).`,
-            },
-          },
-        ],
+        })),
       },
     ],
   };
@@ -311,24 +301,25 @@ export default async function BandHubPage({ params }: Props) {
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 border-b border-zinc-100 pb-6">
             <div className="space-y-2 max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-semibold text-[#005EB8]">
-                <span>2026/27 Agenda for Change (+3.3% Official Uplift)</span>
+                <span>2026/27 AfC (+3.3%) · {insight?.headlineBadge ?? bandObj.band}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-950 tracking-tight leading-tight">
-                NHS {bandObj.band} Salary, Hourly Rate &amp; Net Take-Home Pay (2026/27)
+                NHS {bandObj.band} Pay Scale, Hourly Rate &amp; Take-Home Pay (2026/27)
               </h1>
               <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                Typical {bandObj.band} roles include:{" "}
-                <strong className="text-zinc-900">
-                  {bandObj.typicalRoles.join(", ")}
-                </strong>
-                . Below is the complete 2026/27 step point progression, net monthly bank deposit, and regional HCAS comparison.
+                {insight?.editorialIntro ??
+                  `Typical ${bandObj.band} roles include ${bandObj.typicalRoles.join(", ")}.`}
+              </p>
+              <p className="text-xs text-zinc-500">
+                Typical {bandObj.band} roles:{" "}
+                <strong className="text-zinc-800">{bandObj.typicalRoles.join(", ")}</strong>.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 shrink-0">
               <div className="rounded-lg bg-zinc-50 border border-zinc-200/80 p-3.5 min-w-[165px]">
                 <span className="text-[11px] font-medium text-zinc-500 block">
-                  Entry Take-Home
+                  {bandObj.band} Entry Net
                 </span>
                 <div className="text-xl sm:text-2xl font-extrabold text-emerald-700 font-mono tabular-nums mt-0.5">
                   {formatCurrency(entryCalc.netPay.monthly)}
@@ -340,7 +331,7 @@ export default async function BandHubPage({ params }: Props) {
               </div>
               <div className="rounded-lg bg-zinc-50 border border-zinc-200/80 p-3.5 min-w-[165px]">
                 <span className="text-[11px] font-medium text-zinc-500 block">
-                  Top Step Take-Home
+                  {bandObj.band} Top Step Net
                 </span>
                 <div className="text-xl sm:text-2xl font-extrabold text-zinc-950 font-mono tabular-nums mt-0.5">
                   {formatCurrency(topCalc.netPay.monthly)}
@@ -357,16 +348,31 @@ export default async function BandHubPage({ params }: Props) {
           <div className="rounded-xl bg-emerald-50/80 border border-emerald-200/90 p-4 text-xs text-emerald-950 leading-relaxed shadow-2xs">
             <div className="flex items-center gap-1.5 font-bold text-emerald-900 mb-1">
               <span className="w-2 h-2 rounded-full bg-cash-emerald pulse-glow-dot shrink-0" />
-              <span>Direct Answer · 2026/27 Official NHS {bandObj.band} Benchmark</span>
+              <span>2026/27 NHS {bandObj.band} Take-Home Summary</span>
             </div>
             <p>
-              In the <strong>2026/27 financial year</strong>, an NHS <strong>{bandObj.band}</strong> earns a starting basic salary of <strong>{formatCurrency(entryCalc.baseSalary.annual)}/year</strong> ({formatHourlyRate(entryCalc.hourlyRate)}), progressing to <strong>{formatCurrency(topCalc.baseSalary.annual)}/year</strong> ({formatHourlyRate(topCalc.hourlyRate)}) at the top of the band. After standard UK PAYE Income Tax, National Insurance, and 2015 CARE Pension ({entryCalc.pensionTierLabel}–{topCalc.pensionTierLabel}) deductions, a full-time (37.5h/wk) {bandObj.band} takes home <strong>{formatCurrency(entryCalc.netPay.monthly)}/month</strong> at entry and <strong>{formatCurrency(topCalc.netPay.monthly)}/month</strong> at the top pay step.
+              For <strong>2026/27</strong>, NHS <strong>{bandObj.band}</strong> basic pay starts at{" "}
+              <strong>{formatCurrency(entryCalc.baseSalary.annual)}/yr</strong> ({formatHourlyRate(entryCalc.hourlyRate)})
+              {entryCalc.baseSalary.annual !== topCalc.baseSalary.annual && (
+                <>
+                  {" "}and rises to <strong>{formatCurrency(topCalc.baseSalary.annual)}/yr</strong> ({formatHourlyRate(topCalc.hourlyRate)}) at the top step
+                </>
+              )}
+              . Monthly net pay (37.5h/wk, tax code 1257L, {entryCalc.pensionTierLabel}
+              {entryCalc.pensionTierLabel !== topCalc.pensionTierLabel ? `–${topCalc.pensionTierLabel}` : ""} CARE pension) is{" "}
+              <strong>{formatCurrency(entryCalc.netPay.monthly)}/mo</strong> at entry
+              {entryCalc.netPay.monthly !== topCalc.netPay.monthly && (
+                <>
+                  {" "}and <strong>{formatCurrency(topCalc.netPay.monthly)}/mo</strong> at top step
+                </>
+              )}
+              .
             </p>
           </div>
 
           {/* 1-Tap WhatsApp & Colleague Share Widget */}
           <ShareBreakdownButton
-            shareText={`NHS ${bandObj.band} Pay Scale 2026/27: Entry take-home is ${formatCurrency(entryCalc.netPay.monthly)}/mo (£${formatCurrency(entryCalc.baseSalary.annual)} gross) rising to ${formatCurrency(topCalc.netPay.monthly)}/mo at top of band. Calculated via NetPayScale UK.`}
+            shareText={`NHS ${bandObj.band} Pay Scale 2026/27: Entry take-home is ${formatCurrency(entryCalc.netPay.monthly)}/mo (${formatCurrency(entryCalc.baseSalary.annual)} gross) rising to ${formatCurrency(topCalc.netPay.monthly)}/mo at top of band. Calculated via NetPayScale.uk`}
             url={`https://netpayscale.uk/bands/${bandObj.slug}/`}
             variant="light"
             label={`Share NHS ${bandObj.band} Salary Breakdown with Ward / Team`}
@@ -375,7 +381,7 @@ export default async function BandHubPage({ params }: Props) {
           {/* Complete Experience Step Progression Table */}
           <div className="space-y-2.5">
             <h2 className="text-sm sm:text-base font-bold text-zinc-950">
-              1. NHS {bandObj.band} Experience Step Points &amp; Net Take-Home Table (2026/27)
+              1. NHS {bandObj.band} Spine Points &amp; Net Monthly Pay (2026/27)
             </h2>
             <div className="overflow-x-auto rounded-lg border border-zinc-200/80">
               <table className="w-full text-left text-xs font-mono">
@@ -385,7 +391,7 @@ export default async function BandHubPage({ params }: Props) {
                     <th className="py-2.5 px-3">Service Required</th>
                     <th className="py-2.5 px-3">Annual Gross</th>
                     <th className="py-2.5 px-3">Hourly Rate</th>
-                    <th className="py-2.5 px-3">Pension ({entryCalc.pensionTierLabel})</th>
+                    <th className="py-2.5 px-3">Pension Tier</th>
                     <th className="py-2.5 px-3">PAYE Tax &amp; NI</th>
                     <th className="py-2.5 px-3 text-right">Net Monthly Take-Home</th>
                   </tr>
@@ -408,7 +414,7 @@ export default async function BandHubPage({ params }: Props) {
                         {formatHourlyRate(calc.hourlyRate)}
                       </td>
                       <td className="py-2.5 px-3 tabular-nums text-indigo-700">
-                        −{formatCurrency(calc.pensionContribution.monthly)}/mo
+                        {calc.pensionTierLabel} (−{formatCurrency(calc.pensionContribution.monthly)}/mo)
                       </td>
                       <td className="py-2.5 px-3 tabular-nums text-rose-700">
                         −{formatCurrency(calc.incomeTax.monthly + calc.nationalInsurance.monthly)}/mo
@@ -426,8 +432,13 @@ export default async function BandHubPage({ params }: Props) {
           {/* Geographic HCAS & Scotland Comparison Table */}
           <div className="space-y-2.5 pt-2">
             <h2 className="text-sm sm:text-base font-bold text-zinc-950">
-              2. {bandObj.band} London Weighting (HCAS) &amp; Regional Net Pay Comparison
+              2. {bandObj.band} London HCAS Weighting &amp; Scotland Net Pay Comparison
             </h2>
+            {insight?.hcasMechanicNote && (
+              <p className="text-xs text-zinc-600 leading-relaxed">
+                {insight.hcasMechanicNote}
+              </p>
+            )}
             <div className="overflow-x-auto rounded-lg border border-zinc-200/80">
               <table className="w-full text-left text-xs font-mono">
                 <thead>
@@ -465,14 +476,91 @@ export default async function BandHubPage({ params }: Props) {
           </div>
         </section>
 
+        {/* Unique Band-Specific Payroll Traps & Worked Monthly ESR Breakdown */}
+        {insight && workedCalc && (
+          <section className="rounded-xl border border-zinc-200/90 bg-white p-6 sm:p-7 shadow-xs space-y-6">
+            <div className="border-b border-zinc-100 pb-4">
+              <h2 className="text-base sm:text-lg font-bold text-zinc-950">
+                3. {bandObj.band} Payroll Traps, Tax Cliffs &amp; Worked ESR Payslip (2026/27)
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {insight.payrollAuditNotes.map((note) => (
+                <div
+                  key={note.title}
+                  className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 space-y-1.5"
+                >
+                  <h3 className="text-xs sm:text-sm font-bold text-zinc-950">
+                    {note.title}
+                  </h3>
+                  <p className="text-xs text-zinc-600 leading-relaxed">
+                    {note.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Worked ESR Payslip Card */}
+            <div className="rounded-xl border border-blue-200/80 bg-blue-50/30 p-5 space-y-4">
+              <div>
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#005EB8]">
+                  Live 2026/27 Worked Example · {bandObj.band}
+                </span>
+                <h3 className="text-sm sm:text-base font-bold text-zinc-950 mt-0.5">
+                  {insight.workedExample.title}
+                </h3>
+                <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
+                  {insight.workedExample.context}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs font-mono">
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">Monthly Gross</span>
+                  <strong className="text-zinc-950 text-sm">{formatCurrency(workedCalc.grossPay.monthly)}</strong>
+                </div>
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">NHS Pension ({workedCalc.pensionTierLabel})</span>
+                  <strong className="text-indigo-700 text-sm">−{formatCurrency(workedCalc.pensionContribution.monthly)}</strong>
+                </div>
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">PAYE Income Tax</span>
+                  <strong className="text-rose-700 text-sm">−{formatCurrency(workedCalc.incomeTax.monthly)}</strong>
+                </div>
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">Class 1 NI</span>
+                  <strong className="text-rose-700 text-sm">−{formatCurrency(workedCalc.nationalInsurance.monthly)}</strong>
+                </div>
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">Student Loan</span>
+                  <strong className="text-amber-700 text-sm">
+                    {workedCalc.studentLoanDeduction.monthly > 0
+                      ? `−${formatCurrency(workedCalc.studentLoanDeduction.monthly)}`
+                      : "£0"}
+                  </strong>
+                </div>
+                <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3">
+                  <span className="text-[10px] font-sans text-emerald-800 font-semibold block">Net Bank Deposit</span>
+                  <strong className="text-emerald-700 text-sm">{formatCurrency(workedCalc.netPay.monthly)}/mo</strong>
+                </div>
+              </div>
+
+              <p className="text-xs text-zinc-700 leading-relaxed border-t border-blue-200/60 pt-3">
+                <strong className="text-zinc-950">Key Takeaway:</strong> {insight.workedExample.takeaway}
+              </p>
+            </div>
+          </section>
+        )}
+
         {/* Interactive Calculator Pre-loaded with this Band */}
         <section id="calculator" className="space-y-4">
           <div className="flex items-baseline justify-between border-b border-zinc-200/80 pb-2">
             <h2 className="text-lg font-bold text-zinc-950">
-              Interactive {bandObj.band} Shift, Overtime &amp; Deduction Calculator
+              Interactive {bandObj.band} Pay &amp; Shift Modeler
             </h2>
             <span className="text-xs text-zinc-500 font-mono">
-              Pre-configured for {bandObj.band} (2026/27)
+              {bandObj.band} (2026/27)
             </span>
           </div>
           <Calculator initialBand={bandObj.band} initialStepIndex={0} />
@@ -480,61 +568,114 @@ export default async function BandHubPage({ params }: Props) {
 
         <AdPlaceholder slotId="band-hub-mid" format="in-content" />
 
-        {/* Hub-to-Spoke Directory: All Role & Region Calculators for this Band */}
-        <section className="rounded-xl border border-zinc-200/90 bg-white p-6 sm:p-7 shadow-xs space-y-6">
-          {/* National Role Pillar Guides for this Band */}
-          {bandRoleHubs.length > 0 && (
-            <div className="space-y-3 border-b border-zinc-100 pb-5">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                <div>
-                  <h2 className="text-base sm:text-lg font-bold text-zinc-950">
-                    National {bandObj.band} Job Role Career &amp; Salary Guides ({bandRoleHubs.length} Roles)
-                  </h2>
-                  <p className="text-xs text-zinc-500">
-                    Explore complete national career pathways, qualification requirements, and step progressions for {bandObj.band} roles.
-                  </p>
-                </div>
-                <Link
-                  href="/roles/"
-                  className="text-xs font-semibold text-[#005EB8] hover:underline shrink-0"
-                >
-                  All 41 NHS Job Roles →
-                </Link>
+        {/* Band-Specific Role Directory */}
+        {bandRoleHubs.length > 0 && (
+          <section className="rounded-xl border border-zinc-200/90 bg-white p-6 sm:p-7 shadow-xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <h2 className="text-base sm:text-lg font-bold text-zinc-950">
+                  NHS {bandObj.band} Job Role Guides ({bandRoleHubs.length} Roles)
+                </h2>
+                <p className="text-xs text-zinc-500">
+                  Compare clinical entry requirements and net pay across {bandObj.band} job titles.
+                </p>
               </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {bandRoleHubs.map((role) => (
-                  <Link
-                    key={role.roleSlug}
-                    href={`/roles/${role.roleSlug}/`}
-                    className="group flex items-center justify-between rounded-xl border border-blue-200/80 bg-blue-50/30 p-3.5 text-xs hover:border-[#005EB8] hover:bg-white hover:shadow-2xs transition-all"
-                  >
-                    <div className="min-w-0 pr-2">
-                      <span className="font-bold text-zinc-950 group-hover:text-[#005EB8] block truncate">
-                        NHS {role.roleName}
-                      </span>
-                      <span className="text-[11px] text-zinc-500 block truncate mt-0.5">
-                        {role.category} •{" "}
-                        {entryCalc.netPay.monthly === topCalc.netPay.monthly
-                          ? `${formatCurrency(entryCalc.netPay.monthly)}/mo net`
-                          : `${formatCurrency(entryCalc.netPay.monthly)}–${formatCurrency(topCalc.netPay.monthly)}/mo net`}
-                      </span>
-                    </div>
-                    <span className="text-[11px] font-mono font-bold text-[#005EB8] shrink-0">
-                      Role Guide →
-                    </span>
-                  </Link>
-                ))}
-              </div>
+              <Link
+                href="/roles/"
+                className="text-xs font-semibold text-[#005EB8] hover:underline shrink-0"
+              >
+                All 41 NHS Job Roles →
+              </Link>
             </div>
-          )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {bandRoleHubs.map((role) => (
+                <Link
+                  key={role.roleSlug}
+                  href={`/roles/${role.roleSlug}/`}
+                  className="group flex items-center justify-between rounded-xl border border-blue-200/80 bg-blue-50/30 p-3.5 text-xs hover:border-[#005EB8] hover:bg-white hover:shadow-2xs transition-all"
+                >
+                  <div className="min-w-0 pr-2">
+                    <span className="font-bold text-zinc-950 group-hover:text-[#005EB8] block truncate">
+                      NHS {role.roleName}
+                    </span>
+                    <span className="text-[11px] text-zinc-500 block truncate mt-0.5">
+                      {role.category} •{" "}
+                      {entryCalc.netPay.monthly === topCalc.netPay.monthly
+                        ? `${formatCurrency(entryCalc.netPay.monthly)}/mo net`
+                        : `${formatCurrency(entryCalc.netPay.monthly)}–${formatCurrency(topCalc.netPay.monthly)}/mo net`}
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-mono font-bold text-[#005EB8] shrink-0">
+                    Role Guide →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Visible Band-Specific FAQs (100% unique per Band) */}
+        <section className="rounded-xl border border-zinc-200/90 bg-white p-6 sm:p-7 shadow-xs space-y-4">
+          <h2 className="text-base sm:text-lg font-bold text-zinc-950">
+            NHS {bandObj.band} Pay FAQs (2026/27)
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            {bandFaqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-xl bg-zinc-50 border border-zinc-200/70 p-4 space-y-1.5"
+              >
+                <h3 className="font-bold text-zinc-900 text-xs">{faq.question}</h3>
+                <p className="text-zinc-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
-        <AffiliateCards />
-        <EeatVerificationBlock
-          contextLabel={`NHS ${bandObj.band} Pay Scale & Deductions`}
-        />
-        <FAQSection emitSchema={false} />
+        {/* Compact Related Tools & Statutory Provenance Bar (Zero Boilerplate Duplication) */}
+        <section className="rounded-xl border border-zinc-200/80 bg-white p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
+          <div className="space-y-1">
+            <span className="font-bold text-zinc-900 block">
+              Related 2026/27 {bandObj.band} Tools &amp; Primary Sources
+            </span>
+            <p className="text-[11px] text-zinc-500">
+              Verified against{" "}
+              <a href="https://www.nhsemployers.org/articles/pay-scales-202627" target="_blank" rel="noopener noreferrer" className="text-[#005EB8] underline">
+                NHS Employers
+              </a>
+              ,{" "}
+              <a href="https://www.nhsbsa.nhs.uk/member-hub/cost-being-scheme" target="_blank" rel="noopener noreferrer" className="text-[#005EB8] underline">
+                NHSBSA
+              </a>
+              , and{" "}
+              <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener noreferrer" className="text-[#005EB8] underline">
+                GOV.UK
+              </a>{" "}
+              (Dec 2026).{" "}
+              <Link href="/about/" className="text-[#005EB8] font-semibold hover:underline">
+                Full methodology →
+              </Link>
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Link href="/promotion-calculator/" className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-semibold text-zinc-800 hover:border-[#005EB8] hover:text-[#005EB8]">
+              Promotion Trap
+            </Link>
+            <Link href="/pension-calculator/" className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-semibold text-zinc-800 hover:border-[#005EB8] hover:text-[#005EB8]">
+              CARE Pension
+            </Link>
+            <Link href="/unsocial-hours-calculator/" className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-semibold text-zinc-800 hover:border-[#005EB8] hover:text-[#005EB8]">
+              Unsocial Hours
+            </Link>
+            <Link href="/nhs-on-costs-calculator/" className="rounded-lg border border-blue-200 bg-blue-50/50 px-3 py-1.5 font-semibold text-[#005EB8] hover:bg-blue-100/60">
+              Employer On-Costs
+            </Link>
+            <Link href="/trusts/" className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-semibold text-zinc-800 hover:border-[#005EB8] hover:text-[#005EB8]">
+              NHS Trusts
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

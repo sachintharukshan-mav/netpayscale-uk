@@ -1,9 +1,9 @@
 # NHS Wales (GIG Cymru) Pay Calculator 2026/27 — 36.5-Hour Week, Band 2–9 Scales & Take-Home Pay
 
-> Official 2026/27 NHS Wales (GIG Cymru) Agenda for Change salary, 36.5-hour reduced working week (+2.74% higher hourly rate), and C1257L Welsh Income Tax take-home pay calculator across all 7 Welsh Health Boards.
+> Independent 2026/27 NHS Wales (GIG Cymru) Agenda for Change salary, 36.5-hour reduced working week (+2.74% higher hourly rate), and C1257L Welsh Income Tax take-home pay calculator across all 7 Welsh Health Boards.
 
 Canonical: https://netpayscale.uk/wales-pay-calculator/
-Last updated: 2026-11-03
+Last updated: 2026-12-06
 
 ## 1. Key NHS Wales (GIG Cymru) 2026/27 Pay & Working Week Rules
 - **2026/27 +3.3% Consolidated Pay Award:** Effective 1 April 2026 across all 7 Welsh Health Boards and 3 NHS Wales Trusts.

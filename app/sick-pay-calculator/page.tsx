@@ -8,9 +8,9 @@ import AdPlaceholder from "@/components/AdPlaceholder";
 import { ChevronRight, HeartPulse, ShieldAlert, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "NHS Sick Pay & 12-Month Rolling Sickness Calculator 2026/27 (Full, Half & SSP)",
+  title: { absolute: "NHS Sick Pay Calculator 2026/27: Full, Half & SSP" },
   description:
-    "Calculate your 2026/27 NHS sick pay under Agenda for Change Section 14 (1–6 months Full & Half Pay + £118.75/wk SSP), plus 12-month rolling sickness balance and Bradford Factor (S² × D) triggers.",
+    "Calculate your 2026/27 NHS sick pay under Agenda for Change Section 14 (1–6 months Full & Half Pay + £123.25/wk SSP), 12-month rolling balance, and Bradford Factor.",
   alternates: {
     canonical: "https://netpayscale.uk/sick-pay-calculator/",
     types: {
@@ -19,12 +19,12 @@ export const metadata: Metadata = {
   },
   other: {
     "ai-summary":
-      "2026/27 NHS Sick Pay & 12-Month Rolling Sickness Calculator (Agenda for Change Section 14): calculates 1 to 6 months Full Pay and 2 to 6 months Half Pay + £118.75/wk Statutory Sick Pay (SSP), 12-month rolling sickness balance, and NHS Bradford Factor (S² × D) Stage 1–3 triggers.",
+      "2026/27 NHS Sick Pay & 12-Month Rolling Sickness Calculator (Agenda for Change Section 14): calculates 1 to 6 months Full Pay and 2 to 6 months Half Pay + £123.25/wk Statutory Sick Pay (SSP), 12-month rolling sickness balance, and NHS Bradford Factor (S² × D) Stage 1–3 triggers.",
   },
   openGraph: {
-    title: "NHS Sick Pay & 12-Month Rolling Sickness Calculator 2026/27 | NetPayScale UK",
+    title: "NHS Sick Pay Calculator 2026/27: Full, Half & SSP | NetPayScale UK",
     description:
-      "Instant NHS Agenda for Change Section 14 sick pay and 12-month rolling sickness calculator. Check Full Pay, Half Pay + £118.75/wk SSP, and Bradford Factor triggers.",
+      "Instant NHS Agenda for Change Section 14 sick pay and 12-month rolling sickness calculator. Check Full Pay, Half Pay + £123.25/wk SSP, and Bradford Factor triggers.",
     url: "https://netpayscale.uk/sick-pay-calculator/",
     siteName: "NetPayScale UK",
     locale: "en_GB",
@@ -75,7 +75,7 @@ export default function SickPayCalculatorPage() {
         },
         featureList: [
           "Agenda for Change Section 14 Occupational Sick Pay (1 to 6 Months Full & Half Pay)",
-          "2026/27 Statutory Sick Pay (SSP) £118.75/week (£514.58/month) Net Pay Calculator",
+          "2026/27 Statutory Sick Pay (SSP) £123.25/week (£534.08/month) Net Pay Calculator",
           "12-Month Rolling Sickness Window Remaining Entitlement Calculator",
           "NHS Bradford Factor (S² × D) Stage 1, Stage 2 & Stage 3 Absence Trigger Model",
         ],
@@ -104,7 +104,7 @@ export default function SickPayCalculatorPage() {
             name: "What is the Statutory Sick Pay (SSP) rate for 2026/27 and how is NHS half pay calculated?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "For 2026/27, UK Statutory Sick Pay (SSP) is £118.75 per week (£514.58 per calendar month) for up to 28 weeks, subject to earning at least £125/week (Lower Earnings Limit). During the NHS Half Pay phase, you receive 50% of your normal gross pay PLUS £118.75/wk SSP (capped at 100% full pay), allowing most NHS staff to keep 62% to 68% of their normal net take-home pay.",
+              text: "For 2026/27 (from 6 April 2026), UK Statutory Sick Pay (SSP) is £123.25 per week (£534.08 per calendar month) or 80% of average weekly earnings if lower, payable from Day 1 for up to 28 weeks with no Lower Earnings Limit. During the NHS Half Pay phase, you receive 50% of your normal gross pay PLUS £123.25/wk SSP (capped at 100% full pay), allowing most NHS staff to keep 62% to 68% of their normal net take-home pay.",
             },
           },
           {
@@ -145,14 +145,14 @@ export default function SickPayCalculatorPage() {
         <header className="space-y-4 max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold uppercase tracking-wider">
             <HeartPulse className="w-3.5 h-3.5" />
-            Agenda for Change Section 14 • 12-Month Rolling Window &amp; 2026/27 SSP (£118.75/wk)
+            Agenda for Change Section 14 • 12-Month Rolling Window &amp; 2026/27 SSP (£123.25/wk)
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
             NHS Sick Pay &amp; 12-Month Rolling Sickness Calculator{" "}
             <span className="text-rose-600">2026/27</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Check your exact <strong>NHS occupational sick pay entitlement (1 to 6 months Full Pay &amp; Half Pay)</strong> with <strong>NetPayScale UK</strong>, calculate your remaining <strong>12-month rolling sickness balance &amp; Bradford Factor (`S² × D`)</strong>, and see how much net cash you keep during <strong>Half Pay + Statutory Sick Pay (`£118.75/wk SSP`)</strong>.
+            Check your exact <strong>NHS occupational sick pay entitlement (1 to 6 months Full Pay &amp; Half Pay)</strong> with <strong>NetPayScale UK</strong>, calculate your remaining <strong>12-month rolling sickness balance &amp; Bradford Factor (S² × D)</strong>, and see how much net cash you keep during <strong>Half Pay + Statutory Sick Pay (£123.25/wk SSP)</strong>.
           </p>
         </header>
 
@@ -162,7 +162,7 @@ export default function SickPayCalculatorPage() {
             Quick Answer: 2026/27 NHS Sick Pay (Section 14), 12-Month Rolling Window &amp; SSP
           </div>
           <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
-            Under <strong>NHS Agenda for Change Section 14</strong>, paid sick leave rises with reckonable service from <strong>1 month Full Pay + 2 months Half Pay (Year 1)</strong> up to <strong>6 months Full Pay + 6 months Half Pay (after 5 years completed service)</strong>. Entitlement is calculated over a <strong>12-month rolling sickness window</strong>: on the first day of any absence, ESR looks back 365 days and deducts any sick days already taken. During the Half Pay phase, <strong>2026/27 Statutory Sick Pay (£118.75/week = £514.58/month)</strong> is added on top of 50% occupational pay, meaning a Band 5 or Band 6 clinician retains <strong>~64%–68% of their normal net monthly take-home pay</strong>.
+            Under <strong>NHS Agenda for Change Section 14</strong>, paid sick leave rises with reckonable service from <strong>1 month Full Pay + 2 months Half Pay (Year 1)</strong> up to <strong>6 months Full Pay + 6 months Half Pay (after 5 years completed service)</strong>. Entitlement is calculated over a <strong>12-month rolling sickness window</strong>: on the first day of any absence, ESR looks back 365 days and deducts any sick days already taken. During the Half Pay phase, <strong>2026/27 Statutory Sick Pay (£123.25/week = £534.08/month)</strong> is added on top of 50% occupational pay, meaning a Band 5 or Band 6 clinician retains <strong>~64%–69% of their normal net monthly take-home pay</strong>.
           </p>
         </section>
 
@@ -219,7 +219,7 @@ export default function SickPayCalculatorPage() {
               2026/27 NHS Full Pay vs. Half Pay + SSP Monthly Take-Home Chart
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Entry-step net monthly take-home pay during Full Pay vs. Half Pay + SSP (£514.58/mo) after PAYE tax, NI, and NHS Pension.
+              Entry-step net monthly take-home pay during Full Pay vs. Half Pay + SSP (£534.08/mo) after PAYE tax, NI, and NHS Pension.
             </p>
           </div>
 
@@ -249,7 +249,7 @@ export default function SickPayCalculatorPage() {
                   });
                   const fullNet = res.netPay.monthly;
                   const fullGross = res.grossPay.monthly;
-                  const sspMo = (118.75 * 52) / 12;
+                  const sspMo = (123.25 * 52) / 12;
                   const halfGross = Math.min(fullGross, fullGross * 0.5 + sspMo);
                   const halfAnn = halfGross * 12;
                   const penRate = res.pensionContribution.annual / res.grossPay.annual;
@@ -372,7 +372,7 @@ export default function SickPayCalculatorPage() {
                     Managed under Long-Term Sickness &amp; Phased Return pathway (up to 4–6 weeks phased return on Full Pay)
                   </td>
                   <td className="py-3.5 px-4">
-                    Full Pay for 1–6 months by service tier, then Half Pay + £118.75/wk SSP (`£514.58/mo`)
+                    Full Pay for 1–6 months by service tier, then Half Pay + £123.25/wk SSP (£534.08/mo)
                   </td>
                 </tr>
               </tbody>

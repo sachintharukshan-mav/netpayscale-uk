@@ -1,9 +1,9 @@
 # NHS Band 4 Salary 2026/27 — Pay Scale Steps, Hourly Rate & Monthly Net Take-Home
 
-> Official 2026/27 NHS Agenda for Change Band 4 (Nursing Associate, Assistant Practitioner, Pharmacy Technician) salary breakdown: £28,392 to £31,157 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
+> Independent 2026/27 NHS Agenda for Change Band 4 (Nursing Associate, Assistant Practitioner, Pharmacy Technician) salary breakdown: £28,392 to £31,157 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
 
 Canonical: https://netpayscale.uk/bands/band-4/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## Band 4 Overview (Nursing Associate, Assistant Practitioner, Pharmacy Technician)
 - **2026/27 Gross Salary Range:** **£28,392** (Entry) to **£31,157** (Top Step)
@@ -15,8 +15,8 @@ Last updated: 2026-11-10
 
 | Pay Step (Tenure) | Annual Gross | Hourly Rate | Pension Tier (Mo) | Rest of UK Net/Mo | Scotland Net/Mo | Fringe (+5%) Net/Mo | Outer London (+15%) Net/Mo | Inner London (+20%) Net/Mo |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Entry (0 yrs) | £28,392 | £14.52/hr | 6.5% (£154/mo) | **£1,874/mo** | £1,876/mo | £1,953/mo | £2,145/mo | £2,196/mo |
-| After 3 years (Top) (3 yrs) | £31,157 | £15.93/hr | 8.3% (£216/mo) | **£1,990/mo** | £1,991/mo | £2,075/mo | £2,256/mo | £2,330/mo |
+| Entry (0 yrs) | £28,392 | £14.52/hr | 6.5% (£154/mo) | **£1,874/mo** | £1,877/mo | £1,953/mo | £2,145/mo | £2,196/mo |
+| After 3 years (Top) (3 yrs) | £31,157 | £15.93/hr | 8.3% (£216/mo) | **£1,990/mo** | £1,994/mo | £2,075/mo | £2,256/mo | £2,330/mo |
 
 ## Band 4 Entry (£28,392) Full-Time, Part-Time Pro-Rata & Night Shift Matrix
 

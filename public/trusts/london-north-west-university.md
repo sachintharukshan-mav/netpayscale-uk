@@ -1,9 +1,9 @@
 # London North West University Healthcare NHS Trust (R1K) - 2026/27 Salary Scales & Pay Bands
 
-> Official 2026/27 Agenda for Change salary and take-home pay tables for London North West University Healthcare NHS Trust (R1K). Includes Outer London (+15%, up to £6,137), starting Band 5 take-home pay, and hospital site allocations.
+> Independent 2026/27 Agenda for Change salary and take-home pay tables for London North West University Healthcare NHS Trust (R1K). Includes Outer London (+15%, up to £6,137), starting Band 5 take-home pay, and hospital site allocations.
 
 Canonical: https://netpayscale.uk/trusts/london-north-west-university/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key Trust Facts
 - **Trust Name:** London North West University Healthcare NHS Trust (London North West)

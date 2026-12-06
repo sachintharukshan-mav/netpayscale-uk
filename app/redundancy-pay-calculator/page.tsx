@@ -7,8 +7,7 @@ import { AffiliateCards } from "@/components/AffiliateCards";
 import { ChevronRight, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Redundancy & MARS Severance Calculator 2026/27 | Section 16 & £30k Tax-Free",
+  title: { absolute: "NHS Redundancy & MARS Pay Calculator 2026/27 (Sec 16)" },
   description:
     "Calculate your 2026/27 NHS Section 16 contractual redundancy pay (1 month per year of service up to 24 years, £80k cap) and NHS MARS voluntary severance after the £30,000 HMRC tax-free allowance.",
   alternates: {

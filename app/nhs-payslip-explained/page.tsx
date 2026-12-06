@@ -8,8 +8,7 @@ import EeatVerificationBlock from "@/components/EeatVerificationBlock";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Payslip Explained 2026/27: Every ESR Code (EN, AfC Absence, NP, WTD) Decoded",
+  title: { absolute: "NHS Payslip Explained 2026/27: ESR Codes Decoded" },
   description:
     "Decode every line on your 2026/27 NHS Electronic Staff Record (ESR) payslip. Find out what Night Duty EN, AfC Absence, NP, WTD Pay, PAID/DUE hours, and 1257L CUMUL mean, plus verify your shift enhancements.",
   alternates: {
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
   },
   other: {
     "ai-summary":
-      "On an NHS Electronic Staff Record (ESR) payslip: 'EN' stands for Section 2 Unsocial Hours Enhancement (+44%/+88% Bands 2–3; +30%/+60% Bands 4–9); 'AfC Absence' is Section 13.9 average unsocial hours holiday pay top-up paid when taking annual leave; 'NP' means Non-Pensionable (used for overtime holiday pay 'AfC Absence NP'); and 'WTD Pay' is rolled-up +12.07% Working Time Directive holiday pay on Bank shifts.",
+      "On an NHS Electronic Staff Record (ESR) payslip: 'EN' stands for Section 2 Table 2 Unsocial Hours Enhancement (+41%/+83% Band 2; +35%/+69% Band 3; +30%/+60% Bands 4–9); 'AfC Absence' is Section 13.9 average unsocial hours holiday pay top-up paid when taking annual leave; 'NP' means Non-Pensionable (used for overtime holiday pay 'AfC Absence NP'); and 'WTD Pay' is rolled-up +12.07% Working Time Directive holiday pay on Bank shifts.",
   },
   openGraph: {
     title:

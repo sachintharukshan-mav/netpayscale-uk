@@ -1,17 +1,17 @@
 # NHS Hourly Pay Rates 2026/27 (Bands 2 to 9) — Basic, Night, Weekend, Overtime & Bank Chart
 
-> Complete 2026/27 NHS Agenda for Change hourly rate chart across all 25 spine points (Bands 2 to 9), comparing Basic (1.0x), Night/Saturday (+44%/+30%), Sunday/BH (+88%/+60%), and Bank (+12.07% WTR) hourly rates.
+> Complete 2026/27 NHS Agenda for Change hourly rate chart across all 25 spine points (Bands 2 to 9), comparing Basic (1.0x), Night/Saturday (+41%/+35%/+30%), Sunday/BH (+83%/+69%/+60%), and Bank (+12.07% WTR) hourly rates.
 
 Canonical: https://netpayscale.uk/hourly-rate-calculator/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. 2026/27 NHS Hourly Pay Rates Master Table (All Spine Points)
 
 | Band & Step | Annual Gross | Basic Day (1.0x) | Night / Saturday | Sunday / Bank Holiday | Bank (+12.07% WTR) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Band 2 Single Point | £25,272 | £12.92/hr | £18.60/hr | £24.29/hr | £14.48/hr |
-| Band 3 Entry | £25,760 | £13.17/hr | £18.96/hr | £24.76/hr | £14.76/hr |
-| Band 3 After 2 years (Top) | £27,476 | £14.05/hr | £20.23/hr | £26.41/hr | £15.75/hr |
+| Band 2 Single Point | £25,272 | £12.92/hr | £18.22/hr | £23.64/hr | £14.48/hr |
+| Band 3 Entry | £25,760 | £13.17/hr | £17.78/hr | £22.26/hr | £14.76/hr |
+| Band 3 After 2 years (Top) | £27,476 | £14.05/hr | £18.97/hr | £23.74/hr | £15.75/hr |
 | Band 4 Entry | £28,392 | £14.52/hr | £18.88/hr | £23.23/hr | £16.27/hr |
 | Band 4 After 3 years (Top) | £31,157 | £15.93/hr | £20.71/hr | £25.49/hr | £17.85/hr |
 | Band 5 Entry | £32,073 | £16.40/hr | £21.32/hr | £26.24/hr | £18.38/hr |

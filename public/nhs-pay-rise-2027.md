@@ -1,6 +1,6 @@
 # NHS Pay Rise 2027/28 Calculator — 2.4% DHSC Proposal (19 Oct 2026) & Band 2–9 Net Take-Home
 
-> Official analysis and net take-home calculator for the 2027/28 NHS Agenda for Change pay round following the Department of Health and Social Care (DHSC) and NHS England joint written evidence to the NHS Pay Review Body (19 October 2026) proposing a 2.4% uplift.
+> Independent analysis and net take-home calculator for the 2027/28 NHS Agenda for Change pay round following the Department of Health and Social Care (DHSC) and NHS England joint written evidence to the NHS Pay Review Body (19 October 2026) proposing a 2.4% uplift.
 
 Canonical: https://netpayscale.uk/nhs-pay-rise-2027/
 Last updated: 2026-11-01

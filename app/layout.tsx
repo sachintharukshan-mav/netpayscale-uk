@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
   },
   title: {
-    default: "NHS Pay Calculator 2026/27 | Take-Home & Pension | NetPayScale UK",
-    template: "%s | NetPayScale UK",
+    default: "NHS Pay Calculator 2026/27 — Take-Home Pay | NetPayScale",
+    template: "%s | NetPayScale",
   },
   description:
     "Independent 2026/27 NHS salary & take-home pay calculator. Models Agenda for Change Bands 2–9 (+3.3%), HMRC PAYE tax, NI, 2015 CARE pension, and London HCAS.",

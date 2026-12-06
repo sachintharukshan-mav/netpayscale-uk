@@ -8,7 +8,7 @@ import WalesPayClient from "@/components/WalesPayClient";
 import AdPlaceholder from "@/components/AdPlaceholder";
 
 export const metadata: Metadata = {
-  title: "NHS Wales Pay Calculator 2026/27 (GIG Cymru 36.5-Hour Week & Band 2–9 Scales)",
+  title: { absolute: "NHS Wales Pay Calculator 2026/27 (36.5h GIG Cymru)" },
   description:
     "2026/27 NHS Wales (GIG Cymru) salary, hourly rate, and take-home pay calculator: +3.3% AfC uplift and 36.5-hour working week across all 7 Welsh Health Boards.",
   alternates: {

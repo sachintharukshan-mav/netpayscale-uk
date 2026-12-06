@@ -11,8 +11,7 @@ import EeatVerificationBlock from "@/components/EeatVerificationBlock";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Part-Time & Pro-Rata Salary Calculator 2026/27: 15h, 22.5h & 30h WTE Pay",
+  title: { absolute: "NHS Part-Time & Pro-Rata Pay Calculator 2026/27" },
   description:
     "Calculate your 2026/27 NHS part-time and pro-rata net take-home pay for 15, 18.75, 22.5, and 30 hours/week across Bands 2 to 9. Includes pro-rata HCAS, WTE pension tiers, and part-time holiday hours.",
   alternates: {

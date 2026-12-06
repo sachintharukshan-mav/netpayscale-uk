@@ -130,6 +130,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/nhs-on-costs-calculator/" className="hover:text-zinc-950 transition-colors font-medium text-[#005EB8]">
+                  NHS Salary On-Costs Calculator
+                </Link>
+              </li>
+              <li>
                 <Link href="/trusts/" className="hover:text-zinc-950 transition-colors font-medium text-[#005EB8]">
                   Top 50 NHS Trusts Directory
                 </Link>

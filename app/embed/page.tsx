@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Embed NHS Salary Calculator 2026/27 (Free Widget)",
+  title: { absolute: "Embed Free NHS Salary Calculator Widget (2026/27)" },
   description:
     "Embed our independent 2026/27 NHS Agenda for Change (+3.3%) salary, take-home pay, and pension calculator on your website or intranet for free with 1-click HTML.",
   alternates: {

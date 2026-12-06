@@ -15,8 +15,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Salary & Visa Guide for International Recruits (2026/27) | Filipino, Indian & Overseas Nurses",
+  title: { absolute: "NHS Salary & Visa Pay Guide 2026/27 | Overseas Nurses" },
   description:
     "Complete 2026/27 NHS salary, take-home pay, and visa guide for international nurses, doctors, and healthcare staff. Calculate pre-OSCE vs post-OSCE pay, Health and Care Worker Visa thresholds, IHS exemptions, and remittances.",
   alternates: {

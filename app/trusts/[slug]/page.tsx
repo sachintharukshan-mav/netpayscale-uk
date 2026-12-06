@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import trustsData from "@/data/nhs_trusts.json";
+import { TRUST_PILOT_INSIGHTS } from "@/data/trust_pilot_insights";
 import nhsData from "@/data/nhs_afc_2026.json";
 import { calculateNHSPay } from "@/lib/calculator";
 import { formatCurrency, formatHourlyRate } from "@/lib/formatters";
@@ -41,11 +42,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "NHS Trust Pay Scales" };
   }
 
-  const title = `${trust.name} Pay Scales 2026/27`;
+  const fullCandidate = `${trust.name} Pay Scales 2026/27`;
+  const shortCandidate = `${trust.shortName} NHS Pay Scales 2026/27`;
+  const titleText =
+    fullCandidate.length <= 60
+      ? fullCandidate
+      : shortCandidate.length <= 60
+      ? shortCandidate
+      : `${trust.shortName} Pay 2026/27`.slice(0, 60);
   const description = `2026/27 Agenda for Change pay bands for ${trust.name} (${trust.code}): Band 5 starting £${trust.band5StartingGross.toLocaleString("en-GB")}/yr with ${trust.hcasRate}. Sites: ${trust.majorHospitals.slice(0, 2).join(", ")}.`;
 
   return {
-    title,
+    title: { absolute: titleText },
     description,
     alternates: {
       canonical: `https://netpayscale.uk/trusts/${trust.id}/`,
@@ -57,7 +65,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       "ai-summary": `2026/27 NHS Agenda for Change pay scale for ${trust.name} (${trust.code}). Starting Band 5 earns £${trust.band5StartingGross}/yr gross (£${trust.band5StartingNetMonthly}/mo net) under ${trust.hcasRate}. Features pay step breakdown for Bands 2 to 8a, unsocial hours rates, and hospital site allocations.`,
     },
     openGraph: {
-      title,
+      title: titleText,
       description,
       url: `https://netpayscale.uk/trusts/${trust.id}/`,
       siteName: "NetPayScale UK",
@@ -143,6 +151,24 @@ export default async function TrustDetailPage({ params }: PageProps) {
     .filter((t) => t.id !== trust.id && (t.region === trust.region || t.hcasZone === trust.hcasZone))
     .slice(0, 4);
 
+  const pilotInsight = TRUST_PILOT_INSIGHTS[trust.id];
+  const band5Row = trustBandRows.find((r) => r?.band === "Band 5");
+  const band6Row = trustBandRows.find((r) => r?.band === "Band 6");
+  const band7Row = trustBandRows.find((r) => r?.band === "Band 7");
+  const affordabilityRows = pilotInsight
+    ? [
+        { label: "Band 5 Entry (Newly Qualified)", netMonthly: band5Row?.entry.monthlyNet ?? trust.band5StartingNetMonthly },
+        { label: "Band 5 Top Step (4+ Years)", netMonthly: band5Row?.top.monthlyNet ?? 2381 },
+        { label: "Band 6 Entry (Specialist / Sister)", netMonthly: band6Row?.entry.monthlyNet ?? 2430 },
+        { label: "Band 7 Entry (Ward Manager / ACP)", netMonthly: band7Row?.entry.monthlyNet ?? 2934 },
+      ].map((r) => {
+        const rentPct1Bed = Math.round((pilotInsight.onsRent1Bed / r.netMonthly) * 100);
+        const leftAfter1Bed = Math.round(r.netMonthly - pilotInsight.onsRent1Bed);
+        const leftAfter2BedSplit = Math.round(r.netMonthly - pilotInsight.onsRent2Bed / 2);
+        return { ...r, rentPct1Bed, leftAfter1Bed, leftAfter2BedSplit };
+      })
+    : [];
+
   // Structured JSON-LD Schema
   const jsonLd = {
     "@context": "https://schema.org",
@@ -210,6 +236,14 @@ export default async function TrustDetailPage({ params }: PageProps) {
               text: `${trust.name} operates major clinical sites including ${trust.majorHospitals.join(", ")}.`,
             },
           },
+          ...(pilotInsight?.localFaqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: f.answer,
+            },
+          })) ?? []),
         ],
       },
     ],
@@ -266,7 +300,7 @@ export default async function TrustDetailPage({ params }: PageProps) {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Official Agenda for Change pay bands, High Cost Area Supplement (HCAS) weighting, and estimated net monthly pay for clinical and non-clinical healthcare staff across {trust.shortName}.
+            2026/27 Agenda for Change pay bands, High Cost Area Supplement (HCAS) weighting, and estimated net monthly pay for clinical and non-clinical healthcare staff across {trust.shortName}.
           </p>
         </div>
 
@@ -469,6 +503,110 @@ export default async function TrustDetailPage({ params }: PageProps) {
           </p>
         </section>
 
+        {/* Pilot 15 Trust Deep Local Affordability & ONS Rent vs Net Pay Analysis */}
+        {pilotInsight && affordabilityRows.length > 0 && (
+          <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md mb-1.5">
+                  ONS 2026 Private Rent vs. Net Take-Home Index
+                </span>
+                <h2 className="text-lg sm:text-xl font-black text-slate-900">
+                  Real Living Affordability at {trust.shortName} ({pilotInsight.onsLocalAuthority})
+                </h2>
+                <p className="text-xs text-slate-500 mt-1">
+                  {pilotInsight.onsRentSourceNote} compared against verified 2026/27 {trust.shortName} monthly net take-home pay.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-2 shrink-0 font-mono text-xs">
+                <div className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+                  <span className="text-[10px] font-sans text-slate-500 block">ONS 1-Bed Avg</span>
+                  <strong className="text-slate-950 text-sm">£{pilotInsight.onsRent1Bed.toLocaleString("en-GB")}/mo</strong>
+                </div>
+                <div className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+                  <span className="text-[10px] font-sans text-slate-500 block">ONS 2-Bed Avg</span>
+                  <strong className="text-slate-950 text-sm">£{pilotInsight.onsRent2Bed.toLocaleString("en-GB")}/mo</strong>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              {pilotInsight.localPayContext}
+            </p>
+
+            <div tabIndex={0} role="region" aria-label={`${trust.shortName} net pay vs local rent affordability`} className="overflow-x-auto rounded-xl border border-slate-200/80">
+              <table className="w-full text-left text-xs font-mono border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50 font-sans font-semibold text-slate-600">
+                    <th scope="col" className="py-2.5 px-4">Clinical Grade at {trust.shortName}</th>
+                    <th scope="col" className="py-2.5 px-4 text-right">Net Monthly Pay</th>
+                    <th scope="col" className="py-2.5 px-4 text-right">Solo 1-Bed % of Net</th>
+                    <th scope="col" className="py-2.5 px-4 text-right">Cash Left (Solo 1-Bed)</th>
+                    <th scope="col" className="py-2.5 px-4 text-right">Cash Left (Shared 2-Bed)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-800">
+                  {affordabilityRows.map((ar) => (
+                    <tr key={ar.label} className="hover:bg-slate-50/70">
+                      <th scope="row" className="py-2.5 px-4 font-sans font-bold text-slate-950">
+                        {ar.label}
+                      </th>
+                      <td className="py-2.5 px-4 text-right font-bold text-emerald-700 tabular-nums">
+                        {formatCurrency(Math.round(ar.netMonthly))}/mo
+                      </td>
+                      <td className="py-2.5 px-4 text-right tabular-nums">
+                        <span
+                          className={`font-bold ${
+                            ar.rentPct1Bed >= 65
+                              ? "text-rose-700"
+                              : ar.rentPct1Bed >= 45
+                              ? "text-amber-700"
+                              : "text-emerald-700"
+                          }`}
+                        >
+                          {ar.rentPct1Bed}%
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-4 text-right font-bold text-slate-900 tabular-nums">
+                        {formatCurrency(ar.leftAfter1Bed)}/mo
+                      </td>
+                      <td className="py-2.5 px-4 text-right font-semibold text-[#005EB8] tabular-nums">
+                        {formatCurrency(ar.leftAfter2BedSplit)}/mo
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* 3 Local Operational Insight Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 space-y-1.5">
+                <h3 className="font-bold text-slate-950">Pay &amp; Allowance Rule</h3>
+                <p className="text-slate-600 leading-relaxed">{pilotInsight.devolvedOrHcasRule}</p>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 space-y-1.5">
+                <h3 className="font-bold text-slate-950">Commute, Rail &amp; Parking Reality</h3>
+                <p className="text-slate-600 leading-relaxed">{pilotInsight.commuteAndSiteNote}</p>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 space-y-1.5">
+                <h3 className="font-bold text-slate-950">Trust Staff Bank &amp; Shifts</h3>
+                <p className="text-slate-600 leading-relaxed">{pilotInsight.staffBankAndShiftNote}</p>
+              </div>
+            </div>
+
+            {/* Visible Local Trust FAQs */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100 text-xs">
+              {pilotInsight.localFaqs.map((faq) => (
+                <div key={faq.question} className="rounded-xl bg-blue-50/40 border border-blue-200/70 p-4 space-y-1">
+                  <h3 className="font-bold text-slate-900">{faq.question}</h3>
+                  <p className="text-slate-600 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Hospital Campuses & Sites */}
         <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs space-y-4">
           <div className="border-b border-slate-100 pb-3">
@@ -514,7 +652,7 @@ export default async function TrustDetailPage({ params }: PageProps) {
                 Model Your Exact Take-Home Pay at {trust.shortName}
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Add night shifts (+30% / +44%), Sunday shifts (+60% / +88%), student loans (Plan 1, 2, 4, 5, Postgraduate), or part-time contracted hours to see your exact monthly ESR bank deposit.
+                Add night shifts (+41% Band 2, +35% Band 3, +30% Bands 4–9), Sunday shifts (+83% / +69% / +60%), student loans (Plan 1, 2, 4, 5, Postgraduate), or part-time contracted hours to see your exact monthly ESR bank deposit.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">

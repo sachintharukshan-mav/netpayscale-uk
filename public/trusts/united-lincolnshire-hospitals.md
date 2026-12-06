@@ -1,9 +1,9 @@
 # United Lincolnshire Hospitals NHS Trust (RWD) - 2026/27 Salary Scales & Pay Bands
 
-> Official 2026/27 Agenda for Change salary and take-home pay tables for United Lincolnshire Hospitals NHS Trust (RWD). Includes Standard National (No HCAS), starting Band 5 take-home pay, and hospital site allocations.
+> Independent 2026/27 Agenda for Change salary and take-home pay tables for United Lincolnshire Hospitals NHS Trust (RWD). Includes Standard National (No HCAS), starting Band 5 take-home pay, and hospital site allocations.
 
 Canonical: https://netpayscale.uk/trusts/united-lincolnshire-hospitals/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key Trust Facts
 - **Trust Name:** United Lincolnshire Hospitals NHS Trust (United Lincolnshire)

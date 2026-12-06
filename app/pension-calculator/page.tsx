@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "NHS Pension Calculator 2026/27 (2015 CARE & Lump Sum)",
+  title: { absolute: "NHS Pension Calculator 2026/27: 2015 CARE & Lump Sum" },
   description:
     "2026/27 NHS 2015 CARE Pension calculator: 1/54th annual pension pot, early retirement factors (55–68), 12:1 lump sum commutation, and PAYE tax relief.",
   alternates: {

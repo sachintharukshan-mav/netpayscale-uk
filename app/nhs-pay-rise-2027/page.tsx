@@ -11,8 +11,7 @@ import EeatVerificationBlock from "@/components/EeatVerificationBlock";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Pay Rise 2027/28 Calculator: 2.4% DHSC Offer, Band 2–9 Scales & Net Pay",
+  title: { absolute: "NHS Pay Rise 2027/28 Calculator: 2.4% Offer & Net Pay" },
   description:
     "Calculate your 2027/28 NHS Agenda for Change take-home pay under the government's 2.4% PRB proposal (published 19 Oct 2026). Full Band 2 to 9 2027/28 salary tables, hourly rates, and net monthly gain after frozen tax thresholds.",
   alternates: {

@@ -1,9 +1,9 @@
 # NHS Pharmacy Technician Salary 2026/27 (Band 4) — Pay Scale, Hourly Rate & Take-Home Pay
 
-> Official 2026/27 NHS Pharmacy Technician (Band 4) salary UK: £28,392 to £31,157 gross per year (£14.52/hr). Monthly net take-home pay is £1,874/mo at entry and £1,990/mo at top step after PAYE tax, NI, and 6.5% CARE pension.
+> Independent 2026/27 NHS Pharmacy Technician (Band 4) salary UK: £28,392 to £31,157 gross per year (£14.52/hr). Monthly net take-home pay is £1,874/mo at entry and £1,990/mo at top step after PAYE tax, NI, and 6.5% CARE pension.
 
 Canonical: https://netpayscale.uk/roles/pharmacy-technician/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key 2026/27 Pay Facts for NHS Pharmacy Technician (Band 4)
 - **Agenda for Change Band:** Band 4
@@ -11,7 +11,7 @@ Last updated: 2026-11-10
 - **Top Step Gross Salary:** £31,157/yr (£15.93/hr)
 - **Basic Daytime Hourly Rate:** £14.52/hr | **Night/Saturday Rate:** £18.88/hr | **Sunday/BH Rate:** £23.23/hr
 - **Monthly Net Take-Home (National):** **£1,874/mo** (Entry) to **£1,990/mo** (Top Step)
-- **Regional Entry Net Pay:** Inner London (+20%): **£2,196/mo** | Outer London (+15%): **£2,145/mo** | Fringe (+5%): **£1,953/mo** | Scotland: **£1,876/mo**
+- **Regional Entry Net Pay:** Inner London (+20%): **£2,196/mo** | Outer London (+15%): **£2,145/mo** | Fringe (+5%): **£1,953/mo** | Scotland: **£1,877/mo**
 
 ## 2. Pharmacy Technician (Band 4) Pay Step Progression Table (2026/27)
 

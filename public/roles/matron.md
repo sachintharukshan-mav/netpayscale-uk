@@ -1,9 +1,9 @@
 # NHS Matron Salary 2026/27 (Band 8a) — Pay Scale, Hourly Rate & Take-Home Pay
 
-> Official 2026/27 NHS Matron (Band 8a) salary UK: £57,528 to £64,750 gross per year (£29.42/hr). Monthly net take-home pay is £3,353/mo at entry and £3,663/mo at top step after PAYE tax, NI, and 10.7% CARE pension.
+> Independent 2026/27 NHS Matron (Band 8a) salary UK: £57,528 to £64,750 gross per year (£29.42/hr). Monthly net take-home pay is £3,353/mo at entry and £3,663/mo at top step after PAYE tax, NI, and 10.7% CARE pension.
 
 Canonical: https://netpayscale.uk/roles/matron/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key 2026/27 Pay Facts for NHS Matron (Band 8a)
 - **Agenda for Change Band:** Band 8a
@@ -11,7 +11,7 @@ Last updated: 2026-11-10
 - **Top Step Gross Salary:** £64,750/yr (£33.11/hr)
 - **Basic Daytime Hourly Rate:** £29.42/hr | **Night/Saturday Rate:** £38.25/hr | **Sunday/BH Rate:** £47.07/hr
 - **Monthly Net Take-Home (National):** **£3,353/mo** (Entry) to **£3,663/mo** (Top Step)
-- **Regional Entry Net Pay:** Inner London (+20%): **£3,728/mo** | Outer London (+15%): **£3,616/mo** | Fringe (+5%): **£3,450/mo** | Scotland: **£3,217/mo**
+- **Regional Entry Net Pay:** Inner London (+20%): **£3,728/mo** | Outer London (+15%): **£3,616/mo** | Fringe (+5%): **£3,450/mo** | Scotland: **£3,221/mo**
 
 ## 2. Matron (Band 8a) Pay Step Progression Table (2026/27)
 

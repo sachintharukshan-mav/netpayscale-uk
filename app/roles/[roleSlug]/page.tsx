@@ -6,14 +6,12 @@ import {
   getAllRoleHubs,
   getRoleHubBySlug,
 } from "@/lib/pseo-matrix";
+import { ROLE_DEEP_INSIGHTS } from "@/data/role_deep_insights";
 import nhsData from "@/data/nhs_afc_2026.json";
 import { calculateNHSPay } from "@/lib/calculator";
 import { formatCurrency, formatHourlyRate } from "@/lib/formatters";
 import Calculator from "@/components/Calculator";
 import AdPlaceholder from "@/components/AdPlaceholder";
-import AffiliateCards from "@/components/AffiliateCards";
-import FAQSection from "@/components/FAQSection";
-import EeatVerificationBlock from "@/components/EeatVerificationBlock";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 import { MagneticBentoContainer } from "@/components/MagneticBento";
 
@@ -71,16 +69,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     maxStepIdx > 0
       ? `${formatCurrency(entryCalc.baseSalary.annual)}–${formatCurrency(topCalc.baseSalary.annual)}`
       : formatCurrency(entryCalc.baseSalary.annual);
-  const title = isAcp
-    ? `ACP Salary UK 2026/27: Band 7 & 8a Pay (${netRange} Net)`
+  const candidateWithNet = isAcp
+    ? `ACP Salary UK 2026/27: Band 7 & 8a (${netRange} Net)`
     : `NHS ${role.roleName} Salary 2026/27 (${role.band}: ${netRange})`;
+  const candidateNoNet = `NHS ${role.roleName} Salary 2026/27 (${role.band})`;
+  const candidateCompact = `${role.roleName} NHS Pay 2026/27 (${role.band})`;
+  const fullTitle =
+    candidateWithNet.length <= 60
+      ? candidateWithNet
+      : candidateNoNet.length <= 60
+      ? candidateNoNet
+      : candidateCompact.slice(0, 60);
   const description = isAcp
     ? `2026/27 ACP salary UK (${grossRange} gross, ${netRange} net). Band 7 & 8a Advanced Clinical Practitioner pay scale, hourly rate, and 2015 CARE pension.`
     : `2026/27 NHS ${role.roleName} (${role.band}) pay: ${grossRange} gross (${formatHourlyRate(entryCalc.hourlyRate)}), ${netRange} take-home after tax, NI, and ${entryCalc.pensionTierLabel} pension.`;
   const canonicalUrl = `https://netpayscale.uk/roles/${role.roleSlug}/`;
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: {
       canonical: canonicalUrl,
@@ -92,7 +98,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "ai-summary": description,
     },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: "NetPayScale UK",
@@ -103,13 +109,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: "https://netpayscale.uk/og-image.png",
           width: 1200,
           height: 630,
-          alt: title,
+          alt: fullTitle,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
       images: ["https://netpayscale.uk/og-image.png"],
     },
@@ -312,6 +318,18 @@ export default async function RolePillarPage({ params }: Props) {
   );
   const annualPensionAccrualTop = Math.round(topCalc.baseSalary.annual / 54);
   const innerLondonEntry = regionalMatrix[3].entry;
+  const deepInsight = ROLE_DEEP_INSIGHTS[role.roleSlug];
+  const workedRoleCalc = deepInsight
+    ? calculateNHSPay(deepInsight.workedPayslip.input)
+    : null;
+  const compareFromCalc =
+    deepInsight?.bandJumpTrap.compareFrom
+      ? calculateNHSPay(deepInsight.bandJumpTrap.compareFrom)
+      : null;
+  const compareToCalc =
+    deepInsight?.bandJumpTrap.compareTo
+      ? calculateNHSPay(deepInsight.bandJumpTrap.compareTo)
+      : null;
 
   const canonicalUrl = `https://netpayscale.uk/roles/${role.roleSlug}/`;
 
@@ -406,6 +424,14 @@ export default async function RolePillarPage({ params }: Props) {
               text: `Typical entry requirements: ${role.typicalQualification} (${role.registrationBody}). ${role.progressionSummary}`,
             },
           },
+          ...(deepInsight?.extraFaqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: f.answer,
+            },
+          })) ?? []),
         ],
       },
     ],
@@ -547,8 +573,7 @@ export default async function RolePillarPage({ params }: Props) {
             <div className="flex items-center gap-1.5 font-bold text-emerald-900">
               <span className="w-2 h-2 rounded-full bg-cash-emerald pulse-glow-dot shrink-0" />
               <span>
-                Direct Answer · 2026/27 Official NHS {role.roleName} Pay
-                Benchmark
+                Direct Answer · 2026/27 NHS {role.roleName} Pay Benchmark
               </span>
             </div>
             <p className="text-xs sm:text-sm leading-relaxed">
@@ -821,6 +846,134 @@ export default async function RolePillarPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {/* Treatment Cohort Deep Role Analysis: Worked ESR Payslip, Band-Jump Trap & Payroll Pitfalls */}
+        {deepInsight && workedRoleCalc && (
+          <section className="rounded-xl border border-zinc-200/90 bg-white p-6 sm:p-7 shadow-xs space-y-6">
+            <div className="border-b border-zinc-100 pb-4">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#005EB8]">
+                Clinical Payroll Deep-Dive · {role.roleName} ({role.band})
+              </span>
+              <h2 className="text-base sm:text-lg font-bold text-zinc-950 mt-0.5">
+                Worked Monthly ESR Payslip, Band-Jump Reality &amp; Payroll Audit
+              </h2>
+            </div>
+
+            {/* Worked ESR Payslip */}
+            <div className="rounded-xl border border-blue-200/80 bg-blue-50/30 p-5 space-y-4">
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-zinc-950">
+                  {deepInsight.workedPayslip.title}
+                </h3>
+                <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
+                  {deepInsight.workedPayslip.context}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs font-mono">
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">Monthly Gross</span>
+                  <strong className="text-zinc-950 text-sm">{formatCurrency(workedRoleCalc.grossPay.monthly)}</strong>
+                </div>
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">Pension ({workedRoleCalc.pensionTierLabel})</span>
+                  <strong className="text-indigo-700 text-sm">−{formatCurrency(workedRoleCalc.pensionContribution.monthly)}</strong>
+                </div>
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">PAYE Tax</span>
+                  <strong className="text-rose-700 text-sm">−{formatCurrency(workedRoleCalc.incomeTax.monthly)}</strong>
+                </div>
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">Class 1 NI</span>
+                  <strong className="text-rose-700 text-sm">−{formatCurrency(workedRoleCalc.nationalInsurance.monthly)}</strong>
+                </div>
+                <div className="rounded-lg bg-white border border-zinc-200/80 p-3">
+                  <span className="text-[10px] font-sans text-zinc-500 block">Student Loan</span>
+                  <strong className="text-amber-700 text-sm">
+                    {workedRoleCalc.studentLoanDeduction.monthly > 0 ? `−${formatCurrency(workedRoleCalc.studentLoanDeduction.monthly)}` : "£0"}
+                  </strong>
+                </div>
+                <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3">
+                  <span className="text-[10px] font-sans text-emerald-800 font-semibold block">Net In-Bank</span>
+                  <strong className="text-emerald-700 text-sm">{formatCurrency(workedRoleCalc.netPay.monthly)}/mo</strong>
+                </div>
+              </div>
+
+              <p className="text-xs text-zinc-700 leading-relaxed border-t border-blue-200/60 pt-3">
+                <strong className="text-zinc-950">ESR Payroll Check:</strong> {deepInsight.workedPayslip.esrNote}
+              </p>
+            </div>
+
+            {/* Band Jump Trap Comparator */}
+            <div className="rounded-xl border border-amber-200/90 bg-amber-50/40 p-5 space-y-3">
+              <h3 className="text-sm font-bold text-zinc-950">
+                {deepInsight.bandJumpTrap.heading}
+              </h3>
+              <p className="text-xs text-zinc-700 leading-relaxed">
+                {deepInsight.bandJumpTrap.summary}
+              </p>
+              {compareFromCalc && compareToCalc && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs font-mono">
+                  <div className="rounded-lg bg-white border border-amber-200/70 p-3">
+                    <span className="text-[10px] font-sans text-zinc-500 block">
+                      {deepInsight.bandJumpTrap.compareFromLabel}
+                    </span>
+                    <strong className="text-zinc-950 text-sm block mt-0.5">
+                      {formatCurrency(compareFromCalc.netPay.monthly)}/mo net
+                    </strong>
+                    <span className="text-[10px] text-zinc-500">
+                      Gross: {formatCurrency(compareFromCalc.grossPay.annual)}/yr
+                    </span>
+                  </div>
+                  <div className="rounded-lg bg-white border border-amber-200/70 p-3">
+                    <span className="text-[10px] font-sans text-zinc-500 block">
+                      {deepInsight.bandJumpTrap.compareToLabel}
+                    </span>
+                    <strong className="text-zinc-950 text-sm block mt-0.5">
+                      {formatCurrency(compareToCalc.netPay.monthly)}/mo net
+                    </strong>
+                    <span className="text-[10px] text-zinc-500">
+                      Gross: {formatCurrency(compareToCalc.grossPay.annual)}/yr
+                    </span>
+                  </div>
+                  <div className="rounded-lg bg-white border border-amber-200/70 p-3">
+                    <span className="text-[10px] font-sans text-zinc-500 block">Net Monthly Delta</span>
+                    <strong
+                      className={`text-sm block mt-0.5 ${
+                        compareToCalc.netPay.monthly - compareFromCalc.netPay.monthly >= 0
+                          ? "text-emerald-700"
+                          : "text-rose-700"
+                      }`}
+                    >
+                      {compareToCalc.netPay.monthly - compareFromCalc.netPay.monthly >= 0 ? "+" : "−"}
+                      {formatCurrency(Math.abs(compareToCalc.netPay.monthly - compareFromCalc.netPay.monthly))}/mo
+                    </strong>
+                    <span className="text-[10px] text-zinc-500 font-sans">
+                      Exact 2026/27 take-home shift
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 3 Role-Specific Payroll Pitfalls */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {deepInsight.payrollPitfalls.map((pitfall) => (
+                <div
+                  key={pitfall.title}
+                  className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 space-y-1.5"
+                >
+                  <h3 className="text-xs sm:text-sm font-bold text-zinc-950">
+                    {pitfall.title}
+                  </h3>
+                  <p className="text-xs text-zinc-600 leading-relaxed">
+                    {pitfall.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Section 4: Clinical Career Ladder & Promotion Progression */}
         <section className="rounded-xl border border-zinc-200/90 bg-white p-6 sm:p-7 shadow-xs space-y-5">
@@ -1150,14 +1303,61 @@ export default async function RolePillarPage({ params }: Props) {
                 retirement pension for life.
               </p>
             </div>
+            {deepInsight?.extraFaqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-xl bg-blue-50/40 border border-blue-200/70 p-4 space-y-1.5"
+              >
+                <h3 className="font-bold text-zinc-900 text-xs">{faq.question}</h3>
+                <p className="text-zinc-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        <AffiliateCards />
-        <EeatVerificationBlock
-          contextLabel={`NHS ${role.roleName} (${role.band}) Pay & Career Progression`}
-        />
-        <FAQSection emitSchema={false} />
+        {/* Compact Related Tools & Statutory Provenance Bar (Zero Boilerplate Duplication) */}
+        <section className="rounded-xl border border-zinc-200/80 bg-white p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
+          <div className="space-y-1">
+            <span className="font-bold text-zinc-900 block">
+              2026/27 Statutory Sources &amp; Specialist Tools for {role.roleName}s
+            </span>
+            <p className="text-[11px] text-zinc-500">
+              Verified against{" "}
+              <a href="https://www.nhsemployers.org/articles/pay-scales-202627" target="_blank" rel="noopener noreferrer" className="text-[#005EB8] underline">
+                NHS Employers
+              </a>
+              ,{" "}
+              <a href="https://www.nhsbsa.nhs.uk/member-hub/cost-being-scheme" target="_blank" rel="noopener noreferrer" className="text-[#005EB8] underline">
+                NHSBSA
+              </a>
+              , and{" "}
+              <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener noreferrer" className="text-[#005EB8] underline">
+                GOV.UK
+              </a>{" "}
+              (Dec 2026).{" "}
+              <Link href="/about/" className="text-[#005EB8] font-semibold hover:underline">
+                Methodology →
+              </Link>
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Link href={`/bands/${role.bandSlug}/`} className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-semibold text-zinc-800 hover:border-[#005EB8] hover:text-[#005EB8]">
+              {role.band} Scale
+            </Link>
+            <Link href="/promotion-calculator/" className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-semibold text-zinc-800 hover:border-[#005EB8] hover:text-[#005EB8]">
+              Promotion Trap
+            </Link>
+            <Link href="/unsocial-hours-calculator/" className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-semibold text-zinc-800 hover:border-[#005EB8] hover:text-[#005EB8]">
+              Unsocial Hours
+            </Link>
+            <Link href="/nhs-payslip-explained/" className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-semibold text-zinc-800 hover:border-[#005EB8] hover:text-[#005EB8]">
+              ESR Payslip Codes
+            </Link>
+            <Link href="/nhs-on-costs-calculator/" className="rounded-lg border border-blue-200 bg-blue-50/50 px-3 py-1.5 font-semibold text-[#005EB8] hover:bg-blue-100/60">
+              Employer On-Costs
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

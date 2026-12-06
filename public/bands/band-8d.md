@@ -1,9 +1,9 @@
 # NHS Band 8d Salary 2026/27 — Pay Scale Steps, Hourly Rate & Monthly Net Take-Home
 
-> Official 2026/27 NHS Agenda for Change Band 8d (Deputy Director of Nursing, Chief Pharmacist (Large Trust), Director of Operations) salary breakdown: £94,356 to £108,814 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
+> Independent 2026/27 NHS Agenda for Change Band 8d (Deputy Director of Nursing, Chief Pharmacist (Large Trust), Director of Operations) salary breakdown: £94,356 to £108,814 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
 
 Canonical: https://netpayscale.uk/bands/band-8d/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## Band 8d Overview (Deputy Director of Nursing, Chief Pharmacist (Large Trust), Director of Operations)
 - **2026/27 Gross Salary Range:** **£94,356** (Entry) to **£108,814** (Top Step)
@@ -15,9 +15,9 @@ Last updated: 2026-11-10
 
 | Pay Step (Tenure) | Annual Gross | Hourly Rate | Pension Tier (Mo) | Rest of UK Net/Mo | Scotland Net/Mo | Fringe (+5%) Net/Mo | Outer London (+15%) Net/Mo | Inner London (+20%) Net/Mo |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Entry (0 yrs) | £94,356 | £48.26/hr | 12.5% (£983/mo) | **£4,851/mo** | £4,644/mo | £4,946/mo | £5,109/mo | £5,219/mo |
-| After 2 years (Mid) (2 yrs) | £100,140 | £51.21/hr | 12.5% (£1,043/mo) | **£5,094/mo** | £4,867/mo | £5,190/mo | £5,352/mo | £5,462/mo |
-| After 5 years (Top) (5 yrs) | £108,814 | £55.65/hr | 12.5% (£1,133/mo) | **£5,459/mo** | £5,200/mo | £5,555/mo | £5,708/mo | £5,779/mo |
+| Entry (0 yrs) | £94,356 | £48.26/hr | 12.5% (£983/mo) | **£4,851/mo** | £4,648/mo | £4,946/mo | £5,109/mo | £5,219/mo |
+| After 2 years (Mid) (2 yrs) | £100,140 | £51.21/hr | 12.5% (£1,043/mo) | **£5,094/mo** | £4,871/mo | £5,190/mo | £5,352/mo | £5,462/mo |
+| After 5 years (Top) (5 yrs) | £108,814 | £55.65/hr | 12.5% (£1,133/mo) | **£5,459/mo** | £5,204/mo | £5,555/mo | £5,708/mo | £5,779/mo |
 
 ## Band 8d Entry (£94,356) Full-Time, Part-Time Pro-Rata & Night Shift Matrix
 

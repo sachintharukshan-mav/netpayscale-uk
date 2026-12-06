@@ -1,9 +1,9 @@
 # Manchester University NHS Foundation Trust (R0A) - 2026/27 Salary Scales & Pay Bands
 
-> Official 2026/27 Agenda for Change salary and take-home pay tables for Manchester University NHS Foundation Trust (R0A). Includes Standard National (No HCAS), starting Band 5 take-home pay, and hospital site allocations.
+> Independent 2026/27 Agenda for Change salary and take-home pay tables for Manchester University NHS Foundation Trust (R0A). Includes Standard National (No HCAS), starting Band 5 take-home pay, and hospital site allocations.
 
 Canonical: https://netpayscale.uk/trusts/manchester-university/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key Trust Facts
 - **Trust Name:** Manchester University NHS Foundation Trust (MFT (Manchester))

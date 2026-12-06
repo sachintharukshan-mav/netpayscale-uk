@@ -12,8 +12,7 @@ import EeatVerificationBlock from "@/components/EeatVerificationBlock";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Northern Ireland Pay Calculator 2026/27: 3.3% Backpay & RCN Strike Ballot",
+  title: { absolute: "NHS Northern Ireland (HSCNI) Pay Calculator 2026/27" },
   description:
     "Calculate your HSC Northern Ireland 2025/26 vs 2026/27 (+3.3%) salary, monthly take-home pay, and 7+ months of unpaid backpay accrued since 1 April 2026 during the RCN NI strike ballot (closing 20 Nov 2026).",
   alternates: {

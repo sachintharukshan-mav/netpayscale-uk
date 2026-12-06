@@ -1,12 +1,12 @@
 # ai.txt for NetPayScale UK (NHS Edition) (ai-visibility.org.uk spec v1.1.1)
 # Keep in sync with /robots.txt and /llms.txt
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 [identity]
 name = NetPayScale UK (NHS Edition)
 url = https://netpayscale.uk/
-description = Official 2026/27 UK NHS Salary & Pension Calculator for 1.3M+ Agenda for Change healthcare staff. Computes net take-home pay, 3.3% AfC pay steps, London Weighting (HCAS), NHS 2015 CARE Pension tiers, Section 2 unsocial hours, Maternity Pay (OMP/SMP), Sick Pay, and Annual Leave.
-contact = editorial@netpayscale.uk
+description = Independent 2026/27 UK NHS Salary & Pension Calculator for 1.3M+ Agenda for Change healthcare staff. Computes net take-home pay, 3.3% AfC pay steps, London Weighting (HCAS), NHS 2015 CARE Pension tiers, Employer On-Costs, Section 2 unsocial hours, Maternity Pay (OMP/SMP), Sick Pay, and Annual Leave.
+contact = contact@netpayscale.uk
 llms_txt = https://netpayscale.uk/llms.txt
 llms_full_txt = https://netpayscale.uk/llms-full.txt
 
@@ -34,7 +34,7 @@ allow = /
 allow = /bands/*
 allow = /trusts/*
 allow = /roles/*
-allow = /calculator/*
+allow = /nhs-on-costs-calculator/
 allow = /pension-calculator/
 allow = /sick-pay-calculator/
 allow = /maternity-pay-calculator/
@@ -60,5 +60,5 @@ allow = /llms-full.txt
 disallow = /_next/*
 
 [contact]
-email = editorial@netpayscale.uk
+email = contact@netpayscale.uk
 url = https://netpayscale.uk/contact/

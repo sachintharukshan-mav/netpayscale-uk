@@ -8,8 +8,7 @@ import EeatVerificationBlock from "@/components/EeatVerificationBlock";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Salary Sacrifice Car & Section 17 Mileage Calculator 2026/27 (59p/Mile)",
+  title: { absolute: "NHS Lease Car & 59p Mileage Calculator 2026/27" },
   description:
     "Calculate your 2026/27 NHS Fleet Solutions EV salary sacrifice car net take-home cost, 4% BiK tax, and 1/54th CARE pension impact—plus NHS Section 17 mileage rates (59p/mile first 3,500 miles, 24p above) and HMRC P87 tax relief.",
   alternates: {

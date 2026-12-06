@@ -1,9 +1,9 @@
 # Dartford and Gravesham NHS Trust (RN7) - 2026/27 Salary Scales & Pay Bands
 
-> Official 2026/27 Agenda for Change salary and take-home pay tables for Dartford and Gravesham NHS Trust (RN7). Includes Fringe Zone (+5%, up to £2,270), starting Band 5 take-home pay, and hospital site allocations.
+> Independent 2026/27 Agenda for Change salary and take-home pay tables for Dartford and Gravesham NHS Trust (RN7). Includes Fringe Zone (+5%, up to £2,270), starting Band 5 take-home pay, and hospital site allocations.
 
 Canonical: https://netpayscale.uk/trusts/dartford-and-gravesham/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key Trust Facts
 - **Trust Name:** Dartford and Gravesham NHS Trust (Dartford & Gravesham)

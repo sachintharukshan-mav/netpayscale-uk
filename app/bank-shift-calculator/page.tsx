@@ -7,7 +7,7 @@ import AdPlaceholder from "@/components/AdPlaceholder";
 import { ChevronRight, Banknote, Clock, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "NHS Bank Shift & Overtime Net Pay Calculator 2026/27 | Take-Home Pay Per Shift",
+  title: { absolute: "NHS Bank Shift & Overtime Pay Calculator 2026/27" },
   description:
     "Calculate your exact 2026/27 NHS bank shift and overtime take-home pay per 7.5h, 11.5h, or 12h shift after PAYE tax, National Insurance, Student Loan, and WTR 12.07% holiday uplift.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   other: {
     "ai-summary":
-      "2026/27 NHS Bank Shift & Overtime Net Pay Calculator (Section 2): calculates real net cash per shift after marginal PAYE tax, 8% NICs, unsocial hours enhancements (+44%/+88% Bands 2–3, +30%/+60% Bands 4–9), and 12.07% WTD holiday uplift.",
+      "2026/27 NHS Bank Shift & Overtime Net Pay Calculator (Section 2 Table 2): calculates real net cash per shift after marginal PAYE tax, 8% NICs, unsocial hours enhancements (+41%/+83% Band 2, +35%/+69% Band 3, +30%/+60% Bands 4–9), and 12.07% WTD holiday uplift.",
   },
   openGraph: {
     title: "NHS Bank Shift & Overtime Net Pay Calculator 2026/27 | NetPayScale UK",

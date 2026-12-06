@@ -1,9 +1,9 @@
 # NHS Director of Nursing Salary 2026/27 (Band 9) — Pay Scale, Hourly Rate & Take-Home Pay
 
-> Official 2026/27 NHS Director of Nursing (Band 9) salary UK: £112,782 to £129,783 gross per year (£57.68/hr). Monthly net take-home pay is £5,626/mo at entry and £6,115/mo at top step after PAYE tax, NI, and 12.5% CARE pension.
+> Independent 2026/27 NHS Director of Nursing (Band 9) salary UK: £112,782 to £129,783 gross per year (£57.68/hr). Monthly net take-home pay is £5,626/mo at entry and £6,115/mo at top step after PAYE tax, NI, and 12.5% CARE pension.
 
 Canonical: https://netpayscale.uk/roles/director-of-nursing/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key 2026/27 Pay Facts for NHS Director of Nursing (Band 9)
 - **Agenda for Change Band:** Band 9
@@ -11,7 +11,7 @@ Last updated: 2026-11-10
 - **Top Step Gross Salary:** £129,783/yr (£66.37/hr)
 - **Basic Daytime Hourly Rate:** £57.68/hr | **Night/Saturday Rate:** £74.98/hr | **Sunday/BH Rate:** £92.29/hr
 - **Monthly Net Take-Home (National):** **£5,626/mo** (Entry) to **£6,115/mo** (Top Step)
-- **Regional Entry Net Pay:** Inner London (+20%): **£5,888/mo** | Outer London (+15%): **£5,817/mo** | Fringe (+5%): **£5,710/mo** | Scotland: **£5,353/mo**
+- **Regional Entry Net Pay:** Inner London (+20%): **£5,888/mo** | Outer London (+15%): **£5,817/mo** | Fringe (+5%): **£5,710/mo** | Scotland: **£5,357/mo**
 
 ## 2. Director of Nursing (Band 9) Pay Step Progression Table (2026/27)
 

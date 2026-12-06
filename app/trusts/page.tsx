@@ -17,8 +17,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title:
-    "Top 50 NHS Trusts & Hospitals Pay Directory 2026/27 | London Weighting (HCAS) & Salary Guide",
+  title: { absolute: "Top 50 NHS Trusts Pay Scales 2026/27 & London HCAS" },
   description:
     "Explore 2026/27 NHS salary and take-home pay rates across the 50 largest NHS Hospital Trusts in England, Scotland, Wales, and Northern Ireland. Check exact London Weighting (Inner 20%, Outer 15%, Fringe 5%) and net monthly take-home pay.",
   alternates: {

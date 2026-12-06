@@ -1,9 +1,9 @@
 # NHS Staff Nurse (RN) Salary 2026/27 (Band 5) — Pay Scale, Hourly Rate & Take-Home Pay
 
-> Official 2026/27 NHS Staff Nurse (RN) (Band 5) salary UK: £32,073 to £39,043 gross per year (£16.40/hr). Monthly net take-home pay is £2,040/mo at entry and £2,381/mo at top step after PAYE tax, NI, and 8.3% CARE pension.
+> Independent 2026/27 NHS Staff Nurse (RN) (Band 5) salary UK: £32,073 to £39,043 gross per year (£16.40/hr). Monthly net take-home pay is £2,040/mo at entry and £2,381/mo at top step after PAYE tax, NI, and 8.3% CARE pension.
 
 Canonical: https://netpayscale.uk/roles/nurse/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key 2026/27 Pay Facts for NHS Staff Nurse (RN) (Band 5)
 - **Agenda for Change Band:** Band 5
@@ -11,7 +11,7 @@ Last updated: 2026-11-10
 - **Top Step Gross Salary:** £39,043/yr (£19.97/hr)
 - **Basic Daytime Hourly Rate:** £16.40/hr | **Night/Saturday Rate:** £21.32/hr | **Sunday/BH Rate:** £26.24/hr
 - **Monthly Net Take-Home (National):** **£2,040/mo** (Entry) to **£2,381/mo** (Top Step)
-- **Regional Entry Net Pay:** Inner London (+20%): **£2,390/mo** | Outer London (+15%): **£2,305/mo** | Fringe (+5%): **£2,128/mo** | Scotland: **£2,040/mo**
+- **Regional Entry Net Pay:** Inner London (+20%): **£2,390/mo** | Outer London (+15%): **£2,305/mo** | Fringe (+5%): **£2,128/mo** | Scotland: **£2,044/mo**
 
 ## 2. Staff Nurse (RN) (Band 5) Pay Step Progression Table (2026/27)
 

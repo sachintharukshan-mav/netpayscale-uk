@@ -12,8 +12,7 @@ import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 const canonicalUrl = "https://netpayscale.uk/roles/";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Job Roles & Salary Directory 2026/27: Pay Scales & Take-Home Pay for 41 Clinical Careers",
+  title: { absolute: "NHS Job Roles Salary Directory 2026/27 (41 Careers)" },
   description:
     "2026/27 NHS salary and monthly take-home pay directory across 41 clinical and leadership roles (Bands 2–9): Nurses, Paramedics, Midwives, HCAs, ACPs, and Matrons.",
   alternates: {

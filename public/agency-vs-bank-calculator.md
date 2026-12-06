@@ -1,14 +1,14 @@
 # NHS Bank vs. Agency vs. Substantive Pay Calculator 2026/27 — Inside IR35 Umbrella vs. +12.07% WTR Holiday Pay
 
-> Compare exact net take-home pay and hidden costs between Permanent NHS Substantive contracts, Trust Staff Bank (+12.07% WTR holiday pay uplift), and Agency Nursing Inside IR35 (after 13.8% Employer NI, 0.5% Apprenticeship Levy, and umbrella fees).
+> Compare exact net take-home pay and hidden costs between Permanent NHS Substantive contracts, Trust Staff Bank (+12.07% WTR holiday pay uplift), and Agency Nursing Inside IR35 (after 15% Employer NI above £5,000/yr, 0.5% Apprenticeship Levy, and umbrella fees).
 
 Canonical: https://netpayscale.uk/agency-vs-bank-calculator/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ---
 
 ## Quick Answer (NHS Bank vs. Agency Nursing)
-Under UK Agenda for Change rules, an **NHS Staff Bank** shift includes a statutory **+12.07% Working Time Regulations (WTR) holiday pay uplift** with zero middleman deductions and access to the 2015 CARE pension (+23.78% employer deposit). Conversely, **Agency nursing inside IR35** requires the worker to pay **Employer NI (13.8%)**, **Apprenticeship Levy (0.5%)**, and weekly umbrella fees (£20–£30/wk) from their headline rate, eroding **35% to 45%** of the advertised pay.
+Under UK Agenda for Change rules, an **NHS Staff Bank** shift includes a statutory **+12.07% Working Time Regulations (WTR) holiday pay uplift** with zero middleman deductions and access to the 2015 CARE pension (+23.78% employer deposit). Conversely, **Agency nursing inside IR35** requires the worker to pay **Employer NI (15% above £96/wk)**, **Apprenticeship Levy (0.5%)**, and weekly umbrella fees (£20–£30/wk) from their headline rate, eroding **35% to 45%** of the advertised pay.
 
 ---
 
@@ -18,11 +18,11 @@ Under UK Agenda for Change rules, an **NHS Staff Bank** shift includes a statuto
 | :--- | :--- | :--- | :--- |
 | **Contractual Security** | Guaranteed permanent contracted hours | Zero-hours flexibility | Zero-hours (vulnerable to shift cancellations) |
 | **Holiday Pay Accrual** | 27–33 days + 8 Bank Holidays paid | **+12.07% WTR uplift** paid on every hour | Rolled-up from headline rate (no extra funding) |
-| **Employer NI (13.8%)** | Paid by NHS Trust (zero worker deduction) | Paid by NHS Trust (zero worker deduction) | **Deducted from worker assignment rate** |
+| **Employer NI (15% >£5,000/yr)** | Paid by NHS Trust (zero worker deduction) | Paid by NHS Trust (zero worker deduction) | **Deducted from worker assignment rate** |
 | **Apprenticeship Levy (0.5%)** | Paid by NHS Trust | Paid by NHS Trust | **Deducted from worker assignment rate** |
 | **Umbrella Margin** | £0 / None | £0 / None | **−£20 to −£30 per week (−£100/mo)** |
 | **NHS 2015 CARE Pension** | Automatic (1/54th pot + 23.78% employer) | Opt-in available (Trust contributes) | Zero NHS pension (usually basic 3% NEST) |
-| **Occupational Sick Pay** | Up to 6 months full + 6 months half pay | Statutory Sick Pay only | Statutory Sick Pay only (£118.75/wk) |
+| **Occupational Sick Pay** | Up to 6 months full + 6 months half pay | Statutory Sick Pay only | Statutory Sick Pay only (£123.25/wk) |
 | **Death in Service Benefit** | 2x annual salary tax-free lump sum | Eligible if contributing to NHS pension | Zero life assurance coverage |
 
 ---
@@ -32,12 +32,9 @@ Under UK Agenda for Change rules, an **NHS Staff Bank** shift includes a statuto
 When an agency quotes an assignment rate of **£36.00/hour** for 37.5 hours/week (£1,350/wk gross):
 1. **Umbrella Margin:** −£25.00/wk
 2. **Apprenticeship Levy (0.5%):** −£6.75/wk
-3. **Employer Class 1 NI (13.8% on earnings >£175/wk):** −£162.15/wk
-4. **Worker Gross Taxable Pay:** £1,156.10/wk (£30.83/hr effective gross, losing −£5.17/hr before employee tax!)
-5. **Employee PAYE Tax (20%) + Employee NI (8%):** −£255.45/wk
-6. **Net Take-Home Cash in Bank:** **£900.65/wk** (£24.02/hr true net).
-
-Over **33% to 45%** of headline agency pay vanishes to employment taxes and umbrella fees.
+3. **Employer Class 1 NI (15% on earnings >£96/wk):** −£162.89/wk (solved algebraically so gross + Employer NI fits inside assignment rate)
+4. **Worker Gross Taxable Pay:** ~£1,155.36/wk (£30.81/hr effective gross, losing −£5.19/hr before employee tax!)
+5. **Employee PAYE Tax (20% / 40%) + Employee NI (8% / 2%):** deducted from taxable gross.
 
 ---
 

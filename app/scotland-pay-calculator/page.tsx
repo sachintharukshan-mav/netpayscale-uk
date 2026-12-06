@@ -12,8 +12,7 @@ import EeatVerificationBlock from "@/components/EeatVerificationBlock";
 import { ShareBreakdownButton } from "@/components/ShareBreakdownButton";
 
 export const metadata: Metadata = {
-  title:
-    "NHS Scotland Pay Calculator 2026/27: 35-Hour Week, S1257L Tax & Take-Home Pay",
+  title: { absolute: "NHS Scotland Pay Calculator 2026/27: 35h & S1257L Tax" },
   description:
     "Calculate your 2026/27 NHS Scotland net take-home pay across Bands 2 to 9. Includes Scottish 6-band Income Tax (S1257L: 19%–48%), the 35-hour Scottish AfC working week (1,825 hrs/yr), and Scotland vs England take-home comparisons.",
   alternates: {

@@ -119,6 +119,12 @@ export function Navbar() {
           >
             Bank vs Agency
           </Link>
+          <Link
+            href="/nhs-on-costs-calculator/"
+            className="hidden 2xl:inline-block px-2.5 py-1.5 rounded-lg text-sm text-nhs-blue hover:bg-blue-50 font-medium transition-all duration-150 active:scale-95 whitespace-nowrap"
+          >
+            On-Costs
+          </Link>
         </nav>
 
         {/* Right Metadata & Language Selector */}
@@ -282,6 +288,14 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
           >
             Top 50 NHS Trusts &amp; Hospitals Directory
+          </Link>
+          <Link
+            className="block px-3 py-2 rounded-lg text-nhs-blue bg-blue-50 hover:bg-blue-100 font-semibold text-sm flex items-center justify-between"
+            href="/nhs-on-costs-calculator/"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <span>NHS Salary On-Costs Calculator</span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-nhs-blue text-white font-bold">2026/27</span>
           </Link>
           <Link
             className="block px-3 py-2 rounded-lg text-emerald-800 bg-emerald-50 hover:bg-emerald-100 font-semibold text-sm flex items-center justify-between"

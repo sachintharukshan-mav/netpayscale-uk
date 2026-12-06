@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "NHS Bank vs. Agency Pay Calculator 2026/27 (Inside IR35)",
+  title: { absolute: "NHS Bank vs Agency Pay Calculator 2026/27 (Inside IR35)" },
   description:
     "Compare take-home pay across Permanent NHS contracts, Staff Bank (+12.07% WTR holiday pay), and Inside IR35 Agency (15% Employer NI, 0.5% Levy & umbrella fees).",
   alternates: {

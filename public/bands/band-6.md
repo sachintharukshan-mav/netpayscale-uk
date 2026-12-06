@@ -1,9 +1,9 @@
 # NHS Band 6 Salary 2026/27 — Pay Scale Steps, Hourly Rate & Monthly Net Take-Home
 
-> Official 2026/27 NHS Agenda for Change Band 6 (Junior Sister / Charge Nurse, Senior Paramedic, Specialist Physiotherapist) salary breakdown: £39,959 to £48,117 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
+> Independent 2026/27 NHS Agenda for Change Band 6 (Junior Sister / Charge Nurse, Senior Paramedic, Specialist Physiotherapist) salary breakdown: £39,959 to £48,117 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
 
 Canonical: https://netpayscale.uk/bands/band-6/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## Band 6 Overview (Junior Sister / Charge Nurse, Senior Paramedic, Specialist Physiotherapist)
 - **2026/27 Gross Salary Range:** **£39,959** (Entry) to **£48,117** (Top Step)
@@ -15,9 +15,9 @@ Last updated: 2026-11-10
 
 | Pay Step (Tenure) | Annual Gross | Hourly Rate | Pension Tier (Mo) | Rest of UK Net/Mo | Scotland Net/Mo | Fringe (+5%) Net/Mo | Outer London (+15%) Net/Mo | Inner London (+20%) Net/Mo |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Entry (0 yrs) | £39,959 | £20.44/hr | 9.8% (£326/mo) | **£2,430/mo** | £2,424/mo | £2,537/mo | £2,750/mo | £2,857/mo |
-| After 2 years (Mid) (2 yrs) | £42,170 | £21.57/hr | 9.8% (£344/mo) | **£2,548/mo** | £2,540/mo | £2,661/mo | £2,876/mo | £3,001/mo |
-| After 5 years (Top) (5 yrs) | £48,117 | £24.61/hr | 9.8% (£393/mo) | **£2,866/mo** | £2,854/mo | £2,988/mo | £3,214/mo | £3,350/mo |
+| Entry (0 yrs) | £39,959 | £20.44/hr | 9.8% (£326/mo) | **£2,430/mo** | £2,428/mo | £2,537/mo | £2,750/mo | £2,857/mo |
+| After 2 years (Mid) (2 yrs) | £42,170 | £21.57/hr | 9.8% (£344/mo) | **£2,548/mo** | £2,544/mo | £2,661/mo | £2,876/mo | £3,001/mo |
+| After 5 years (Top) (5 yrs) | £48,117 | £24.61/hr | 9.8% (£393/mo) | **£2,866/mo** | £2,858/mo | £2,988/mo | £3,214/mo | £3,350/mo |
 
 ## Band 6 Entry (£39,959) Full-Time, Part-Time Pro-Rata & Night Shift Matrix
 

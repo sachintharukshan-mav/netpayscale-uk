@@ -1,9 +1,9 @@
 # NHS Band 7 Salary 2026/27 — Pay Scale Steps, Hourly Rate & Monthly Net Take-Home
 
-> Official 2026/27 NHS Agenda for Change Band 7 (Ward Manager / Sister, Advanced Clinical Practitioner (ACP), Advanced Paramedic) salary breakdown: £49,387 to £56,515 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
+> Independent 2026/27 NHS Agenda for Change Band 7 (Ward Manager / Sister, Advanced Clinical Practitioner (ACP), Advanced Paramedic) salary breakdown: £49,387 to £56,515 gross per year, exact monthly net pay after pension, PAYE tax, and NICs across England, Scotland, and London HCAS zones.
 
 Canonical: https://netpayscale.uk/bands/band-7/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## Band 7 Overview (Ward Manager / Sister, Advanced Clinical Practitioner (ACP), Advanced Paramedic)
 - **2026/27 Gross Salary Range:** **£49,387** (Entry) to **£56,515** (Top Step)
@@ -15,9 +15,9 @@ Last updated: 2026-11-10
 
 | Pay Step (Tenure) | Annual Gross | Hourly Rate | Pension Tier (Mo) | Rest of UK Net/Mo | Scotland Net/Mo | Fringe (+5%) Net/Mo | Outer London (+15%) Net/Mo | Inner London (+20%) Net/Mo |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Entry (0 yrs) | £49,387 | £25.26/hr | 9.8% (£403/mo) | **£2,934/mo** | £2,905/mo | £3,062/mo | £3,288/mo | £3,405/mo |
-| After 2 years (Mid) (2 yrs) | £51,932 | £26.56/hr | 9.8% (£424/mo) | **£3,078/mo** | £3,008/mo | £3,211/mo | £3,402/mo | £3,515/mo |
-| After 5 years (Top) (5 yrs) | £56,515 | £28.90/hr | 10.7% (£504/mo) | **£3,309/mo** | £3,175/mo | £3,407/mo | £3,573/mo | £3,685/mo |
+| Entry (0 yrs) | £49,387 | £25.26/hr | 9.8% (£403/mo) | **£2,934/mo** | £2,909/mo | £3,062/mo | £3,288/mo | £3,405/mo |
+| After 2 years (Mid) (2 yrs) | £51,932 | £26.56/hr | 9.8% (£424/mo) | **£3,078/mo** | £3,011/mo | £3,211/mo | £3,402/mo | £3,515/mo |
+| After 5 years (Top) (5 yrs) | £56,515 | £28.90/hr | 10.7% (£504/mo) | **£3,309/mo** | £3,179/mo | £3,407/mo | £3,573/mo | £3,685/mo |
 
 ## Band 7 Entry (£49,387) Full-Time, Part-Time Pro-Rata & Night Shift Matrix
 

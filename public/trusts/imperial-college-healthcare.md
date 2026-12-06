@@ -1,9 +1,9 @@
 # Imperial College Healthcare NHS Trust (RYJ) - 2026/27 Salary Scales & Pay Bands
 
-> Official 2026/27 Agenda for Change salary and take-home pay tables for Imperial College Healthcare NHS Trust (RYJ). Includes Inner London (+20%, up to £8,746), starting Band 5 take-home pay, and hospital site allocations.
+> Independent 2026/27 Agenda for Change salary and take-home pay tables for Imperial College Healthcare NHS Trust (RYJ). Includes Inner London (+20%, up to £8,746), starting Band 5 take-home pay, and hospital site allocations.
 
 Canonical: https://netpayscale.uk/trusts/imperial-college-healthcare/
-Last updated: 2026-11-10
+Last updated: 2026-12-06
 
 ## 1. Key Trust Facts
 - **Trust Name:** Imperial College Healthcare NHS Trust (Imperial College Healthcare)

@@ -96,7 +96,7 @@ const ROLE_METADATA: Record<string, RoleHubMetadata> = {
     clinicalSummary:
       "Clinical Support Workers (CSWs) work alongside multi-disciplinary nursing and allied health teams in acute hospitals, theatres, and outpatient clinics to prepare clinical environments, assist with patient mobility, and record baseline observations.",
     progressionSummary:
-      "Band 2 CSWs receive a single consolidated Agenda for Change spot salary plus enhanced Section 2 unsocial hours (+44% nights/Saturdays, +88% Sundays/Bank Holidays). Progression leads to Band 3 Senior Support Worker or Band 4 Assistant Practitioner.",
+      "Band 2 CSWs receive a single consolidated Agenda for Change spot salary plus enhanced Section 2 Table 2 unsocial hours (+41% nights/Saturdays, +83% Sundays/Bank Holidays). Progression leads to Band 3 Senior Support Worker or Band 4 Assistant Practitioner.",
   },
   phlebotomist: {
     category: "Clinical Support & Phlebotomy",
@@ -130,7 +130,7 @@ const ROLE_METADATA: Record<string, RoleHubMetadata> = {
     clinicalSummary:
       "Emergency Care Assistants (ECAs) respond to 999 emergencies alongside Qualified Paramedics, operating blue-light emergency ambulances, assisting with pre-hospital trauma care, airway management, and resuscitation.",
     progressionSummary:
-      "ECAs start at Band 3 Entry and step up to the Band 3 top spine point after 2 years. Because ambulance shifts span 24/7 rotas, ECAs benefit from Band 3 Section 2 unsocial hours (+44% nights/Saturdays, +88% Sundays) or Section 2 Annex 5 arrangements, and can progress via internal degree apprenticeships to Band 5 Paramedic.",
+      "ECAs start at Band 3 Entry and step up to the Band 3 top spine point after 2 years. Because ambulance shifts span 24/7 rotas, ECAs benefit from Band 3 Section 2 Table 2 unsocial hours (+35% nights/Saturdays, +69% Sundays) or Section 2 Annex 5 arrangements, and can progress via internal degree apprenticeships to Band 5 Paramedic.",
   },
   "pharmacy-assistant": {
     category: "Pharmacy & Advanced Clinical Practice",
