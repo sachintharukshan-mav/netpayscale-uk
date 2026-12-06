@@ -15,10 +15,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title:
-    "Embed NHS Salary Calculator 2026/27 (Free Website Widget) | NetPayScale UK",
+  title: "Embed NHS Salary Calculator 2026/27 (Free Widget)",
   description:
-    "Embed the official 2026/27 NHS Agenda for Change (+3.3%) salary, net take-home pay, and pension calculator on your website or trust intranet for free. Fully responsive, zero dependencies, and instant 1-click HTML code.",
+    "Embed our independent 2026/27 NHS Agenda for Change (+3.3%) salary, take-home pay, and pension calculator on your website or intranet for free with 1-click HTML.",
   alternates: {
     canonical: "https://netpayscale.uk/embed/",
     types: {
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
     title:
       "Embed Free NHS Salary & Pension Calculator Widget (2026/27) | NetPayScale UK",
     description:
-      "Add an official 2026/27 NHS take-home pay calculator to your healthcare website in 60 seconds. Free, responsive, zero-maintenance.",
+      "Add an independent 2026/27 NHS take-home pay calculator to your healthcare website in 60 seconds. Free, responsive, zero-maintenance.",
     url: "https://netpayscale.uk/embed/",
     siteName: "NetPayScale UK",
     locale: "en_GB",

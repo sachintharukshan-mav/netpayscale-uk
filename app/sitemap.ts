@@ -102,12 +102,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/calculator/`,
-      lastModified: buildDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/scotland-pay-calculator/`,
       lastModified: buildDate,
       changeFrequency: "weekly",

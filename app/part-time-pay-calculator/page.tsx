@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title:
       "NHS Part-Time & Pro-Rata Salary Calculator 2026/27 (15h, 18.75h, 22.5h, 30h)",
     description:
-      "Official 2026/27 NHS Agenda for Change part-time pro-rata take-home pay, pension tier, and holiday hours calculator.",
+      "Independent 2026/27 NHS Agenda for Change part-time pro-rata take-home pay, pension tier, and holiday hours calculator.",
     url: "https://netpayscale.uk/part-time-pay-calculator/",
     siteName: "NetPayScale UK",
     locale: "en_GB",

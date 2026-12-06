@@ -1,4 +1,5 @@
 import React from "react";
+import { ArrowLeftRight, AlertTriangle, ReceiptText } from "lucide-react";
 import Calculator from "@/components/Calculator";
 import QuickSelectStrip from "@/components/QuickSelectStrip";
 import ScenarioComparator from "@/components/ScenarioComparator";
@@ -12,12 +13,40 @@ import AffiliateCards from "@/components/AffiliateCards";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import FAQSection from "@/components/FAQSection";
 import PseoDirectory from "@/components/PseoDirectory";
-import { getAllPseoEntries, getAllRoleHubs } from "@/lib/pseo-matrix";
+import { getAllRoleHubs } from "@/lib/pseo-matrix";
 import { calculateNHSPay } from "@/lib/calculator";
 
 export default function HomePage() {
-  const pseoEntries = getAllPseoEntries();
-  const roleHubs = getAllRoleHubs();
+  // Pass only the 4 lightweight fields needed by the client directory (avoids serializing 330+ KB of nested spoke objects)
+  const roleHubs = getAllRoleHubs().map(({ roleSlug, roleName, band, category }) => ({
+    roleSlug,
+    roleName,
+    band,
+    category,
+  }));
+
+  const homeWebAppSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://netpayscale.uk/#webapp",
+    name: "NetPayScale UK — 2026/27 NHS Pay & Pension Calculator",
+    url: "https://netpayscale.uk/",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "All",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
+    isPartOf: { "@id": "https://netpayscale.uk/#website" },
+    publisher: { "@id": "https://netpayscale.uk/#organization" },
+    offers: { "@type": "Offer", price: "0.00", priceCurrency: "GBP" },
+    featureList: [
+      "2026/27 NHS Agenda for Change Band 2 to Band 9 Take-Home Pay Calculator",
+      "Side-by-Side NHS Band Promotion & Pension Cliff Comparator",
+      "Electronic Staff Record (ESR) Itemised Payslip Simulation",
+      "Section 2 Unsocial Hours, Night Shift & Weekend Enhancement Calculator",
+      "NHS 2015 CARE Pension 1/54th Accrual & Lump Sum Commutation Model",
+      "NHS Staff Bank vs Agency Inside IR35 Net Pay Comparator",
+      "NHS Occupational Maternity Pay (OMP) & Statutory Sick Pay Planner",
+    ],
+  };
 
   // Baseline calculation for the default ESR Payslip Replica (Band 5 Intermediate Staff Nurse)
   const defaultEsrResult = calculateNHSPay({
@@ -35,6 +64,10 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-bg-page pb-24 lg:pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeWebAppSchema) }}
+      />
       {/* 1. TOP STATUS & QUICK SELECT STRIP (Matching Google Stitch Screen 2) */}
       <QuickSelectStrip />
 
@@ -80,7 +113,7 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-nhs-blue text-[24px]">compare_arrows</span>
+                <ArrowLeftRight className="w-6 h-6 text-nhs-blue shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-bold text-text-ink">
                   Side-by-Side Promotion &amp; Step Comparator
                 </h2>
@@ -90,7 +123,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-700 self-start md:self-auto shrink-0 text-xs font-semibold">
-              <span className="material-symbols-outlined text-[18px]">warning</span>
+              <AlertTriangle className="w-[18px] h-[18px] shrink-0" />
               <span>Pension Tier Boundary Alert</span>
             </div>
           </div>
@@ -103,9 +136,9 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-nhs-blue text-[24px]">receipt_long</span>
+                <ReceiptText className="w-6 h-6 text-nhs-blue shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-bold text-text-ink">
-                  Official Electronic Staff Record (ESR) Payslip Replica
+                  Electronic Staff Record (ESR) Payslip Replica
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-text-muted mt-1">
@@ -198,10 +231,10 @@ export default function HomePage() {
                     1. NHS Staff Bank vs. Inside IR35 Agency Pay
                   </th>
                   <td className="py-3.5 px-4 leading-relaxed">
-                    <strong className="text-zinc-900">NHS Trust Staff Bank:</strong> Paid directly via ESR PAYE with a statutory <span className="font-mono font-semibold text-emerald-700">+12.07%</span> Working Time Regulations (WTR) rolled-up holiday uplift, NHS Trust pays Employer Class 1 NI (<span className="font-mono">13.8%</span>), and optional 2015 CARE pension accrual.
+                    <strong className="text-zinc-900">NHS Trust Staff Bank:</strong> Paid directly via ESR PAYE with a statutory <span className="font-mono font-semibold text-emerald-700">+12.07%</span> Working Time Regulations (WTR) rolled-up holiday uplift, NHS Trust pays Employer Class 1 NI (<span className="font-mono">15%</span>), and optional 2015 CARE pension accrual.
                   </td>
                   <td className="py-3.5 px-4 leading-relaxed">
-                    <strong className="text-zinc-900">Inside IR35 Umbrella Agency:</strong> Assignment rate must cover <span className="font-mono font-semibold text-rose-700">13.8%</span> Employer NI, <span className="font-mono">0.5%</span> Apprenticeship Levy, and £20–£28/wk umbrella margin before employee PAYE tax and Class 1 NI are deducted.
+                    <strong className="text-zinc-900">Inside IR35 Umbrella Agency:</strong> Assignment rate must cover <span className="font-mono font-semibold text-rose-700">15%</span> Employer NI (above £5,000/yr), <span className="font-mono">0.5%</span> Apprenticeship Levy, and £20–£28/wk umbrella margin before employee PAYE tax and Class 1 NI are deducted.
                   </td>
                   <td className="py-3.5 px-4 leading-relaxed">
                     An agency headline rate of <span className="font-mono font-semibold">£30.00/hr</span> Inside IR35 often yields lower net take-home pay than a <span className="font-mono font-semibold">£24.50/hr</span> NHS Bank shift once umbrella Employer NI and holiday retention are stripped out.
@@ -227,7 +260,7 @@ export default function HomePage() {
                     <strong className="text-zinc-900">Pension Opt-Out (Form SD502):</strong> Increases immediate monthly net cash by ~£177/mo on Band 5 entry (£32,073) after losing 20% PAYE tax relief, but forfeits £7,627/yr in employer funding and 2× salary death-in-service cover.
                   </td>
                   <td className="py-3.5 px-4 leading-relaxed">
-                    Stepping across the £32,136 or £63,995 pension tier boundary can trigger the <a href="/promotion-calculator/" className="text-nhs-blue underline font-semibold">NHS Band 5 to Band 6 Promotion &amp; Pension Trap Calculator</a> cliff where higher member % reduces net pay gain.
+                    Stepping across the £35,155 or £67,668 pension tier boundary can trigger the <a href="/promotion-calculator/" className="text-nhs-blue underline font-semibold">NHS Band 5 to Band 6 Promotion &amp; Pension Trap Calculator</a> cliff where higher member % reduces net pay gain.
                   </td>
                   <td className="py-3.5 px-4 text-right whitespace-nowrap">
                     <a
@@ -247,7 +280,7 @@ export default function HomePage() {
                     <strong className="text-zinc-900">National Standard AfC (0% HCAS):</strong> Core 2026/27 spine points across England, Wales, and Northern Ireland (37.5h week) or NHS Scotland (35.0h week), plus <span className="font-mono">+30% to +88%</span> Section 2 night/weekend enhancements.
                   </td>
                   <td className="py-3.5 px-4 leading-relaxed">
-                    <strong className="text-zinc-900">London &amp; Fringe HCAS Zones:</strong> Adds pensionable London Weighting of <span className="font-mono font-semibold text-purple-700">+20%</span> Inner London (£5,609–£8,466), <span className="font-mono font-semibold text-blue-700">+15%</span> Outer London (£4,714–£5,982), or <span className="font-mono font-semibold text-amber-700">+5%</span> Fringe (£1,316–£2,193).
+                    <strong className="text-zinc-900">London &amp; Fringe HCAS Zones:</strong> Adds pensionable London Weighting of <span className="font-mono font-semibold text-purple-700">+20%</span> Inner London (£5,794–£8,746), <span className="font-mono font-semibold text-blue-700">+15%</span> Outer London (£4,870–£6,137), or <span className="font-mono font-semibold text-amber-700">+5%</span> Fringe (£1,346–£2,270).
                   </td>
                   <td className="py-3.5 px-4 leading-relaxed">
                     Because HCAS is superannuable, Inner London weighting can push a <a href="/bands/band-5/" className="text-nhs-blue underline font-semibold">2026/27 NHS Band 5 Salary &amp; Take-Home Pay</a> or <a href="/bands/band-6/" className="text-nhs-blue underline font-semibold">2026/27 NHS Band 6 Salary &amp; Take-Home Pay</a> clinician into the next NHS pension tier.
@@ -266,8 +299,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 12. PROGRAMMATIC SEO REGIONAL & NATIONAL ROLE GUIDES DIRECTORY */}
-        <PseoDirectory entries={pseoEntries} roleHubs={roleHubs} />
+        {/* 12. NATIONAL NHS JOB ROLE GUIDES DIRECTORY */}
+        <PseoDirectory roleHubs={roleHubs} />
 
         {/* 12B. NOVEMBER 2026 HIGH-VELOCITY NHS PAY & POLICY CALCULATORS */}
         <section className="scroll-mt-20 pt-8 border-t border-border-subtle space-y-4">

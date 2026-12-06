@@ -98,11 +98,11 @@ export function BackPayCalculatorClient() {
       studentLoan === "none" ? 0 : studentLoan === "postgrad" ? 0.06 : 0.09;
     const slThresholdMo =
       studentLoan === "plan1"
-        ? 24990 / 12
+        ? 26900 / 12
         : studentLoan === "plan2"
-        ? 27295 / 12
+        ? 29385 / 12
         : studentLoan === "plan4"
-        ? 31395 / 12
+        ? 33795 / 12
         : studentLoan === "plan5"
         ? 25000 / 12
         : studentLoan === "postgrad"

@@ -21,7 +21,7 @@ const faqs: FAQItem[] = [
   {
     question: "How do NHS unsocial hours enhancements (Section 2) work in practice?",
     answer:
-      "NHS Agenda for Change Section 2 rules mandate enhancements for working nights, weekends, and public bank holidays. For Bands 4 through 9, nights (8pm-6am) and all day Saturday receive a +30% basic hourly rate uplift, while Sundays and Public Holidays pay +60%. For lower pay bands (Bands 2 and 3), unsocial enhancements are elevated to +44% for nights/Saturdays and +88% for Sundays and Bank Holidays.",
+      "NHS Agenda for Change Section 2 (Table 2) mandates enhancements for working nights, weekends, and public bank holidays. For Bands 4 through 9, nights (8pm–6am) and all day Saturday receive a +30% basic hourly rate uplift, while Sundays and Public Holidays pay +60%. Band 3 receives +35% for nights/Saturdays and +69% for Sundays/Bank Holidays, and Band 2 receives +41% for nights/Saturdays and +83% for Sundays/Bank Holidays.",
   },
   {
     question: "How does the NHS Pension Scheme reduce my income tax liability?",

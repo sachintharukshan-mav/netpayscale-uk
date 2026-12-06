@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { Share2 } from "lucide-react";
 import { formatCurrency, formatPercent } from "@/lib/formatters";
 import { CalculationResult } from "@/lib/calculator";
 import VisualBreakdownBar from "./VisualBreakdownBar";
@@ -257,7 +258,7 @@ export default function MobileNetPayDock({
                 rel="noopener noreferrer"
                 className="w-full rounded-xl bg-text-ink hover:bg-black py-3 text-xs font-semibold text-white shadow-xs flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[16px]">share</span>
+                <Share2 className="w-4 h-4" />
                 <span>Share WhatsApp Summary</span>
               </a>
               <button

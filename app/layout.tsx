@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
   },
   title: {
-    default: "NetPayScale UK | 2026/27 NHS Salary & Pension Calculator",
+    default: "NHS Pay Calculator 2026/27 | Take-Home & Pension | NetPayScale UK",
     template: "%s | NetPayScale UK",
   },
   description:
-    "Official 2026/2027 UK NHS Salary & Pension Calculator. Accurately calculate take-home pay, Agenda for Change pay steps, London Weighting (HCAS), unsocial hours enhancements, and NHS pension deductions.",
+    "Independent 2026/27 NHS salary & take-home pay calculator. Models Agenda for Change Bands 2–9 (+3.3%), HMRC PAYE tax, NI, 2015 CARE pension, and London HCAS.",
   alternates: {
     canonical: "https://netpayscale.uk/",
     types: {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   other: {
     "ai-summary":
-      "Official 2026/27 UK NHS Salary & Pension Calculator for 1.3M+ Agenda for Change healthcare staff. Computes net take-home pay, 3.3% AfC pay steps, London Weighting (HCAS), NHS 2015 CARE Pension tiers, Section 2 unsocial hours, Maternity Pay (OMP/SMP), Sick Pay, and Annual Leave.",
+      "Independent 2026/27 UK NHS Salary & Pension Calculator for Agenda for Change staff. Computes net take-home pay, +3.3% AfC pay steps, London Weighting (HCAS), NHS 2015 CARE Pension tiers, Section 2 unsocial hours, Maternity Pay (OMP/SMP), Sick Pay, and Annual Leave.",
   },
   keywords: [
     "NHS salary calculator",
@@ -118,56 +118,11 @@ export default function RootLayout({
           "NetPayScale NHS Pay Calculator",
         ],
         description:
-          "Official 2026/2027 UK NHS Salary & Pension Calculator for 1.3M+ Agenda for Change staff.",
+          "Independent 2026/2027 UK NHS Salary & Pension Calculator for Agenda for Change healthcare staff.",
         inLanguage: "en-GB",
         publisher: {
           "@id": "https://netpayscale.uk/#organization",
         },
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://netpayscale.uk/#organization",
-        name: "NetPayScale UK",
-        alternateName: "NetPayScale NHS Payroll Intelligence",
-        url: "https://netpayscale.uk/",
-        logo: "https://netpayscale.uk/icon-512.png",
-        description:
-          "NetPayScale UK is an independent UK payroll computational platform that calculates NHS Agenda for Change salaries, HMRC PAYE income tax, National Insurance, and 2015 CARE NHS Pension deductions.",
-        contactPoint: {
-          "@type": "ContactPoint",
-          email: "editorial@netpayscale.uk",
-          contactType: "editorial & payroll verification",
-          url: "https://netpayscale.uk/contact/",
-        },
-      },
-      {
-        "@type": "WebApplication",
-        "@id": "https://netpayscale.uk/#webapp",
-        name: "NetPayScale UK — 2026/27 NHS Pay & Pension Calculator",
-        url: "https://netpayscale.uk/",
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "All",
-        browserRequirements: "Requires JavaScript. Requires HTML5.",
-        isPartOf: {
-          "@id": "https://netpayscale.uk/#website",
-        },
-        publisher: {
-          "@id": "https://netpayscale.uk/#organization",
-        },
-        offers: {
-          "@type": "Offer",
-          price: "0.00",
-          priceCurrency: "GBP",
-        },
-        featureList: [
-          "2026/27 NHS Agenda for Change Band 2 to Band 9 Take-Home Pay Calculator",
-          "Side-by-Side NHS Band Promotion & Pension Cliff Comparator",
-          "Electronic Staff Record (ESR) Itemised Payslip Simulation",
-          "Section 2 Unsocial Hours, Night Shift & Weekend Enhancement Calculator",
-          "NHS 2015 CARE Pension 1/54th Accrual & Lump Sum Commutation Model",
-          "NHS Staff Bank vs Agency Inside IR35 Net Pay Comparator",
-          "NHS Occupational Maternity Pay (OMP) & Statutory Sick Pay Planner",
-        ],
         about: [
           {
             "@type": "Thing",
@@ -213,6 +168,22 @@ export default function RootLayout({
           },
         ],
       },
+      {
+        "@type": "Organization",
+        "@id": "https://netpayscale.uk/#organization",
+        name: "NetPayScale UK",
+        alternateName: "NetPayScale NHS Payroll Intelligence",
+        url: "https://netpayscale.uk/",
+        logo: "https://netpayscale.uk/icon-512.png",
+        description:
+          "NetPayScale UK is an independent UK payroll computational platform that calculates NHS Agenda for Change salaries, HMRC PAYE income tax, National Insurance, and 2015 CARE NHS Pension deductions.",
+        contactPoint: {
+          "@type": "ContactPoint",
+          email: "contact@netpayscale.uk",
+          contactType: "editorial & payroll verification",
+          url: "https://netpayscale.uk/contact/",
+        },
+      },
     ],
   };
 
@@ -222,10 +193,6 @@ export default function RootLayout({
         <meta name="theme-color" content="#005EB8" />
         <link rel="describedby" href="https://netpayscale.uk/llms.txt" type="text/plain" />
         <link rel="describedby" href="https://netpayscale.uk/ai.txt" type="text/plain" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootSchema) }}

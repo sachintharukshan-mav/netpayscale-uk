@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   other: {
     "ai-summary":
-      "Official 2026/27 NHS Hospital Trusts Directory: maps the 50 largest NHS Foundation Trusts and Health Boards (Barts, Guy's & St Thomas', Imperial, Manchester MFT, UHB Birmingham, UCLH, Lothian) to official High Cost Area Supplement (HCAS) zones. Computes starting Band 5 gross and net monthly take-home pay.",
+      "Independent 2026/27 NHS Hospital Trusts Directory mapping the 50 largest NHS Trusts and Health Boards (Barts, Guy's & St Thomas', Imperial, Manchester MFT, UHB Birmingham, UCLH, Lothian) to High Cost Area Supplement (HCAS) zones and starting Band 5 gross and monthly net pay.",
   },
   openGraph: {
     title:

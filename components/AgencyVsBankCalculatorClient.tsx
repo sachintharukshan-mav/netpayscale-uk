@@ -177,11 +177,11 @@ export function AgencyVsBankCalculatorClient() {
     const annualApprenticeshipLevy = annualAssignmentRate * 0.005;
     const monthlyApprenticeshipLevy = annualApprenticeshipLevy / 12;
 
-    // Employer NI (Secondary Class 1 NI) = 13.8% on earnings above £175/wk (£9,100/yr)
-    const employerNiThreshold = 9100;
+    // Employer NI (Secondary Class 1 NI 2026/27) = 15% on earnings above £96/wk (£5,000/yr)
+    const employerNiThreshold = 5000;
     const annualEmployerNi =
       annualAssignmentRate > employerNiThreshold
-        ? (annualAssignmentRate - employerNiThreshold) * 0.138
+        ? (annualAssignmentRate - employerNiThreshold) * 0.15
         : 0;
     const monthlyEmployerNi = annualEmployerNi / 12;
 
@@ -607,7 +607,7 @@ export function AgencyVsBankCalculatorClient() {
                     Agency Inside IR35
                   </h3>
                   <p className="text-[11px] text-slate-500">
-                    Worker pays Employer NI (13.8%), Levy (0.5%) &amp; Umbrella fee
+                    Worker pays Employer NI (15%), Levy (0.5%) &amp; Umbrella fee
                   </p>
 
                   <div className="mt-4 pt-3 border-t border-slate-100 space-y-1">
@@ -629,7 +629,7 @@ export function AgencyVsBankCalculatorClient() {
                       <strong className="text-rose-600">−{formatCurrency(agencyModel.monthlyUmbrellaFee)}/mo</strong>
                     </div>
                     <div className="flex justify-between">
-                      <span>Employer NI (13.8%):</span>
+                      <span>Employer NI (15%):</span>
                       <strong className="text-rose-600">−{formatCurrency(agencyModel.monthlyEmployerNi)}/mo</strong>
                     </div>
                     <div className="flex justify-between">
@@ -695,7 +695,7 @@ export function AgencyVsBankCalculatorClient() {
                 variant="dark"
                 label="Share Bank vs Agency Comparison"
                 url="https://netpayscale.uk/agency-vs-bank-calculator/"
-                shareText={`NHS ${band} Contract Comparison (${hoursPerWeek}h/wk):\n• Permanent AfC Net: ${formatCurrency(substantivePay.netPay.monthly)}/mo (+23.78% pension & 35 days leave)\n• NHS Staff Bank Net: ${formatCurrency(bankModel.monthlyNet)}/mo (includes +12.07% WTR holiday pay)\n• Agency (£${agencyRate}/hr Inside IR35): ${formatCurrency(agencyModel.monthlyNet)}/mo (after 13.8% Employer NI & umbrella fees)\nCalculate yours: https://netpayscale.uk/agency-vs-bank-calculator/`}
+                shareText={`NHS ${band} Contract Comparison (${hoursPerWeek}h/wk):\n• Permanent AfC Net: ${formatCurrency(substantivePay.netPay.monthly)}/mo (+23.78% pension & 35 days leave)\n• NHS Staff Bank Net: ${formatCurrency(bankModel.monthlyNet)}/mo (includes +12.07% WTR holiday pay)\n• Agency (£${agencyRate}/hr Inside IR35): ${formatCurrency(agencyModel.monthlyNet)}/mo (after 15% Employer NI & umbrella fees)\nCalculate yours: https://netpayscale.uk/agency-vs-bank-calculator/`}
               />
             </div>
           </div>

@@ -1,11 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Mail, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact Us & Editorial Feedback | NetPayScale UK",
+  title: "Contact & Editorial Feedback",
   description:
-    "Contact the NetPayScale UK editorial and computational team. Report discrepancies, submit feedback, or request new NHS Trust salary models.",
+    "Contact NetPayScale UK to report calculation discrepancies, submit feedback, or request updates to UK NHS Agenda for Change models.",
   alternates: {
     canonical: "https://netpayscale.uk/contact/",
   },
@@ -51,7 +52,7 @@ export default function ContactPage() {
               <h2 className="text-base sm:text-lg font-bold text-zinc-950">How to Reach Us</h2>
               <div className="rounded-xl border border-zinc-200/90 bg-white p-5 shadow-2xs space-y-4">
                 <div className="flex items-start gap-3">
-                  <span className="material-symbols-outlined text-[#005EB8] text-[22px] shrink-0">mail</span>
+                  <Mail className="w-5 h-5 text-[#005EB8] shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-bold text-zinc-950 text-xs sm:text-sm">Editorial &amp; Calculation Queries</h3>
                     <p className="text-xs text-zinc-500 mt-0.5">
@@ -67,7 +68,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="border-t border-zinc-100 pt-3 flex items-start gap-3">
-                  <span className="material-symbols-outlined text-[#005EB8] text-[22px] shrink-0">schedule</span>
+                  <Clock className="w-5 h-5 text-[#005EB8] shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-bold text-zinc-950 text-xs sm:text-sm">Response Time Commitment</h3>
                     <p className="text-xs text-zinc-500 mt-0.5">
@@ -123,7 +124,7 @@ export default function ContactPage() {
             <div className="rounded-xl border border-zinc-200/90 bg-white p-5 space-y-2 text-xs">
               <span className="font-semibold text-zinc-900 block">Need Instant Calculation?</span>
               <p className="text-zinc-500">
-                You can calculate take-home pay across 490+ UK clinical roles and regions directly on our homepage.
+                You can calculate take-home pay across all 41 NHS clinical roles and 50 UK NHS Trusts directly on our homepage.
               </p>
               <Link
                 href="/#calculator"

@@ -38,11 +38,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const trust = trustsData.find((t) => t.id === slug);
 
   if (!trust) {
-    return { title: "NHS Trust Pay Scales | NetPayScale UK" };
+    return { title: "NHS Trust Pay Scales" };
   }
 
-  const title = `${trust.name} Salary 2026/27: Pay Bands & Monthly Take-Home`;
-  const description = `Official 2026/27 Agenda for Change salary scale for ${trust.name} (${trust.code}). Starting Band 5 pay: £${trust.band5StartingGross.toLocaleString("en-GB")}/yr (£${trust.band5StartingNetMonthly.toLocaleString("en-GB")}/mo net) with ${trust.hcasRate}. Hospital sites: ${trust.majorHospitals.slice(0, 3).join(", ")}.`;
+  const title = `${trust.name} Pay Scales 2026/27`;
+  const description = `2026/27 Agenda for Change pay bands for ${trust.name} (${trust.code}): Band 5 starting £${trust.band5StartingGross.toLocaleString("en-GB")}/yr with ${trust.hcasRate}. Sites: ${trust.majorHospitals.slice(0, 2).join(", ")}.`;
 
   return {
     title,
@@ -76,6 +76,9 @@ export default async function TrustDetailPage({ params }: PageProps) {
   }
 
   const hcasZone = trust.hcasZone as "inner-london" | "outer-london" | "fringe" | "standard";
+  const isScotlandTrust = trust.region === "Scotland";
+  const isWalesTrust = trust.region === "Wales";
+  const standardAnnualHours = isScotlandTrust ? 1825 : isWalesTrust ? 1903.11 : 1955.36;
 
   // Calculate full pay scale for Bands 2 to 8a at this trust
   const targetBands = ["Band 2", "Band 3", "Band 4", "Band 5", "Band 6", "Band 7", "Band 8a"];
@@ -90,7 +93,8 @@ export default async function TrustDetailPage({ params }: PageProps) {
       nightHoursPerWeek: 0,
       sundayHoursPerWeek: 0,
       pensionOptedOut: false,
-      isScottishTax: false,
+      taxCode: isScotlandTrust ? "S1257L" : isWalesTrust ? "C1257L" : "1257L",
+      isScottishTax: isScotlandTrust,
       studentLoan: "none",
     });
 
@@ -102,9 +106,15 @@ export default async function TrustDetailPage({ params }: PageProps) {
       nightHoursPerWeek: 0,
       sundayHoursPerWeek: 0,
       pensionOptedOut: false,
-      isScottishTax: false,
+      taxCode: isScotlandTrust ? "S1257L" : isWalesTrust ? "C1257L" : "1257L",
+      isScottishTax: isScotlandTrust,
       studentLoan: "none",
     });
+
+    const entryHourly =
+      isScotlandTrust || isWalesTrust
+        ? Math.round((entryPoint.baseSalary.annual / standardAnnualHours) * 100) / 100
+        : entryPoint.hourlyRate;
 
     return {
       band: bandName,
@@ -115,7 +125,7 @@ export default async function TrustDetailPage({ params }: PageProps) {
         hcas: entryPoint.hcasAmount.annual,
         totalGross: entryPoint.grossPay.annual,
         monthlyNet: entryPoint.netPay.monthly,
-        hourly: entryPoint.hourlyRate,
+        hourly: entryHourly,
       },
       top: {
         baseGross: topPoint.baseSalary.annual,

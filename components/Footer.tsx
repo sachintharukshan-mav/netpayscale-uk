@@ -10,14 +10,14 @@ export function Footer() {
           <div className="space-y-2 lg:col-span-2">
             <div className="flex items-center gap-2">
               <span className="flex h-6 w-9 items-center justify-center rounded bg-[#005EB8] text-[11px] font-bold text-white">
-                NHS
+                NPS
               </span>
               <span className="text-sm font-bold text-zinc-950">
                 NetPayScale UK
               </span>
             </div>
             <p className="text-xs text-zinc-500 leading-relaxed max-w-md">
-              Independent computational resource for 1.3M+ NHS England, Scotland, Wales, and Northern Ireland staff. Fully updated for the official 2026/2027 Agenda for Change (+3.3%) pay settlement and HMRC PAYE tax thresholds.
+              Independent computational resource for 1.3M+ NHS England, Scotland, Wales, and Northern Ireland staff. Updated for the 2026/2027 Agenda for Change (+3.3%) pay scales and HMRC PAYE tax thresholds.
             </p>
             <div className="pt-2 flex flex-wrap gap-1.5">
               {[
@@ -130,11 +130,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/calculator/" className="hover:text-zinc-950 transition-colors font-medium text-[#005EB8]">
-                  Regional Pay Guides (490 Calculators)
-                </Link>
-              </li>
-              <li>
                 <Link href="/trusts/" className="hover:text-zinc-950 transition-colors font-medium text-[#005EB8]">
                   Top 50 NHS Trusts Directory
                 </Link>
@@ -155,7 +150,7 @@ export function Footer() {
 
           <div>
             <h4 className="text-xs font-semibold text-zinc-950 mb-2.5">
-              Popular Role &amp; Region Guides
+              Popular Role &amp; Trust Guides
             </h4>
             <ul className="space-y-1.5 text-zinc-600">
               <li>
@@ -189,23 +184,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/calculator/band-5-nurse-salary-inner-london/" className="hover:text-zinc-950 transition-colors">
-                  Band 5 Staff Nurse (Inner London)
+                <Link href="/roles/acp/" className="hover:text-zinc-950 transition-colors">
+                  Advanced Clinical Practitioner (Band 7)
                 </Link>
               </li>
               <li>
-                <Link href="/calculator/band-6-senior-paramedic-salary-scotland/" className="hover:text-zinc-950 transition-colors">
-                  Band 6 Senior Paramedic (Scotland)
+                <Link href="/roles/matron/" className="hover:text-zinc-950 transition-colors">
+                  NHS Matron Salary (Band 8a)
                 </Link>
               </li>
               <li>
-                <Link href="/calculator/band-7-clinical-manager-salary-manchester/" className="hover:text-zinc-950 transition-colors">
-                  Band 7 Team Leader (Manchester)
+                <Link href="/trusts/guys-and-st-thomas/" className="hover:text-zinc-950 transition-colors">
+                  Guy&apos;s &amp; St Thomas&apos; Trust (Inner London)
                 </Link>
               </li>
               <li>
-                <Link href="/calculator/band-8a-matron-salary-inner-london/" className="hover:text-zinc-950 transition-colors">
-                  Band 8a Matron (Inner London)
+                <Link href="/trusts/manchester-university/" className="hover:text-zinc-950 transition-colors">
+                  Manchester University NHS Trust
                 </Link>
               </li>
             </ul>
@@ -266,12 +261,6 @@ export function Footer() {
             <Link href="/contact/" className="hover:text-zinc-600 transition-colors">
               Contact Us
             </Link>
-            <a href="/llms.txt" rel="nofollow" className="hover:text-zinc-600 transition-colors">
-              LLMs.txt
-            </a>
-            <a href="/index.md" rel="nofollow" className="hover:text-zinc-600 transition-colors">
-              Markdown
-            </a>
           </div>
         </div>
       </div>

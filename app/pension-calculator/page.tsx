@@ -19,9 +19,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "NHS Pension Calculator 2026/27 | 2015 CARE Scheme Retirement & Lump Sum",
+  title: "NHS Pension Calculator 2026/27 (2015 CARE & Lump Sum)",
   description:
-    "Official 2026/27 NHS Pension Calculator (2015 CARE Scheme): Calculate your 1/54th annual pension pot, GAD early retirement reduction factors (ages 55 to 68), 12:1 tax-free lump sum commutation, and real monthly cost after PAYE tax relief.",
+    "2026/27 NHS 2015 CARE Pension calculator: 1/54th annual pension pot, early retirement factors (55–68), 12:1 lump sum commutation, and PAYE tax relief.",
   alternates: {
     canonical: "https://netpayscale.uk/pension-calculator/",
     types: {

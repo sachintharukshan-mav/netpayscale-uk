@@ -109,10 +109,19 @@ export function calculateNHSPay(inputs: CalculatorInputs): CalculationResult {
     hcasAnnual = Math.min(2270 * fteRatio, Math.max(1346 * fteRatio, raw));
   }
 
-  // 2. Unsocial Hours Enhancements (Section 2 Agenda for Change)
-  const isLowerBand = ["Band 2", "Band 3"].includes(bandData.band);
-  const nightRateUplift = isLowerBand ? 0.44 : 0.30;
-  const sundayRateUplift = isLowerBand ? 0.88 : 0.60;
+  // 2. Unsocial Hours Enhancements (Section 2 Agenda for Change Table 2)
+  const nightRateUplift =
+    bandData.band === "Band 2"
+      ? 0.41
+      : bandData.band === "Band 3"
+      ? 0.35
+      : 0.30;
+  const sundayRateUplift =
+    bandData.band === "Band 2"
+      ? 0.83
+      : bandData.band === "Band 3"
+      ? 0.69
+      : 0.60;
 
   const annualNightHours = inputs.nightHoursPerWeek * 52.14;
   const unsocialNightAnnual = annualNightHours * (baseHourlyRate * nightRateUplift);
@@ -174,12 +183,13 @@ export function calculateNHSPay(inputs: CalculatorInputs): CalculationResult {
     const taxableAboveAllowance = Math.max(0, taxable - pa);
 
     if (isScottish) {
-      // Scottish Tax Bands 2026/27: Top Rate (48%) applies strictly above £125,140 total income
+      // Scottish Tax Bands 2026/27: Starter £12,571–£16,537 (3,967), Basic £16,538–£29,526 (12,989),
+      // Intermediate £29,527–£43,662 (14,136), Higher £43,663–£75,000 (31,338), Advanced to £125,140, Top >£125,140
       const topTaxable = Math.max(0, taxable - 125140);
-      const b1 = Math.min(taxableAboveAllowance, 2306);
-      const b2 = Math.min(Math.max(0, taxableAboveAllowance - 2306), 11685);
-      const b3 = Math.min(Math.max(0, taxableAboveAllowance - 2306 - 11685), 17101);
-      const b4 = Math.min(Math.max(0, taxableAboveAllowance - 2306 - 11685 - 17101), 31338);
+      const b1 = Math.min(taxableAboveAllowance, 3967);
+      const b2 = Math.min(Math.max(0, taxableAboveAllowance - 3967), 12989);
+      const b3 = Math.min(Math.max(0, taxableAboveAllowance - 3967 - 12989), 14136);
+      const b4 = Math.min(Math.max(0, taxableAboveAllowance - 3967 - 12989 - 14136), 31338);
       const sumLower = b1 + b2 + b3 + b4;
       const b5 = Math.max(0, taxableAboveAllowance - sumLower - topTaxable);
       return (
@@ -224,14 +234,14 @@ export function calculateNHSPay(inputs: CalculatorInputs): CalculationResult {
     }
   }
 
-  // 8. Student Loan Repayments
+  // 8. Student Loan Repayments (2026/27 Statutory Thresholds)
   let studentLoanAnnual = 0;
-  if (inputs.studentLoan === "plan1" && grossAnnual > 24990) {
-    studentLoanAnnual = (grossAnnual - 24990) * 0.09;
-  } else if (inputs.studentLoan === "plan2" && grossAnnual > 27295) {
-    studentLoanAnnual = (grossAnnual - 27295) * 0.09;
-  } else if (inputs.studentLoan === "plan4" && grossAnnual > 31395) {
-    studentLoanAnnual = (grossAnnual - 31395) * 0.09;
+  if (inputs.studentLoan === "plan1" && grossAnnual > 26900) {
+    studentLoanAnnual = (grossAnnual - 26900) * 0.09;
+  } else if (inputs.studentLoan === "plan2" && grossAnnual > 29385) {
+    studentLoanAnnual = (grossAnnual - 29385) * 0.09;
+  } else if (inputs.studentLoan === "plan4" && grossAnnual > 33795) {
+    studentLoanAnnual = (grossAnnual - 33795) * 0.09;
   } else if (inputs.studentLoan === "plan5" && grossAnnual > 25000) {
     studentLoanAnnual = (grossAnnual - 25000) * 0.09;
   } else if (inputs.studentLoan === "postgrad" && grossAnnual > 21000) {

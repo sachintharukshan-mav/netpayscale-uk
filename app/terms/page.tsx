@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service & Disclaimer | NetPayScale UK",
+  title: "Terms of Service & Disclaimer",
   description:
-    "Terms of service, usage conditions, and statutory calculation disclaimer for NetPayScale UK. Understand how calculations are derived.",
+    "Terms of service and calculation disclaimer for NetPayScale UK, an independent NHS Agenda for Change pay estimator.",
   alternates: {
     canonical: "https://netpayscale.uk/terms/",
   },

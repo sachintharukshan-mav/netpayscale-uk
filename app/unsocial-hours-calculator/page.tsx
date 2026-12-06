@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   other: {
     "ai-summary":
-      "Official 2026/27 NHS Unsocial Hours Pay Calculator (Agenda for Change Section 2): models +30% / +60% uplifts for Bands 4–9 and +44% / +88% uplifts for Bands 2–3 across weekday nights, Saturdays, and Sundays. Calculates net take-home cash after PAYE income tax, Class 1 NI, and 2015 CARE pension deductions.",
+      "Independent 2026/27 NHS Unsocial Hours Pay Calculator (Agenda for Change Section 2 Table 2): models +30%/+60% uplifts for Bands 4–9, +35%/+69% for Band 3, and +41%/+83% for Band 2 across nights, Saturdays, and Sundays.",
   },
   openGraph: {
     title:

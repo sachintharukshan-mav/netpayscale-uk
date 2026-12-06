@@ -97,10 +97,10 @@ export function PayRise2027Client() {
     let tax2027Annual = 0;
     if (isScottishTax) {
       const topSlice = Math.max(0, taxable2027 - 125140);
-      const b1 = Math.min(abovePa, 2306);
-      const b2 = Math.min(Math.max(0, abovePa - 2306), 11685);
-      const b3 = Math.min(Math.max(0, abovePa - 2306 - 11685), 17101);
-      const b4 = Math.min(Math.max(0, abovePa - 2306 - 11685 - 17101), 31338);
+      const b1 = Math.min(abovePa, 3967);
+      const b2 = Math.min(Math.max(0, abovePa - 3967), 12989);
+      const b3 = Math.min(Math.max(0, abovePa - 3967 - 12989), 14136);
+      const b4 = Math.min(Math.max(0, abovePa - 3967 - 12989 - 14136), 31338);
       const b5 = Math.max(0, abovePa - (b1 + b2 + b3 + b4) - topSlice);
       tax2027Annual =
         b1 * 0.19 +
@@ -125,14 +125,14 @@ export function PayRise2027Client() {
       ni2027Annual = mainNi * 0.08 + upperNi * 0.02;
     }
 
-    // Student loan
+    // Student loan (2026/27 thresholds)
     let sl2027Annual = 0;
-    if (studentLoan === "plan1" && gross2027Annual > 24990) {
-      sl2027Annual = (gross2027Annual - 24990) * 0.09;
-    } else if (studentLoan === "plan2" && gross2027Annual > 27295) {
-      sl2027Annual = (gross2027Annual - 27295) * 0.09;
-    } else if (studentLoan === "plan4" && gross2027Annual > 31395) {
-      sl2027Annual = (gross2027Annual - 31395) * 0.09;
+    if (studentLoan === "plan1" && gross2027Annual > 26900) {
+      sl2027Annual = (gross2027Annual - 26900) * 0.09;
+    } else if (studentLoan === "plan2" && gross2027Annual > 29385) {
+      sl2027Annual = (gross2027Annual - 29385) * 0.09;
+    } else if (studentLoan === "plan4" && gross2027Annual > 33795) {
+      sl2027Annual = (gross2027Annual - 33795) * 0.09;
     } else if (studentLoan === "plan5" && gross2027Annual > 25000) {
       sl2027Annual = (gross2027Annual - 25000) * 0.09;
     } else if (studentLoan === "postgrad" && gross2027Annual > 21000) {
@@ -373,10 +373,10 @@ export function PayRise2027Client() {
               className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-semibold text-zinc-900"
             >
               <option value="none">No Student Loan</option>
-              <option value="plan2">Plan 2 (£27,295 threshold)</option>
+              <option value="plan2">Plan 2 (£29,385 threshold)</option>
               <option value="plan5">Plan 5 (£25,000 threshold)</option>
-              <option value="plan1">Plan 1 (£24,990 threshold)</option>
-              <option value="plan4">Plan 4 Scotland (£31,395)</option>
+              <option value="plan1">Plan 1 (£26,900 threshold)</option>
+              <option value="plan4">Plan 4 Scotland (£33,795)</option>
               <option value="postgrad">Postgraduate Loan (6%)</option>
             </select>
           </div>

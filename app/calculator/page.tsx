@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
+import { MapPin } from "lucide-react";
 import { getAllPseoEntries, getAllRoleHubs } from "@/lib/pseo-matrix";
 import nhsData from "@/data/nhs_afc_2026.json";
 import { formatCurrency } from "@/lib/formatters";
@@ -9,9 +10,13 @@ import AdPlaceholder from "@/components/AdPlaceholder";
 const canonicalUrl = "https://netpayscale.uk/calculator/";
 
 export const metadata: Metadata = {
-  title: "NHS Salary by Location & Trust 2026/27: 490 Regional Take-Home Pay Guides | NetPayScale UK",
+  title: "NHS Salary by Location & Trust 2026/27: Regional Pay Guides",
   description:
-    "Browse 2026/27 NHS Agenda for Change take-home pay calculators across 490 UK cities, health boards, and NHS trusts. Accurately models Bands 2–9, London Weighting (HCAS), Scotland S1257L tax, and Section 2 unsocial hours.",
+    "Browse 2026/27 NHS Agenda for Change take-home pay calculators across UK cities, health boards, and NHS trusts. Models Bands 2–9, HCAS, and Scottish S1257L tax.",
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
     canonical: canonicalUrl,
     types: {
@@ -106,7 +111,7 @@ export default function RegionalDirectoryPage() {
               >
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
                   <h2 className="text-base sm:text-lg font-bold text-zinc-950 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-nhs-blue text-[20px]">location_on</span>
+                    <MapPin className="w-5 h-5 text-nhs-blue shrink-0" />
                     {regionName} ({list.length} Calculators)
                   </h2>
                   <span className="text-xs font-mono text-zinc-500">

@@ -365,7 +365,7 @@ export default function NorthernIrelandPayPage() {
             <div>
               <strong>Major HSCNI Employers Covered:</strong>{" "}
               <Link
-                href="/trusts/belfast-hsc-trust/"
+                href="/trusts/belfast-health-social-care/"
                 className="text-[#005EB8] font-semibold hover:underline"
               >
                 Belfast HSC Trust
@@ -374,10 +374,10 @@ export default function NorthernIrelandPayPage() {
               • Western HSC Trust • Northern Ireland Ambulance Service (NIAS).
             </div>
             <Link
-              href="/calculator/band-5-nurse-salary-northern-ireland/"
+              href="/roles/nurse/"
               className="text-[#005EB8] font-bold hover:underline"
             >
-              Band 5 Nurse Northern Ireland Guide →
+              Band 5 Staff Nurse Salary Guide →
             </Link>
           </div>
         </section>

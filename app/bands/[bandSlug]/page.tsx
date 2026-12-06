@@ -5,7 +5,7 @@ import Link from "next/link";
 import nhsData from "@/data/nhs_afc_2026.json";
 import { calculateNHSPay } from "@/lib/calculator";
 import { formatCurrency, formatHourlyRate } from "@/lib/formatters";
-import { getAllPseoEntries, getAllRoleHubs } from "@/lib/pseo-matrix";
+import { getAllRoleHubs } from "@/lib/pseo-matrix";
 import Calculator from "@/components/Calculator";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateCards from "@/components/AffiliateCards";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const bandObj = nhsData.bands.find((b) => b.slug === bandSlug);
 
   if (!bandObj) {
-    return { title: "NHS Pay Scale Calculator | NetPayScale UK" };
+    return { title: "NHS Pay Scale Calculator" };
   }
 
   const entryCalc = calculateNHSPay({
@@ -52,8 +52,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     studentLoan: "none",
   });
 
-  const title = `NHS ${bandObj.band} Pay Scale 2026/27: Take-Home Pay (${formatCurrency(entryCalc.netPay.monthly)}–${formatCurrency(topCalc.netPay.monthly)}/mo) & Hourly Rate`;
-  const description = `Official 2026/27 NHS ${bandObj.band} salary (${formatCurrency(entryCalc.baseSalary.annual)} to ${formatCurrency(topCalc.baseSalary.annual)}, +3.3% uplift). View exact monthly net take-home pay after PAYE tax, NI, ${entryCalc.pensionTierLabel} CARE pension, and London HCAS weighting.`;
+  const netRangeLabel =
+    entryCalc.netPay.monthly === topCalc.netPay.monthly
+      ? `${formatCurrency(entryCalc.netPay.monthly)}/mo`
+      : `${formatCurrency(entryCalc.netPay.monthly)}–${formatCurrency(topCalc.netPay.monthly)}/mo`;
+  const grossRangeLabel =
+    entryCalc.baseSalary.annual === topCalc.baseSalary.annual
+      ? formatCurrency(entryCalc.baseSalary.annual)
+      : `${formatCurrency(entryCalc.baseSalary.annual)}–${formatCurrency(topCalc.baseSalary.annual)}`;
+
+  const title = `NHS ${bandObj.band} Pay Scale 2026/27 (${netRangeLabel} Net)`;
+  const description = `2026/27 NHS ${bandObj.band} pay (${grossRangeLabel}, +3.3% AfC uplift). Monthly take-home pay after PAYE tax, NI, ${entryCalc.pensionTierLabel} CARE pension, and London HCAS.`;
   const canonicalUrl = `https://netpayscale.uk/bands/${bandObj.slug}/`;
 
   return {
@@ -174,9 +183,6 @@ export default async function BandHubPage({ params }: Props) {
     }),
   }));
 
-  const bandPseoEntries = getAllPseoEntries().filter(
-    (e) => e.band === bandObj.band
-  );
   const bandRoleHubs = getAllRoleHubs().filter(
     (r) => r.band === bandObj.band
   );
@@ -508,7 +514,10 @@ export default async function BandHubPage({ params }: Props) {
                         NHS {role.roleName}
                       </span>
                       <span className="text-[11px] text-zinc-500 block truncate mt-0.5">
-                        {role.category} • {formatCurrency(entryCalc.netPay.monthly)}–{formatCurrency(topCalc.netPay.monthly)}/mo net
+                        {role.category} •{" "}
+                        {entryCalc.netPay.monthly === topCalc.netPay.monthly
+                          ? `${formatCurrency(entryCalc.netPay.monthly)}/mo net`
+                          : `${formatCurrency(entryCalc.netPay.monthly)}–${formatCurrency(topCalc.netPay.monthly)}/mo net`}
                       </span>
                     </div>
                     <span className="text-[11px] font-mono font-bold text-[#005EB8] shrink-0">
@@ -519,39 +528,6 @@ export default async function BandHubPage({ params }: Props) {
               </div>
             </div>
           )}
-
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-zinc-100 pb-3">
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-zinc-950">
-                All {bandObj.band} Clinical Role &amp; UK Regional Salary Calculators ({bandPseoEntries.length} Guides)
-              </h2>
-              <p className="text-xs text-zinc-500">
-                Select your specific job title and NHS Trust region to open a pre-configured {bandObj.band} payroll model.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
-            {bandPseoEntries.map((entry) => (
-              <Link
-                key={entry.slug}
-                href={`/calculator/${entry.slug}/`}
-                className="group flex flex-col justify-between rounded-lg border border-zinc-200/80 bg-zinc-50/50 p-3 text-xs hover:border-[#005EB8] hover:bg-white transition-all"
-              >
-                <div>
-                  <span className="font-semibold text-zinc-900 group-hover:text-[#005EB8] block">
-                    {entry.roleName}
-                  </span>
-                  <span className="text-[11px] text-zinc-500 block mt-0.5">
-                    {entry.regionName}
-                  </span>
-                </div>
-                <span className="text-[10px] font-mono text-[#005EB8] mt-2 inline-block">
-                  Open {entry.band} Model →
-                </span>
-              </Link>
-            ))}
-          </div>
         </section>
 
         <AffiliateCards />

@@ -16,9 +16,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "NHS Bank vs. Agency vs. Permanent Pay Calculator 2026/27 | Inside IR35 Umbrella",
+  title: "NHS Bank vs. Agency Pay Calculator 2026/27 (Inside IR35)",
   description:
-    "Compare your exact take-home pay across Permanent NHS Substantive contracts, NHS Staff Bank (+12.07% WTR holiday pay), and Agency Nursing Inside IR35 (deducting 13.8% Employer NI, 0.5% Levy & umbrella fees).",
+    "Compare take-home pay across Permanent NHS contracts, Staff Bank (+12.07% WTR holiday pay), and Inside IR35 Agency (15% Employer NI, 0.5% Levy & umbrella fees).",
   alternates: {
     canonical: "https://netpayscale.uk/agency-vs-bank-calculator/",
     types: {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   other: {
     "ai-summary":
-      "2026/27 NHS Bank vs Agency vs Substantive Comparator: Calculates net take-home pay differences across permanent NHS Agenda for Change contracts, Trust Staff Bank with statutory 12.07% WTR holiday pay, and Agency Nursing inside IR35 after 13.8% Employer NI, 0.5% Apprenticeship Levy, and umbrella company deductions.",
+      "2026/27 NHS Bank vs Agency vs Substantive Comparator: Calculates net take-home pay differences across permanent NHS Agenda for Change contracts, Trust Staff Bank with statutory 12.07% WTR holiday pay, and Agency Nursing inside IR35 after 15% Employer NI, 0.5% Apprenticeship Levy, and umbrella company deductions.",
   },
   openGraph: {
     title: "NHS Bank vs. Agency vs. Permanent Calculator 2026/27 | NetPayScale UK",
@@ -54,7 +54,7 @@ const DEDUCTION_COMPARISON_TABLE = [
     agency: "Rolled-up from headline rate (no extra funding)",
   },
   {
-    feature: "Employer NI (13.8%)",
+    feature: "Employer NI (15%)",
     permanent: "Paid by NHS Trust (zero worker deduction)",
     bank: "Paid by NHS Trust (zero worker deduction)",
     agency: "Deducted from worker assignment rate",
@@ -130,7 +130,7 @@ export default function AgencyVsBankCalculatorPage() {
             name: "Is NHS staff bank or agency nursing better for net take-home pay?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "While nursing agencies often advertise higher headline hourly rates (e.g., £35–£45/hr), shifts inside IR35 require workers to pay Employer's National Insurance (13.8%), Apprenticeship Levy (0.5%), and umbrella company fees (£20–£30/week) out of their rate. In contrast, NHS Staff Bank shifts include a statutory +12.07% Working Time Regulations (WTR) holiday pay uplift with zero middleman deductions, making Bank shifts frequently more lucrative once total benefits are considered.",
+              text: "While nursing agencies often advertise higher headline hourly rates (e.g., £35–£45/hr), shifts inside IR35 require workers to pay Employer's National Insurance (15% above £5,000/yr), Apprenticeship Levy (0.5%), and umbrella company fees (£20–£30/week) out of their rate. In contrast, NHS Staff Bank shifts include a statutory +12.07% Working Time Regulations (WTR) holiday pay uplift with zero middleman deductions, making Bank shifts frequently more lucrative once total benefits are considered.",
             },
           },
           {
@@ -146,7 +146,7 @@ export default function AgencyVsBankCalculatorPage() {
             name: "Why do agency nurses pay Employer National Insurance inside IR35?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "When an agency shift is deemed inside IR35, the hiring NHS trust pays an assignment rate to the agency/umbrella company. The umbrella company acts as the employer of record, but statutory employment costs—including Employer Class 1 NI (13.8%) and the Apprenticeship Levy (0.5%)—are deducted from the assignment rate before calculating the worker's gross taxable wage.",
+              text: "When an agency shift is deemed inside IR35, the hiring NHS trust pays an assignment rate to the agency/umbrella company. The umbrella company acts as the employer of record, but statutory employment costs—including Employer Class 1 NI (15% above £5,000/yr) and the Apprenticeship Levy (0.5%)—are deducted from the assignment rate before calculating the worker's gross taxable wage.",
             },
           },
           {
@@ -205,7 +205,7 @@ export default function AgencyVsBankCalculatorPage() {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Compare what you actually take home in your bank account between <strong>Permanent Substantive AfC</strong>, <strong>Trust Staff Bank (+12.07% holiday uplift)</strong>, and <strong>Agency Nursing Inside IR35</strong> after 13.8% Employer NI and umbrella fees.
+            Compare what you actually take home in your bank account between <strong>Permanent Substantive AfC</strong>, <strong>Trust Staff Bank (+12.07% holiday uplift)</strong>, and <strong>Agency Nursing Inside IR35</strong> after 15% Employer NI and umbrella fees.
           </p>
         </div>
 
@@ -216,7 +216,7 @@ export default function AgencyVsBankCalculatorPage() {
             <span>Quick Answer: NHS Bank vs. Agency Inside IR35</span>
           </div>
           <p className="text-sm sm:text-base text-slate-900 font-medium leading-relaxed">
-            Under UK Agenda for Change rules, an <strong>NHS Staff Bank</strong> shift includes a statutory <strong>+12.07% Working Time Regulations (WTR) holiday pay uplift</strong> with zero middleman deductions and access to the 2015 CARE pension (+23.78% employer deposit). Conversely, <strong>Agency nursing inside IR35</strong> requires the worker to pay <strong>Employer NI (13.8%)</strong>, <strong>Apprenticeship Levy (0.5%)</strong>, and weekly umbrella fees (£20–£30/wk) from their headline rate, eroding <strong>35% to 45%</strong> of the advertised pay.
+            Under UK Agenda for Change rules, an <strong>NHS Staff Bank</strong> shift includes a statutory <strong>+12.07% Working Time Regulations (WTR) holiday pay uplift</strong> with zero middleman deductions and access to the 2015 CARE pension (+23.78% employer deposit). Conversely, <strong>Agency nursing inside IR35</strong> requires the worker to pay <strong>Employer NI (15%)</strong>, <strong>Apprenticeship Levy (0.5%)</strong>, and weekly umbrella fees (£20–£30/wk) from their headline rate, eroding <strong>35% to 45%</strong> of the advertised pay.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-semibold text-slate-600">
             <span className="flex items-center gap-1">

@@ -95,12 +95,12 @@ export function NorthernIrelandPayClient() {
     }
 
     let sl2025Annual = 0;
-    if (studentLoan === "plan1" && gross2025Annual > 24990) {
-      sl2025Annual = (gross2025Annual - 24990) * 0.09;
-    } else if (studentLoan === "plan2" && gross2025Annual > 27295) {
-      sl2025Annual = (gross2025Annual - 27295) * 0.09;
-    } else if (studentLoan === "plan4" && gross2025Annual > 31395) {
-      sl2025Annual = (gross2025Annual - 31395) * 0.09;
+    if (studentLoan === "plan1" && gross2025Annual > 26900) {
+      sl2025Annual = (gross2025Annual - 26900) * 0.09;
+    } else if (studentLoan === "plan2" && gross2025Annual > 29385) {
+      sl2025Annual = (gross2025Annual - 29385) * 0.09;
+    } else if (studentLoan === "plan4" && gross2025Annual > 33795) {
+      sl2025Annual = (gross2025Annual - 33795) * 0.09;
     } else if (studentLoan === "plan5" && gross2025Annual > 25000) {
       sl2025Annual = (gross2025Annual - 25000) * 0.09;
     } else if (studentLoan === "postgrad" && gross2025Annual > 21000) {
@@ -127,7 +127,19 @@ export function NorthernIrelandPayClient() {
       studentLoan === "none" ? 0 : studentLoan === "postgrad" ? 0.06 : 0.09;
     const arrearsTax = (grossArrearsOwed - arrearsPension) * marginalTax;
     const arrearsNi = grossArrearsOwed * marginalNi;
-    const arrearsSl = gross2025Annual > 24990 ? grossArrearsOwed * slRate : 0;
+    const slThreshold =
+      studentLoan === "plan1"
+        ? 26900
+        : studentLoan === "plan2"
+        ? 29385
+        : studentLoan === "plan4"
+        ? 33795
+        : studentLoan === "plan5"
+        ? 25000
+        : studentLoan === "postgrad"
+        ? 21000
+        : Infinity;
+    const arrearsSl = gross2025Annual > slThreshold ? grossArrearsOwed * slRate : 0;
 
     const netArrearsOwed = Math.max(
       0,
@@ -292,9 +304,9 @@ export function NorthernIrelandPayClient() {
               onChange={(e) => setStudentLoan(e.target.value as StudentLoanPlan)}
               className="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-semibold text-zinc-900"
             >
-              <option value="plan1">Plan 1 (Northern Ireland £24,990)</option>
+              <option value="plan1">Plan 1 (Northern Ireland £26,900)</option>
               <option value="none">No Student Loan</option>
-              <option value="plan2">Plan 2 (England/Wales £27,295)</option>
+              <option value="plan2">Plan 2 (England/Wales £29,385)</option>
               <option value="postgrad">Postgraduate Loan (6%)</option>
             </select>
           </div>

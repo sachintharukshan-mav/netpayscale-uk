@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { Menu } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { LanguageSelector } from "./LanguageSelector";
 
@@ -16,14 +17,14 @@ export function Navbar() {
         <div className="flex items-center gap-3 shrink-0">
           <Link href="/" title="NetPayScale UK — 2026/27 NHS Pay & Pension Calculator" aria-label="NetPayScale UK — 2026/27 NHS Pay & Pension Calculator" className="flex items-center gap-2.5 group">
             <div className="flex h-8 w-11 items-center justify-center rounded bg-nhs-blue text-white shadow-xs group-hover:scale-105 transition-transform duration-150">
-              <span className="font-extrabold text-sm tracking-tight">NHS</span>
+              <span className="font-extrabold text-sm tracking-tight">NPS</span>
             </div>
             <div className="flex flex-col">
               <span className="text-base sm:text-lg text-text-ink tracking-tight font-bold">
                 {t("siteTitle", "NetPayScale UK")}
               </span>
               <span className="text-[10px] text-text-muted hidden sm:inline leading-none">
-                {t("circularTitle", "Agenda for Change 2026/27 Circular")}
+                {t("circularTitle", "Independent 2026/27 AfC Model")}
               </span>
             </div>
           </Link>
@@ -138,7 +139,7 @@ export function Navbar() {
             className="lg:hidden w-9 h-9 rounded-lg bg-surface-muted flex items-center justify-center text-text-ink hover:bg-zinc-200 active:scale-90 transition-all duration-150"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            <span className="material-symbols-outlined text-[20px]">menu</span>
+            <Menu className="w-5 h-5" />
           </button>
         </div>
       </div>
@@ -196,13 +197,6 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
           >
             NHS Wales 36.5-Hour Week Calculator
-          </Link>
-          <Link
-            className="block px-3 py-2 rounded-lg text-text-body hover:bg-surface-muted font-medium text-sm"
-            href="/calculator/"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Regional Pay Calculators (490 Locations)
           </Link>
           <Link
             className="block px-3 py-2 rounded-lg text-text-body hover:bg-surface-muted font-medium text-sm"

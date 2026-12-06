@@ -77,9 +77,9 @@ export function RedundancyCalculatorClient() {
         return b1 * 0.2 + b2 * 0.4 + b3 * 0.45;
       } else {
         const sBands = [
-          { width: 2306, rate: 0.19 },
-          { width: 11685, rate: 0.20 },
-          { width: 17101, rate: 0.21 },
+          { width: 3967, rate: 0.19 },
+          { width: 12989, rate: 0.20 },
+          { width: 14136, rate: 0.21 },
           { width: 31338, rate: 0.42 },
           { width: 50140, rate: 0.45 },
           { width: Infinity, rate: 0.48 },

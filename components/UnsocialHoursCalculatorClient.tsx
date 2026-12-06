@@ -114,9 +114,9 @@ export function UnsocialHoursCalculatorClient() {
       tax = b1 * 0.20 + b2 * 0.40 + b3 * 0.45;
     } else {
       const sBands = [
-        { width: 2306, rate: 0.19 },
-        { width: 11685, rate: 0.20 },
-        { width: 17101, rate: 0.21 },
+        { width: 3967, rate: 0.19 },
+        { width: 12989, rate: 0.20 },
+        { width: 14136, rate: 0.21 },
         { width: 31338, rate: 0.42 },
         { width: 50140, rate: 0.45 },
         { width: Infinity, rate: 0.48 },
@@ -138,10 +138,10 @@ export function UnsocialHoursCalculatorClient() {
       ni = mainNiSlice * 0.08 + upperNiSlice * 0.02;
     }
 
-    // Student loan Plan 2 (9% over £27,295)
+    // Student loan Plan 2 (9% over £29,385 in 2026/27)
     let studentLoan = 0;
-    if (hasStudentLoan && gross > 27295) {
-      studentLoan = (gross - 27295) * 0.09;
+    if (hasStudentLoan && gross > 29385) {
+      studentLoan = (gross - 29385) * 0.09;
     }
 
     const netAnnual = gross - tax - ni - pensionAnnual - studentLoan;
@@ -515,7 +515,7 @@ export function UnsocialHoursCalculatorClient() {
                 onChange={(e) => setHasStudentLoan(e.target.checked)}
                 className="w-4 h-4 rounded text-[#005EB8] accent-[#005EB8]"
               />
-              <span>Deduct Plan 2 Student Loan (9% over £27,295)</span>
+              <span>Deduct Plan 2 Student Loan (9% over £29,385)</span>
             </label>
           </div>
         </div>

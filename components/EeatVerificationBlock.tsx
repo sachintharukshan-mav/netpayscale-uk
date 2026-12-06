@@ -30,7 +30,7 @@ export default function EeatVerificationBlock({
             Tax Year: 2026/27 (6 Apr 2026 – 5 Apr 2027)
           </div>
           <div>
-            Last Statutory Audit: <strong className="text-zinc-800">October 2026</strong> •{" "}
+            Last Statutory Audit: <strong className="text-zinc-800">December 2026</strong> •{" "}
             <Link href="/about/" className="text-[#005EB8] hover:underline font-sans font-semibold">
               Methodology →
             </Link>
@@ -45,10 +45,17 @@ export default function EeatVerificationBlock({
             1. Pay Spine Authority
           </span>
           <h3 className="font-bold text-zinc-900">
-            NHS Employers 2026/27 Pay Circular
+            <a
+              href="https://www.nhsemployers.org/articles/pay-scales-202627"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#005EB8] underline decoration-zinc-300 underline-offset-2"
+            >
+              NHS Employers 2026/27 Pay Circular
+            </a>
           </h3>
           <p className="text-zinc-600 leading-relaxed text-[11px]">
-            Implements the official 2026/27 Agenda for Change (+3.3%) consolidated pay spine across Bands 2 to 9 (NHS Terms &amp; Conditions Handbook Annex 2 &amp; Annex 3).
+            Implements the published 2026/27 Agenda for Change (+3.3%) consolidated pay spine across Bands 2 to 9 (NHS Terms &amp; Conditions Handbook Annex 2 &amp; Annex 3).
           </p>
         </div>
 
@@ -57,10 +64,17 @@ export default function EeatVerificationBlock({
             2. Allowances &amp; Shifts
           </span>
           <h3 className="font-bold text-zinc-900">
-            NHS T&amp;C Handbook (Sec 2 &amp; Annex 9)
+            <a
+              href="https://www.nhsemployers.org/publications/tchandbook"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#005EB8] underline decoration-zinc-300 underline-offset-2"
+            >
+              NHS T&amp;C Handbook (Sec 2 &amp; Annex 9)
+            </a>
           </h3>
           <p className="text-zinc-600 leading-relaxed text-[11px]">
-            Applies statutory Section 2 unsocial hours multipliers (+44%/+88% Bands 2–3; +30%/+60% Bands 4–9) and Annex 9 HCAS London Weighting caps (20% Inner, 15% Outer, 5% Fringe).
+            Applies Section 2 Table 2 unsocial hours multipliers (+41%/+83% Band 2; +35%/+69% Band 3; +30%/+60% Bands 4–9) and Annex 9 HCAS London Weighting caps (20% Inner, 15% Outer, 5% Fringe).
           </p>
         </div>
 
@@ -69,11 +83,18 @@ export default function EeatVerificationBlock({
             3. Tax &amp; National Insurance
           </span>
           <h3 className="font-bold text-zinc-900">
-            HMRC PAYE Specifications 2026/27
+            <a
+              href="https://www.gov.uk/income-tax-rates"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#005EB8] underline decoration-zinc-300 underline-offset-2"
+            >
+              HMRC PAYE Specifications 2026/27
+            </a>
           </h3>
           <p className="text-zinc-600 leading-relaxed text-[11px]">
             {isScotland
-              ? "Computes Scottish Parliament devolved 6-band Income Tax (19% Starter to 48% Top Rate under tax code S1257L) plus UK Class 1 Employee National Insurance (8% / 2%)."
+              ? "Computes Scottish Parliament 2026/27 6-band Income Tax (19% Starter to 48% Top Rate under tax code S1257L) plus UK Class 1 Employee National Insurance (8% / 2%)."
               : "Computes UK PAYE Income Tax (£12,570 Personal Allowance, 20%/40%/45% bands, and £100k PA taper) plus Class 1 Employee National Insurance (8% PT–UEL, 2% above £50,270)."}
           </p>
         </div>
@@ -83,7 +104,14 @@ export default function EeatVerificationBlock({
             4. Pension &amp; Net-Pay Relief
           </span>
           <h3 className="font-bold text-zinc-900">
-            NHSBSA 2015 CARE Scheme Rules
+            <a
+              href="https://www.nhsbsa.nhs.uk/member-hub/cost-being-scheme"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#005EB8] underline decoration-zinc-300 underline-offset-2"
+            >
+              NHSBSA 2015 CARE Scheme Rules
+            </a>
           </h3>
           <p className="text-zinc-600 leading-relaxed text-[11px]">
             Deducts 2026/27 tiered employee contributions (5.2% to 12.5%) from pensionable pay (basic + HCAS) before Income Tax under HMRC Net-Pay arrangements, with 1/54th CARE accrual.

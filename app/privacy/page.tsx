@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | NetPayScale UK",
+  title: "Privacy Policy",
   description:
-    "Privacy Policy for NetPayScale UK. Understand how we handle data, cookies, local storage, and third-party advertising partners in compliance with UK GDPR.",
+    "Privacy Policy for NetPayScale UK: how we handle analytics, cookies, and local storage under UK GDPR.",
   alternates: {
     canonical: "https://netpayscale.uk/privacy/",
   },

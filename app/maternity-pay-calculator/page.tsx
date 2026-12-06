@@ -8,9 +8,9 @@ import MaternityCalculatorClient from "@/components/MaternityCalculatorClient";
 import AdPlaceholder from "@/components/AdPlaceholder";
 
 export const metadata: Metadata = {
-  title: "NHS Maternity Pay Calculator 2026/27 (OMP + SMP & 2 Jobs Guide) | NetPayScale UK",
+  title: "NHS Maternity Pay Calculator 2026/27 (OMP + SMP)",
   description:
-    "Calculate your exact 2026/27 NHS Occupational Maternity Pay (OMP) and £187.18/wk Statutory Maternity Pay (SMP) by Band. Includes 8w Full Pay, 18w Half Pay, equalised 9/12 month spread, and 2 jobs / NHS Bank maternity rules.",
+    "Calculate 2026/27 NHS Occupational Maternity Pay (OMP) and £187.18/wk SMP by Band: 8 weeks Full Pay, 18 weeks Half Pay + SMP, 9/12-month spread, and 2-job rules.",
   alternates: {
     canonical: "https://netpayscale.uk/maternity-pay-calculator/",
     types: {

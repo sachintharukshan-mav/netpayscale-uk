@@ -23,7 +23,7 @@ export function AffiliateCards() {
       title: "⚖️ NHS Staff Bank vs. Agency vs. Substantive Net Pay Comparator",
       category: "Shift Work • IR35 Umbrella",
       description:
-        "The Inside IR35 umbrella trap exposed. Compare actual net take-home pay: NHS Staff Bank (+12.07% WTR holiday uplift & pension) vs Agency (deducting 13.8% Employer NI & umbrella margins).",
+        "The Inside IR35 umbrella trap exposed. Compare actual net take-home pay: NHS Staff Bank (+12.07% WTR holiday uplift & pension) vs Agency (deducting 15% Employer NI & umbrella margins).",
       actionText: "Open Bank vs Agency Comparator →",
       href: "/agency-vs-bank-calculator/",
       benefit: "Inside IR35 vs +12.07% WTR",
@@ -36,10 +36,10 @@ export function AffiliateCards() {
       title: "🌙 Section 2 Unsocial Hours & Night Shift Pay Calculator",
       category: "Shift Pay • Section 2",
       description:
-        "Calculate gross enhancement vs. net cash in bank across Nights (+30%/+44%), Saturdays, and Sundays (+60%/+88%). Includes interactive rota builder.",
+        "Calculate gross enhancement vs. net cash in bank across Nights (+30%/+35%/+41%), Saturdays, and Sundays (+60%/+69%/+83%). Includes interactive rota builder.",
       actionText: "Open Unsocial Hours Calculator →",
       href: "/unsocial-hours-calculator/",
-      benefit: "+30% to +88% AfC Uplift",
+      benefit: "+30% to +83% AfC Uplift",
       isHero: false,
       colSpan: "md:col-span-1",
       badgeColor: "bg-blue-50 text-blue-800 border-blue-200/80",
@@ -75,7 +75,7 @@ export function AffiliateCards() {
       title: "NHS Bank Shifts & Overtime Net Cash Calculator",
       category: "Extra Shifts • Sec 2 & 3",
       description:
-        "Calculate your exact marginal take-home pay per 7.5h, 11.5h, or 12h shift across Weekday, Night/Saturday (+30%/+44%), Sunday/BH (+60%/+88%), and 1.5x Overtime rates.",
+        "Calculate your exact marginal take-home pay per 7.5h, 11.5h, or 12h shift across Weekday, Night/Saturday (+30%/+35%/+41%), Sunday/BH (+60%/+69%/+83%), and 1.5x Overtime rates.",
       actionText: "Open Bank Shift Calculator →",
       href: "/bank-shift-calculator/",
       benefit: "+12.07% WTR Holiday Uplift",
@@ -164,7 +164,7 @@ export function AffiliateCards() {
     {
       id: "embed-widget",
       title: "🔗 Embed Free NHS Calculator Widget for Your Site",
-      category: "Webmasters • Backlink Engine",
+      category: "Webmasters • Free Widget",
       description:
         "Add a responsive, zero-maintenance 2026/27 NHS Pay Calculator to your nursing blog, trust intranet, or recruitment portal in 30 seconds with 1-click HTML code.",
       actionText: "Get Embed Code →",

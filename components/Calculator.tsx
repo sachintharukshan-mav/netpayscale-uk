@@ -2,6 +2,25 @@
 
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import {
+  Check,
+  BadgeCheck,
+  TrendingUp,
+  CheckCircle2,
+  Clock,
+  Minus,
+  Plus,
+  MapPin,
+  Moon,
+  Wallet,
+  SlidersHorizontal,
+  ChevronDown,
+  Share2,
+  Copy,
+  FileText,
+  Code,
+  Shield,
+} from "lucide-react";
 import nhsData from "@/data/nhs_afc_2026.json";
 import { calculateNHSPay, CalculatorInputs } from "@/lib/calculator";
 import { formatCurrency, formatHourlyRate } from "@/lib/formatters";
@@ -193,7 +212,7 @@ Calculate yours at: ${siteUrl}`;
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 toast-enter">
           <div className="bg-text-ink text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 border border-zinc-700 text-xs sm:text-sm font-medium">
             <span className="w-5 h-5 rounded-full bg-cash-emerald text-white flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[14px] font-bold">check</span>
+              <Check className="w-3.5 h-3.5 stroke-[3]" />
             </span>
             <span>{toastMessage}</span>
           </div>
@@ -239,7 +258,7 @@ Calculate yours at: ${siteUrl}`;
           <div className="bg-surface-card border border-border-subtle hover:border-zinc-300 rounded-xl p-4 sm:p-5 shadow-2xs transition-all duration-200">
             <div className="flex items-center justify-between mb-3 gap-2">
               <label className="text-sm font-bold text-text-ink flex items-center gap-2">
-                <span className="material-symbols-outlined text-nhs-blue text-[20px]">badge</span>
+                <BadgeCheck className="w-5 h-5 text-nhs-blue shrink-0" />
                 {t("afcPayBand", "Agenda for Change (AfC) Pay Band")}
               </label>
               <span className="text-[10px] text-text-muted uppercase font-medium shrink-0">
@@ -273,7 +292,7 @@ Calculate yours at: ${siteUrl}`;
           <div className="bg-surface-card border border-border-subtle hover:border-zinc-300 rounded-xl p-4 sm:p-5 shadow-2xs transition-all duration-200">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-1">
               <span className="text-sm font-bold text-text-ink flex items-center gap-2">
-                <span className="material-symbols-outlined text-nhs-blue text-[20px]">timeline</span>
+                <TrendingUp className="w-5 h-5 text-nhs-blue shrink-0" />
                 {t("experienceMilestones", "Experience Progression Milestone")}
               </span>
               <span className="text-xs text-text-muted">Annex 2 Incremental Pay Scale</span>
@@ -310,9 +329,7 @@ Calculate yours at: ${siteUrl}`;
                       <span className={`text-[11px] font-semibold uppercase tracking-wider ${isSelected ? "text-zinc-300" : "text-text-muted"}`}>
                         {stepLabel}
                       </span>
-                      <span className={`material-symbols-outlined text-[18px] text-cash-emerald transition-all duration-200 ${isSelected ? "opacity-100 scale-100" : "opacity-0 scale-75"}`}>
-                        check_circle
-                      </span>
+                      <CheckCircle2 className={`w-[18px] h-[18px] text-cash-emerald transition-all duration-200 ${isSelected ? "opacity-100 scale-100" : "opacity-0 scale-75"}`} />
                     </div>
                     <div>
                       <p className="text-xs opacity-80">{yearsLabel}</p>
@@ -332,7 +349,7 @@ Calculate yours at: ${siteUrl}`;
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
               <div>
                 <span className="text-sm font-bold text-text-ink flex items-center gap-2">
-                  <span className="material-symbols-outlined text-nhs-blue text-[20px]">schedule</span>
+                  <Clock className="w-5 h-5 text-nhs-blue shrink-0" />
                   {t("contractedHours", "Contracted Working Hours")}
                 </span>
                 <p className="text-xs text-text-muted mt-0.5">
@@ -348,7 +365,7 @@ Calculate yours at: ${siteUrl}`;
                   onClick={() => setContractedHours((prev) => Math.max(7.5, Math.round((prev - 1.5) * 10) / 10))}
                   className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-white hover:bg-zinc-100 flex items-center justify-center font-bold text-text-ink shadow-2xs active:scale-[0.92] transition-all duration-150 cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[20px] sm:text-[18px]">remove</span>
+                  <Minus className="w-4 h-4" />
                 </button>
                 <span className="font-mono text-xs sm:text-sm px-2 text-text-ink font-semibold whitespace-nowrap text-center select-none tabular-nums">
                   {contractedHours.toFixed(1)} hrs/wk ({(contractedHours / 37.5).toFixed(2)} FTE)
@@ -359,7 +376,7 @@ Calculate yours at: ${siteUrl}`;
                   onClick={() => setContractedHours((prev) => Math.min(48, Math.round((prev + 1.5) * 10) / 10))}
                   className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-white hover:bg-zinc-100 flex items-center justify-center font-bold text-text-ink shadow-2xs active:scale-[0.92] transition-all duration-150 cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[20px] sm:text-[18px]">add</span>
+                  <Plus className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -408,7 +425,7 @@ Calculate yours at: ${siteUrl}`;
           <div className="bg-surface-card border border-border-subtle hover:border-zinc-300 rounded-xl p-4 sm:p-5 shadow-2xs transition-all duration-200">
             <div className="flex items-center justify-between mb-3 gap-2">
               <span className="text-sm font-bold text-text-ink flex items-center gap-2">
-                <span className="material-symbols-outlined text-nhs-blue text-[20px]">location_on</span>
+                <MapPin className="w-5 h-5 text-nhs-blue shrink-0" />
                 {t("locationHcas", "HCAS London Weighting")}
               </span>
               <span className="text-[10px] text-text-muted uppercase font-medium shrink-0">Section 4 AfC</span>
@@ -450,7 +467,7 @@ Calculate yours at: ${siteUrl}`;
             <div className="flex items-center justify-between mb-3 gap-2">
               <div>
                 <span className="text-sm font-bold text-text-ink flex items-center gap-2">
-                  <span className="material-symbols-outlined text-nhs-blue text-[20px]">nightlight</span>
+                  <Moon className="w-5 h-5 text-nhs-blue shrink-0" />
                   {t("unsocialHours", "Unsocial Hours & Shift Enhancements")}
                 </span>
                 <p className="text-xs text-text-muted mt-0.5">
@@ -501,9 +518,7 @@ Calculate yours at: ${siteUrl}`;
 
             {/* Net Shift Cash Yield Callout */}
             <div className="rounded-xl p-3.5 sm:p-4 bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3 transition-all duration-200 hover:shadow-xs">
-              <span className="material-symbols-outlined text-cash-emerald text-[22px] sm:text-[24px] shrink-0 mt-0.5">
-                account_balance_wallet
-              </span>
+              <Wallet className="w-5 h-5 sm:w-6 sm:h-6 text-cash-emerald shrink-0 mt-0.5" />
               <div className="flex flex-col">
                 <span className="text-xs sm:text-sm font-bold text-emerald-950">
                   Net Shift Cash Yield: Real In-Pocket Value
@@ -522,16 +537,12 @@ Calculate yours at: ${siteUrl}`;
           <details className="group bg-surface-card border border-border-subtle hover:border-zinc-300 rounded-xl p-4 sm:p-5 shadow-2xs transition-all duration-200">
             <summary className="flex items-center justify-between cursor-pointer list-none select-none py-0.5">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-nhs-blue text-[20px] transition-transform duration-200 group-open:scale-110">
-                  tune
-                </span>
+                <SlidersHorizontal className="w-5 h-5 text-nhs-blue transition-transform duration-200 group-open:scale-110" />
                 <span className="text-sm font-bold text-text-ink">
                   Advanced Statutory Tax &amp; Pension Configuration
                 </span>
               </div>
-              <span className="material-symbols-outlined text-text-muted transition-transform duration-300 group-open:rotate-180">
-                expand_more
-              </span>
+              <ChevronDown className="w-5 h-5 text-text-muted transition-transform duration-300 group-open:rotate-180" />
             </summary>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 mt-3 border-t border-border-subtle">
@@ -569,9 +580,9 @@ Calculate yours at: ${siteUrl}`;
                   onChange={(e) => setStudentLoan(e.target.value as any)}
                   className="w-full h-10 px-2 bg-surface-muted border border-border-subtle rounded-lg text-xs text-text-ink font-semibold focus:outline-none focus:border-nhs-blue transition-all cursor-pointer"
                 >
-                  <option value="plan2">Plan 2 (£27,295 @ 9%)</option>
-                  <option value="plan1">Plan 1 (£24,990 @ 9%)</option>
-                  <option value="plan4">Plan 4 Scotland (£31,395 @ 9%)</option>
+                  <option value="plan2">Plan 2 (£29,385 @ 9%)</option>
+                  <option value="plan1">Plan 1 (£26,900 @ 9%)</option>
+                  <option value="plan4">Plan 4 Scotland (£33,795 @ 9%)</option>
                   <option value="plan5">Plan 5 (£25,000 @ 9%)</option>
                   <option value="postgrad">Postgraduate (£21,000 @ 6%)</option>
                   <option value="none">None / Fully Repaid</option>
@@ -731,7 +742,7 @@ Calculate yours at: ${siteUrl}`;
                 onClick={handleShareClick}
                 className="w-full min-h-[44px] px-4 bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 active:scale-[0.97] transition-all duration-150 shadow-xs cursor-pointer select-none"
               >
-                <span className="material-symbols-outlined text-[18px]">share</span>
+                <Share2 className="w-[18px] h-[18px]" />
                 {t("shareWhatsApp", "Share to WhatsApp / Copy Breakdown")}
               </a>
               <div className="grid grid-cols-2 gap-2">
@@ -740,7 +751,7 @@ Calculate yours at: ${siteUrl}`;
                   onClick={copyFigures}
                   className="min-h-[40px] px-3 bg-surface-muted hover:bg-zinc-200 text-text-ink border border-border-subtle rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all duration-150 cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[16px]">content_copy</span>
+                  <Copy className="w-4 h-4" />
                   {t("copyFigures", "Copy Figures")}
                 </button>
                 <button
@@ -748,7 +759,7 @@ Calculate yours at: ${siteUrl}`;
                   onClick={printPayslip}
                   className="min-h-[40px] px-3 bg-surface-muted hover:bg-zinc-200 text-text-ink border border-border-subtle rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all duration-150 cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+                  <FileText className="w-4 h-4" />
                   {t("printPayslip", "Print ESR Payslip")}
                 </button>
               </div>
@@ -756,7 +767,7 @@ Calculate yours at: ${siteUrl}`;
                 href="/embed/"
                 className="w-full min-h-[36px] px-3 bg-blue-50/80 hover:bg-blue-100/80 text-[#005EB8] border border-blue-200/80 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-150"
               >
-                <span className="material-symbols-outlined text-[16px]">code</span>
+                <Code className="w-4 h-4" />
                 Embed Calculator Widget on Your Website
               </Link>
             </div>
@@ -764,7 +775,7 @@ Calculate yours at: ${siteUrl}`;
 
           {/* Trust & Compliance Micro Badge */}
           <div className="p-3 bg-surface-muted rounded-xl flex items-center gap-2.5 border border-border-subtle">
-            <span className="material-symbols-outlined text-nhs-blue text-[18px] shrink-0">shield</span>
+            <Shield className="w-[18px] h-[18px] text-nhs-blue shrink-0" />
             <p className="text-[11px] text-text-muted leading-relaxed">
               Statutory model synchronised with 2026/27 NHS Pension Tier Threshold updates &amp; Autumn Statement NIC rates.
             </p>

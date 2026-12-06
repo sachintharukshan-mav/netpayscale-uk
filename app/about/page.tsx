@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Us & Calculation Methodology | NetPayScale UK",
+  title: "About & Calculation Methodology",
   description:
-    "Learn about NetPayScale UK, our institutional methodology, and the regulatory frameworks governing our 2026/27 Agenda for Change salary and pension calculators.",
+    "How NetPayScale UK models 2026/27 NHS Agenda for Change salaries, HMRC PAYE income tax, Class 1 NI, 2015 CARE pensions, and student loan deductions.",
   alternates: {
     canonical: "https://netpayscale.uk/about/",
   },
@@ -85,7 +85,7 @@ export default function AboutPage() {
                   <h3 className="text-xs font-bold text-zinc-950">Section 2 Shift Enhancements</h3>
                 </div>
                 <p className="text-xs text-zinc-600">
-                  Models unsocial hours enhancements for night duty (typically +30% for Bands 4–9, +47% for Bands 2–3) and weekend/Sunday shifts (up to +60% or +83%).
+                  Models Section 2 Table 2 unsocial hours enhancements for nights and Saturdays (+41% Band 2, +35% Band 3, +30% Bands 4–9) and Sundays/Bank Holidays (+83% Band 2, +69% Band 3, +60% Bands 4–9).
                 </p>
               </div>
 
@@ -121,7 +121,7 @@ export default function AboutPage() {
                   <h3 className="text-xs font-bold text-zinc-950">Student Loan Deductions</h3>
                 </div>
                 <p className="text-xs text-zinc-600">
-                  Deducts repayments based on statutory thresholds: Plan 1 (£24,990 @ 9%), Plan 2 (£27,295 @ 9%), Plan 4 Scotland (£31,395 @ 9%), Plan 5, and Postgraduate (£21,000 @ 6%).
+                  Deducts repayments using 2026/27 SLC statutory thresholds: Plan 1 (£26,900 @ 9%), Plan 2 (£29,385 @ 9%), Plan 4 Scotland (£33,795 @ 9%), Plan 5 (£25,000 @ 9%), and Postgraduate (£21,000 @ 6%).
                 </p>
               </div>
             </div>
@@ -134,18 +134,41 @@ export default function AboutPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-zinc-600">
               <li>
-                <strong>NHS Staff Council:</strong> NHS Terms and Conditions of Service Handbook (AfC Pay Circulars &amp; Annex 9 HCAS schedules).
+                <a href="https://www.nhsemployers.org/articles/pay-scales-202627" target="_blank" rel="noopener noreferrer" className="text-nhs-blue underline hover:text-blue-800 font-semibold">
+                  NHS Employers (2026/27 Pay Scales &amp; Handbook)
+                </a>
+                : NHS Terms and Conditions of Service Handbook (AfC Pay Circulars, Section 2 Table 2, and Annex 9 HCAS schedules).
               </li>
               <li>
-                <strong>NHS Business Services Authority (NHSBSA):</strong> 2015 NHS Pension Scheme regulations and employee contribution tier thresholds.
+                <a href="https://www.nhsbsa.nhs.uk/member-hub/cost-being-scheme" target="_blank" rel="noopener noreferrer" className="text-nhs-blue underline hover:text-blue-800 font-semibold">
+                  NHS Business Services Authority (NHSBSA)
+                </a>
+                : 2015 NHS CARE Pension Scheme regulations and CPI-indexed employee contribution tiers effective 1 April 2026.
               </li>
               <li>
-                <strong>HM Revenue &amp; Customs (HMRC):</strong> PAYE Income Tax thresholds, Scottish Income Tax bands, and National Insurance Contributions tables.
+                <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener noreferrer" className="text-nhs-blue underline hover:text-blue-800 font-semibold">
+                  HM Revenue &amp; Customs (GOV.UK)
+                </a>{" "}
+                &amp;{" "}
+                <a href="https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/" target="_blank" rel="noopener noreferrer" className="text-nhs-blue underline hover:text-blue-800 font-semibold">
+                  Scottish Government
+                </a>
+                : 2026/27 PAYE Income Tax thresholds, Scottish devolved tax bands, and Class 1 National Insurance rates (including 15% Employer NI above £5,000/yr).
               </li>
               <li>
-                <strong>Student Loans Company (SLC):</strong> Annual statutory repayment thresholds and rates.
+                <a href="https://www.gov.uk/repaying-your-student-loan/what-you-pay" target="_blank" rel="noopener noreferrer" className="text-nhs-blue underline hover:text-blue-800 font-semibold">
+                  Student Loans Company / GOV.UK
+                </a>
+                : 2026/27 repayment thresholds for Plans 1, 2, 4, 5, and Postgraduate loans.
               </li>
             </ul>
+            <p className="text-xs text-zinc-500 pt-1">
+              <strong>Editorial Independence &amp; Accountability:</strong> NetPayScale UK is an independent computational project and is not affiliated with the NHS, NHS Employers, NHSBSA, or HMRC. Last reviewed against statutory circulars: <strong>December 2026</strong>. Report any discrepancy to{" "}
+              <a href="mailto:contact@netpayscale.uk" className="text-nhs-blue underline">
+                contact@netpayscale.uk
+              </a>
+              .
+            </p>
           </section>
 
           <section className="space-y-3">

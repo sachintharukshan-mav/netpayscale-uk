@@ -10,7 +10,7 @@ import AdPlaceholder from "@/components/AdPlaceholder";
 export const metadata: Metadata = {
   title: "NHS Wales Pay Calculator 2026/27 (GIG Cymru 36.5-Hour Week & Band 2–9 Scales)",
   description:
-    "Official 2026/27 NHS Wales (GIG Cymru) salary, hourly rate, and net take-home pay calculator. Models the +3.3% Agenda for Change uplift and the 36.5-hour working week (+2.74% hourly boost vs England) across all 7 Welsh Health Boards.",
+    "2026/27 NHS Wales (GIG Cymru) salary, hourly rate, and take-home pay calculator: +3.3% AfC uplift and 36.5-hour working week across all 7 Welsh Health Boards.",
   alternates: {
     canonical: "https://netpayscale.uk/wales-pay-calculator/",
     types: {

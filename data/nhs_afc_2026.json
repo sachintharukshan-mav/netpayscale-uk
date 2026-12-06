@@ -322,9 +322,9 @@
     "additionalRate": 0.02
   },
   "studentLoans": {
-    "plan1": { "threshold": 24990, "rate": 0.09, "name": "Plan 1 (Pre-2012 UK)" },
-    "plan2": { "threshold": 27295, "rate": 0.09, "name": "Plan 2 (Post-2012 England/Wales)" },
-    "plan4": { "threshold": 31395, "rate": 0.09, "name": "Plan 4 (Scotland)" },
+    "plan1": { "threshold": 26900, "rate": 0.09, "name": "Plan 1 (Pre-2012 UK)" },
+    "plan2": { "threshold": 29385, "rate": 0.09, "name": "Plan 2 (Post-2012 England/Wales)" },
+    "plan4": { "threshold": 33795, "rate": 0.09, "name": "Plan 4 (Scotland)" },
     "plan5": { "threshold": 25000, "rate": 0.09, "name": "Plan 5 (Post-2023 England)" },
     "postgrad": { "threshold": 21000, "rate": 0.06, "name": "Postgraduate Loan" }
   }

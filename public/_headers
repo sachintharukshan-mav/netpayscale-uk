@@ -4,6 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
   Link: <https://netpayscale.uk/llms.txt>; rel="describedby"; type="text/plain", <https://netpayscale.uk/llms-full.txt>; rel="describedby"; type="text/plain", <https://netpayscale.uk/ai.txt>; rel="describedby"; type="text/plain"
 
 /embed/calculator/*

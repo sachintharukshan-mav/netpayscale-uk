@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const role = getRoleHubBySlug(roleSlug);
 
   if (!role) {
-    return { title: "NHS Role Salary Calculator | NetPayScale UK" };
+    return { title: "NHS Role Salary Calculator" };
   }
 
   const bandObj = nhsData.bands.find((b) => b.band === role.band);
@@ -67,12 +67,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `${formatCurrency(entryCalc.netPay.monthly)}/mo`;
 
   const isAcp = role.roleSlug === "acp";
+  const grossRange =
+    maxStepIdx > 0
+      ? `${formatCurrency(entryCalc.baseSalary.annual)}–${formatCurrency(topCalc.baseSalary.annual)}`
+      : formatCurrency(entryCalc.baseSalary.annual);
   const title = isAcp
-    ? `ACP Salary UK 2026/27 — Band 7 & 8a Advanced Clinical Practitioner Pay Scale (${netRange} Net)`
-    : `NHS ${role.roleName} Salary 2026/27 (${role.band}): ${netRange} Net & ${formatHourlyRate(entryCalc.hourlyRate)}`;
+    ? `ACP Salary UK 2026/27: Band 7 & 8a Pay (${netRange} Net)`
+    : `NHS ${role.roleName} Salary 2026/27 (${role.band}: ${netRange})`;
   const description = isAcp
-    ? `Verified 2026/27 ACP salary UK guide: Advanced Clinical Practitioner Agenda for Change pay scale, Band 7 & 8a banding (${formatCurrency(entryCalc.baseSalary.annual)} to ${formatCurrency(topCalc.baseSalary.annual)}), monthly take-home pay (${netRange}), hourly wage, and 2015 CARE NHS pension deductions.`
-    : `Official 2026/27 NHS ${role.roleName} (${role.band}) salary UK: ${formatCurrency(entryCalc.baseSalary.annual)} to ${formatCurrency(topCalc.baseSalary.annual)} gross (${formatHourlyRate(entryCalc.hourlyRate)}). Monthly net take-home pay is ${netRange} after PAYE tax, NI, and ${entryCalc.pensionTierLabel} CARE pension. Compare London HCAS, Scotland, and night shift rates.`;
+    ? `2026/27 ACP salary UK (${grossRange} gross, ${netRange} net). Band 7 & 8a Advanced Clinical Practitioner pay scale, hourly rate, and 2015 CARE pension.`
+    : `2026/27 NHS ${role.roleName} (${role.band}) pay: ${grossRange} gross (${formatHourlyRate(entryCalc.hourlyRate)}), ${netRange} take-home after tax, NI, and ${entryCalc.pensionTierLabel} pension.`;
   const canonicalUrl = `https://netpayscale.uk/roles/${role.roleSlug}/`;
 
   return {
@@ -145,11 +149,14 @@ export default async function RolePillarPage({ params }: Props) {
   const topCalc = stepModels[stepModels.length - 1].calc;
   const maxStepIdx = stepModels.length - 1;
 
-  const isBand2Or3 = role.band === "Band 2" || role.band === "Band 3";
-  const nightMult = isBand2Or3 ? 1.44 : 1.3;
-  const sundayMult = isBand2Or3 ? 1.88 : 1.6;
-  const nightPctLabel = isBand2Or3 ? "+44%" : "+30%";
-  const sundayPctLabel = isBand2Or3 ? "+88%" : "+60%";
+  const nightMult =
+    role.band === "Band 2" ? 1.41 : role.band === "Band 3" ? 1.35 : 1.3;
+  const sundayMult =
+    role.band === "Band 2" ? 1.83 : role.band === "Band 3" ? 1.69 : 1.6;
+  const nightPctLabel =
+    role.band === "Band 2" ? "+41%" : role.band === "Band 3" ? "+35%" : "+30%";
+  const sundayPctLabel =
+    role.band === "Band 2" ? "+83%" : role.band === "Band 3" ? "+69%" : "+60%";
 
   // Cross-Regional Comparison (National, Fringe, Outer London, Inner London, Scotland)
   const regionalMatrix = [
@@ -158,41 +165,40 @@ export default async function RolePillarPage({ params }: Props) {
       zone: "standard" as const,
       scotland: false,
       ruleLabel: "0% HCAS (National Spine)",
-      sampleSpoke: role.regionalSpokes.find((s) => s.regionId === "manchester"),
+      hubHref: "/trusts/",
+      hubLabel: "Trusts →",
     },
     {
       label: "London Fringe (+5% HCAS)",
       zone: "fringe" as const,
       scotland: false,
       ruleLabel: "5% HCAS (Min £1,346 / Max £2,270)",
-      sampleSpoke: role.regionalSpokes.find(
-        (s) => s.regionId === "london-fringe"
-      ),
+      hubHref: "/#hcas-guide",
+      hubLabel: "HCAS Guide →",
     },
     {
       label: "Outer London (+15% HCAS)",
       zone: "outer-london" as const,
       scotland: false,
       ruleLabel: "15% HCAS (Min £4,870 / Max £6,137)",
-      sampleSpoke: role.regionalSpokes.find(
-        (s) => s.regionId === "outer-london"
-      ),
+      hubHref: "/#hcas-guide",
+      hubLabel: "HCAS Guide →",
     },
     {
       label: "Inner London (+20% HCAS)",
       zone: "inner-london" as const,
       scotland: false,
       ruleLabel: "20% HCAS (Min £5,794 / Max £8,746)",
-      sampleSpoke: role.regionalSpokes.find(
-        (s) => s.regionId === "inner-london"
-      ),
+      hubHref: "/trusts/guys-and-st-thomas/",
+      hubLabel: "London Trusts →",
     },
     {
       label: "NHS Scotland (S1257L Devolved Tax)",
       zone: "standard" as const,
       scotland: true,
       ruleLabel: "19%–48% Scottish Income Tax",
-      sampleSpoke: role.regionalSpokes.find((s) => s.regionId === "scotland"),
+      hubHref: "/scotland-pay-calculator/",
+      hubLabel: "Scotland →",
     },
   ].map((rm) => ({
     ...rm,
@@ -389,7 +395,7 @@ export default async function RolePillarPage({ params }: Props) {
             name: `What is the NHS Pension contribution and retirement build-up for a ${role.roleName}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `An NHS ${role.roleName} (${role.band}) contributes ${entryCalc.pensionTierLabel} (${formatCurrency(entryCalc.pensionContribution.monthly)}/month pre-tax) into the 2015 NHS CARE Pension Scheme at entry, whilst their NHS Trust contributes an additional 23.7% (${formatCurrency(Math.round((entryCalc.baseSalary.annual * 0.237) / 12))}/month). Each year worked at entry adds +${formatCurrency(annualPensionAccrualEntry)}/year (1/54th of pensionable pay) to their guaranteed index-linked retirement income for life.`,
+              text: `An NHS ${role.roleName} (${role.band}) contributes ${entryCalc.pensionTierLabel} (${formatCurrency(entryCalc.pensionContribution.monthly)}/month pre-tax) into the 2015 NHS CARE Pension Scheme at entry, whilst their NHS Trust contributes an additional 23.78% (${formatCurrency(Math.round((entryCalc.baseSalary.annual * 0.2378) / 12))}/month). Each year worked at entry adds +${formatCurrency(annualPensionAccrualEntry)}/year (1/54th of pensionable pay) to their guaranteed index-linked retirement income for life.`,
             },
           },
           {
@@ -746,16 +752,12 @@ export default async function RolePillarPage({ params }: Props) {
                           {formatCurrency(rm.top.netPay.monthly)}/mo
                         </td>
                         <td className="py-2.5 px-3 text-right font-sans">
-                          {rm.sampleSpoke ? (
-                            <Link
-                              href={`/calculator/${rm.sampleSpoke.slug}/`}
-                              className="text-[#005EB8] font-semibold hover:underline"
-                            >
-                              Open →
-                            </Link>
-                          ) : (
-                            <span className="text-zinc-400">—</span>
-                          )}
+                          <Link
+                            href={rm.hubHref}
+                            className="text-[#005EB8] font-semibold hover:underline"
+                          >
+                            {rm.hubLabel}
+                          </Link>
                         </td>
                       </tr>
                     ))}
@@ -997,68 +999,10 @@ export default async function RolePillarPage({ params }: Props) {
 
         <AdPlaceholder slotId="role-pillar-mid" format="in-content" />
 
-        {/* Section 5: All UK Regional Salary Calculators for this Role */}
-        <section className="rounded-xl border border-zinc-200/90 bg-white p-6 sm:p-7 shadow-xs space-y-8">
-          <div className="space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-zinc-100 pb-2.5">
-              <div>
-                <h2 className="text-base sm:text-lg font-bold text-zinc-950">
-                  Compare {role.band} {role.roleName} Pay Across{" "}
-                  {role.regionalSpokes.length} UK Cities &amp; NHS Regions
-                </h2>
-                <p className="text-xs text-zinc-500">
-                  Select a location below for local NHS Hospital Trust HCAS
-                  allowances, Scottish tax bands, and regional take-home tables.
-                </p>
-              </div>
-              <span className="text-[11px] font-mono text-zinc-500 shrink-0">
-                {role.regionalSpokes.length} Regional Calculators
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              {role.regionalSpokes.map((spoke) => {
-                const spokeCalc = calculateNHSPay({
-                  band: spoke.band,
-                  stepIndex: 0,
-                  hcasZone: spoke.hcasZone,
-                  nightHoursPerWeek: 0,
-                  sundayHoursPerWeek: 0,
-                  pensionOptedOut: false,
-                  isScottishTax: spoke.regionId === "scotland",
-                  studentLoan: "none",
-                });
-                return (
-                  <Link
-                    key={spoke.slug}
-                    href={`/calculator/${spoke.slug}/`}
-                    className="group flex items-center justify-between rounded-lg border border-zinc-200/80 bg-zinc-50/50 px-3.5 py-2.5 text-xs transition-all hover:border-[#005EB8] hover:bg-white hover:shadow-2xs"
-                  >
-                    <div className="min-w-0 pr-2">
-                      <span className="font-semibold text-zinc-900 group-hover:text-[#005EB8] block truncate">
-                        {spoke.roleName} in {spoke.regionName}
-                      </span>
-                      <span className="text-[10px] text-zinc-500 font-mono">
-                        {spoke.band} • Gross{" "}
-                        {formatCurrency(spokeCalc.grossPay.annual)}/yr
-                      </span>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="font-mono font-bold text-emerald-700 tabular-nums block">
-                        {formatCurrency(spokeCalc.netPay.monthly)}/mo
-                      </span>
-                      <span className="text-[10px] text-zinc-400 group-hover:text-[#005EB8]">
-                        Regional Guide →
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-
+        {/* Section 5: Related NHS Clinical Career Guides */}
+        <section className="rounded-xl border border-zinc-200/90 bg-white p-6 sm:p-7 shadow-xs space-y-6">
           {/* Sibling Roles in Same Specialty & Same Pay Band */}
-          <div className="space-y-4 pt-3 border-t border-zinc-100">
+          <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
               <div>
                 <h2 className="text-base font-bold text-zinc-950">

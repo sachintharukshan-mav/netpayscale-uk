@@ -4,7 +4,7 @@ import Link from "next/link";
 import nhsData from "@/data/nhs_afc_2026.json";
 import { calculateNHSPay } from "@/lib/calculator";
 import { formatCurrency, formatHourlyRate } from "@/lib/formatters";
-import { getAllPseoEntries } from "@/lib/pseo-matrix";
+import { getAllRoleHubs } from "@/lib/pseo-matrix";
 import Calculator from "@/components/Calculator";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import AffiliateCards from "@/components/AffiliateCards";
@@ -122,9 +122,7 @@ export default function ScotlandPayCalculatorPage() {
   const b6Row = bandComparisonRows.find((r) => r.band === "Band 6")!;
   const b7Row = bandComparisonRows.find((r) => r.band === "Band 7")!;
 
-  const scotlandRoleLinks = getAllPseoEntries().filter(
-    (e) => e.regionId === "scotland"
-  );
+  const scotlandRoleLinks = getAllRoleHubs();
 
   const schemaMarkup = {
     "@context": "https://schema.org",
@@ -565,8 +563,8 @@ export default function ScotlandPayCalculatorPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
               {scotlandRoleLinks.map((entry) => (
                 <Link
-                  key={entry.slug}
-                  href={`/calculator/${entry.slug}/`}
+                  key={entry.roleSlug}
+                  href={`/roles/${entry.roleSlug}/`}
                   className="flex items-center justify-between rounded-lg border border-zinc-200/80 bg-zinc-50/50 px-3 py-2 text-xs hover:border-[#005EB8] hover:bg-white transition-colors"
                 >
                   <span className="truncate pr-2 text-zinc-800">
@@ -576,7 +574,7 @@ export default function ScotlandPayCalculatorPage() {
                     {entry.roleName}
                   </span>
                   <span className="font-mono text-[10px] text-[#005EB8] shrink-0">
-                    Scotland →
+                    Role Guide →
                   </span>
                 </Link>
               ))}

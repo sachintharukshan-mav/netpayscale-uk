@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title:
     "NHS Job Roles & Salary Directory 2026/27: Pay Scales & Take-Home Pay for 41 Clinical Careers",
   description:
-    "Official 2026/27 NHS salary and net take-home pay directory across 41 clinical and leadership job roles (Bands 2 to 9): Nurses, Paramedics, Midwives, HCAs, Pharmacists, Physiotherapists, Radiographers, and Matrons.",
+    "2026/27 NHS salary and monthly take-home pay directory across 41 clinical and leadership roles (Bands 2–9): Nurses, Paramedics, Midwives, HCAs, ACPs, and Matrons.",
   alternates: {
     canonical: canonicalUrl,
     types: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   other: {
     "ai-summary":
-      "Official 2026/27 UK NHS Job Role Salary Directory covering 41 clinical and operational job titles across Agenda for Change Bands 2 to 9 (+3.3% uplift). Includes starting and top gross salaries, basic and unsocial hourly rates, 2015 CARE pension deductions, London Weighting (HCAS), and net monthly take-home pay.",
+      "Independent 2026/27 UK NHS Job Role Salary Directory covering 41 clinical and operational job titles across Agenda for Change Bands 2 to 9 (+3.3% uplift). Includes starting and top gross salaries, basic and unsocial hourly rates, 2015 CARE pension deductions, London Weighting (HCAS), and net monthly take-home pay.",
   },
   openGraph: {
     title:

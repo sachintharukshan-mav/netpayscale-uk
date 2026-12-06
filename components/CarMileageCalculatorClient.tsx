@@ -78,10 +78,10 @@ export function CarMileageCalculatorClient() {
     let taxAfterAnnual = 0;
     if (isScottishTax) {
       const topSlice = Math.max(0, taxableAfter - 125140);
-      const b1 = Math.min(abovePa, 2306);
-      const b2 = Math.min(Math.max(0, abovePa - 2306), 11685);
-      const b3 = Math.min(Math.max(0, abovePa - 2306 - 11685), 17101);
-      const b4 = Math.min(Math.max(0, abovePa - 2306 - 11685 - 17101), 31338);
+      const b1 = Math.min(abovePa, 3967);
+      const b2 = Math.min(Math.max(0, abovePa - 3967), 12989);
+      const b3 = Math.min(Math.max(0, abovePa - 3967 - 12989), 14136);
+      const b4 = Math.min(Math.max(0, abovePa - 3967 - 12989 - 14136), 31338);
       const b5 = Math.max(0, abovePa - (b1 + b2 + b3 + b4) - topSlice);
       taxAfterAnnual =
         b1 * 0.19 +
@@ -112,14 +112,14 @@ export function CarMileageCalculatorClient() {
     const niSavedMonthly =
       (baseline.nationalInsurance.annual - niAfterAnnual) / 12;
 
-    // Student Loan after sacrifice
+    // Student Loan after sacrifice (2026/27 thresholds)
     let slAfterAnnual = 0;
-    if (studentLoan === "plan1" && grossAfter > 24990) {
-      slAfterAnnual = (grossAfter - 24990) * 0.09;
-    } else if (studentLoan === "plan2" && grossAfter > 27295) {
-      slAfterAnnual = (grossAfter - 27295) * 0.09;
-    } else if (studentLoan === "plan4" && grossAfter > 31395) {
-      slAfterAnnual = (grossAfter - 31395) * 0.09;
+    if (studentLoan === "plan1" && grossAfter > 26900) {
+      slAfterAnnual = (grossAfter - 26900) * 0.09;
+    } else if (studentLoan === "plan2" && grossAfter > 29385) {
+      slAfterAnnual = (grossAfter - 29385) * 0.09;
+    } else if (studentLoan === "plan4" && grossAfter > 33795) {
+      slAfterAnnual = (grossAfter - 33795) * 0.09;
     } else if (studentLoan === "plan5" && grossAfter > 25000) {
       slAfterAnnual = (grossAfter - 25000) * 0.09;
     } else if (studentLoan === "postgrad" && grossAfter > 21000) {

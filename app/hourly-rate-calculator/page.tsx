@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title:
     "NHS Hourly Pay Rates 2026/27 (Bands 2 to 9): Basic, Night, Sunday, Overtime & Bank Chart",
   description:
-    "Official 2026/27 NHS Agenda for Change hourly rates across every spine point from Band 2 (£12.92/hr) to Band 9 (£66.37/hr). Compare basic, night (+44%/+30%), Sunday (+88%/+60%), overtime (1.5x), Scotland 35h, and Bank (+12.07% WTR) hourly pay.",
+    "2026/27 NHS Agenda for Change hourly rates from Band 2 (£12.92/hr) to Band 9 (£66.37/hr): basic, night (+41%/+35%/+30%), Sunday (+83%/+69%/+60%), and Bank rates.",
   alternates: {
     canonical: "https://netpayscale.uk/hourly-rate-calculator/",
     types: {

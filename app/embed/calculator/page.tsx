@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { EmbedCalculatorClient } from "@/components/EmbedCalculatorClient";
 
 export const metadata: Metadata = {
-  title: "NHS Salary Calculator 2026/27 (Embed Widget) | NetPayScale UK",
+  title: "NHS Salary Calculator 2026/27 (Embed Widget)",
   description:
-    "Official 2026/27 NHS Agenda for Change take-home pay calculator widget. Provided by NetPayScale UK.",
+    "Independent 2026/27 NHS Agenda for Change take-home pay calculator widget by NetPayScale UK.",
   robots: {
     index: false,
     follow: true,

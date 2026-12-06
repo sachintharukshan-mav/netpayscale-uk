@@ -1699,7 +1699,6 @@ const coreUrls = [
   { loc: `${SITE.url}/embed/`, priority: "0.90", changefreq: "weekly" },
   { loc: `${SITE.url}/trusts/`, priority: "0.90", changefreq: "weekly" },
   { loc: `${SITE.url}/roles/`, priority: "0.95", changefreq: "weekly" },
-  { loc: `${SITE.url}/calculator/`, priority: "0.90", changefreq: "weekly" },
   { loc: `${SITE.url}/scotland-pay-calculator/`, priority: "0.95", changefreq: "weekly" },
   { loc: `${SITE.url}/part-time-pay-calculator/`, priority: "0.95", changefreq: "weekly" },
   { loc: `${SITE.url}/hourly-rate-calculator/`, priority: "0.95", changefreq: "weekly" },
