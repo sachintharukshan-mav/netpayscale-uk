@@ -1681,7 +1681,7 @@ fs.writeFileSync(path.join(PUBLIC_DIR, "robots.txt"), robotsTxt, "utf8");
 // ---------------------------------------------------------------------------
 // XML Segmented Sitemaps Generation (Core, Bands, Trusts, Roles, Index)
 // ---------------------------------------------------------------------------
-const buildDate = "2026-11-10";
+const buildDate = "2026-12-06";
 
 const coreUrls = [
   { loc: `${SITE.url}/`, priority: "1.0", changefreq: "daily" },

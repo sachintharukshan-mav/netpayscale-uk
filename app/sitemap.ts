@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://netpayscale.uk";
   const roleHubs = getAllRoleHubs();
-  const buildDate = new Date("2026-11-10T00:00:00.000Z");
+  const buildDate = new Date("2026-12-06T00:00:00.000Z");
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

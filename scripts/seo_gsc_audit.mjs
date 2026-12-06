@@ -414,46 +414,22 @@ for (const rSlug of allRoleSlugs) {
 assert(roleSchemaPassCount === 41, `All 41 Role Pillar Pages pass canonical, Occupation + FAQPage + BreadcrumbList schema, Position 0 Direct Answer, WhatsApp widget & Markdown twin checks (passed: ${roleSchemaPassCount}/41)`);
 assert(roleDoubleHrCount === 0, `Zero /hr/hr formatting errors across all 41 Role Pillar Pages (actual: ${roleDoubleHrCount})`);
 
-// 4. Sample pSEO Pages Audit (Canonical, OpenGraph, BreadcrumbList, Occupation, AEO Direct Answer, Multi-Step Matrix)
-const sampleSlugs = [
-  'band-5-nurse-salary-inner-london',
-  'band-6-senior-paramedic-salary-scotland',
-  'band-7-clinical-manager-salary-manchester',
-  'band-8a-matron-salary-inner-london',
-  'band-2-healthcare-assistant-salary-birmingham'
-];
+// 4. Retired /calculator/* Spokes Verification (301 consolidated via functions/_middleware.js)
+console.log('\n--- Verifying Retired /calculator/* Spokes & Edge 301 Consolidation ---');
+const calcDir = path.join(outDir, 'calculator');
+assert(!fs.existsSync(calcDir), 'Retired /calculator/* static directory is excluded from out/ build');
+const middlewarePath = path.resolve(process.cwd(), 'functions', '_middleware.js');
+assert(fs.existsSync(middlewarePath), 'functions/_middleware.js exists for edge 301 redirects');
+const middlewareCode = fs.readFileSync(middlewarePath, 'utf8');
+assert(middlewareCode.includes('resolveCalculatorRedirect') && middlewareCode.includes('/roles/${roleSlug}/'), 'functions/_middleware.js 301-redirects /calculator/* spokes to canonical /roles/<roleSlug>/ pages');
 
-for (const slug of sampleSlugs) {
-  const pagePath = path.join(outDir, 'calculator', slug, 'index.html');
-  assert(fs.existsSync(pagePath), `Page exists: /calculator/${slug}/index.html`);
-  if (!fs.existsSync(pagePath)) continue;
-
-  const pageHtml = fs.readFileSync(pagePath, 'utf8');
-  const expectedCanonical = `https://netpayscale.uk/calculator/${slug}/`;
-  
-  const pageCanonical = pageHtml.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i) || pageHtml.match(/<link[^>]+href="([^"]+)"[^>]+rel="canonical"/i);
-  assert(pageCanonical && pageCanonical[1] === expectedCanonical, `Page /${slug}/ has exact self-referential canonical (actual: ${pageCanonical ? pageCanonical[1] : 'NONE'})`);
-
-  const pageOgUrl = pageHtml.match(/<meta[^>]+property="og:url"[^>]+content="([^"]+)"/i) || pageHtml.match(/<meta[^>]+content="([^"]+)"[^>]+property="og:url"/i);
-  assert(pageOgUrl && pageOgUrl[1] === expectedCanonical, `Page /${slug}/ has matching og:url (actual: ${pageOgUrl ? pageOgUrl[1] : 'NONE'})`);
-
-  assert(pageHtml.includes('"@type":"BreadcrumbList"'), `Page /${slug}/ contains BreadcrumbList schema`);
-  assert(pageHtml.includes('"@type":"Occupation"'), `Page /${slug}/ contains Occupation schema`);
-  assert(pageHtml.includes('"@type":"FAQPage"'), `Page /${slug}/ contains FAQPage schema`);
-  assert(pageHtml.includes('Direct Answer · 2026/27 Official Benchmark'), `Page /${slug}/ contains AEO Direct Answer executive block`);
-  assert(pageHtml.includes('data-share-widget="whatsapp-copy-breakdown"'), `Page /${slug}/ contains 1-Tap WhatsApp / Copy Breakdown widget`);
-  assert(pageHtml.includes('Full-Time, Part-Time Pro-Rata &amp; Night Shift Take-Home Matrix'), `Page /${slug}/ contains Phase 2 Working Pattern & Shift Matrix`);
-  assert(pageHtml.includes('Real Purchasing Power &amp; Rent Affordability'), `Page /${slug}/ contains Regional ONS Rent Affordability & Disposable Pay Table`);
-  assert(pageHtml.includes('Major NHS Hospital Trusts Recruiting'), `Page /${slug}/ contains Local NHS Hospital Trusts Directory Section`);
-  assert(pageHtml.includes('Statutory Provenance &amp; Audit Trail'), `Page /${slug}/ contains YMYL Statutory E-E-A-T Provenance Block`);
-}
-
-// 5. Check Internal Link consistency
-console.log('\n--- Checking Internal Links for Trailing Slash Compliance ---');
+// 5. Check Internal Link consistency & zero links to retired /calculator/* spokes
+console.log('\n--- Checking Internal Links for Trailing Slash & Zero Retired Spoke Links ---');
 let internalLinksChecked = 0;
 let internalLinksNonCompliant = 0;
 
 const hrefMatches = [...homeHtml.matchAll(/href="(\/(?:calculator|bands|roles)\/[^"#]*)"/g)].map(m => m[1]);
+const retiredHomeLinks = hrefMatches.filter(h => h.startsWith('/calculator/'));
 for (const href of hrefMatches) {
   internalLinksChecked++;
   if (!href.endsWith('/')) {
@@ -462,69 +438,18 @@ for (const href of hrefMatches) {
   }
 }
 
-assert(internalLinksNonCompliant === 0, `All internal calculator & band hub links on homepage use trailing slash (checked: ${internalLinksChecked}, non-compliant: ${internalLinksNonCompliant})`);
+assert(internalLinksNonCompliant === 0, `All internal band & role hub links on homepage use trailing slash (checked: ${internalLinksChecked}, non-compliant: ${internalLinksNonCompliant})`);
+assert(retiredHomeLinks.length === 0, `Zero links to retired /calculator/* pages on homepage (actual: ${retiredHomeLinks.length})`);
 
-// 6. Full 490-Page Internal Cross-Linking Mesh & Zero-Orphan Graph Verification
-console.log('\n--- Auditing Complete 490-Page Internal Cross-Linking Graph ---');
-const calcDir = path.join(outDir, 'calculator');
-const allSlugs = fs.readdirSync(calcDir).filter(f => fs.statSync(path.join(calcDir, f)).isDirectory());
-const slugSet = new Set(allSlugs);
-const inDegree = new Map(allSlugs.map(s => [s, 0]));
-
-// Count links from homepage and Band Hubs
-for (const href of hrefMatches) {
-  const m = href.match(/^\/calculator\/([^/]+)\/$/);
-  if (m && inDegree.has(m[1])) {
-    inDegree.set(m[1], inDegree.get(m[1]) + 1);
-  }
-}
-
+let retiredBandLinks = 0;
 for (const bSlug of bandSlugs) {
   const bPath = path.join(outDir, 'bands', bSlug, 'index.html');
   if (fs.existsSync(bPath)) {
     const bHtml = fs.readFileSync(bPath, 'utf8');
-    const bLinks = [...bHtml.matchAll(/href="(\/calculator\/[^"#]+)"/g)].map(m => m[1]);
-    for (const l of bLinks) {
-      const m = l.match(/^\/calculator\/([^/]+)\/$/);
-      if (m && inDegree.has(m[1])) {
-        inDegree.set(m[1], inDegree.get(m[1]) + 1);
-      }
-    }
+    retiredBandLinks += [...bHtml.matchAll(/href="(\/calculator\/[^"#]*)"/g)].length;
   }
 }
-
-let totalCrossLinks = 0;
-let brokenCrossLinks = 0;
-let nonTrailingCrossLinks = 0;
-
-for (const slug of allSlugs) {
-  const pHtml = fs.readFileSync(path.join(calcDir, slug, 'index.html'), 'utf8');
-  const links = [...pHtml.matchAll(/href="(\/calculator\/[^"#]+)"/g)].map(m => m[1]);
-  for (const l of links) {
-    totalCrossLinks++;
-    if (!l.endsWith('/')) {
-      nonTrailingCrossLinks++;
-      continue;
-    }
-    const m = l.match(/^\/calculator\/([^/]+)\/$/);
-    if (!m || !slugSet.has(m[1])) {
-      brokenCrossLinks++;
-    } else if (m[1] !== slug) {
-      inDegree.set(m[1], inDegree.get(m[1]) + 1);
-    }
-  }
-}
-
-const degrees = [...inDegree.values()];
-const orphanCount = degrees.filter(d => d === 0).length;
-const minInDegree = Math.min(...degrees);
-const maxInDegree = Math.max(...degrees);
-const avgInDegree = (degrees.reduce((a, b) => a + b, 0) / degrees.length).toFixed(1);
-
-assert(allSlugs.length === 490, `All 490 pSEO static directories exist (actual: ${allSlugs.length})`);
-assert(brokenCrossLinks === 0, `Zero broken internal cross-links across all 490 pages (checked: ${totalCrossLinks}, broken: ${brokenCrossLinks})`);
-assert(nonTrailingCrossLinks === 0, `100% of cross-links across all 490 pages use trailing slash (non-compliant: ${nonTrailingCrossLinks})`);
-assert(orphanCount === 0, `Zero Orphan Pages across all 490 routes (orphans: ${orphanCount}, min incoming links: ${minInDegree}, max: ${maxInDegree}, avg: ${avgInDegree})`);
+assert(retiredBandLinks === 0, `Zero links to retired /calculator/* pages across all 11 Band Hubs (actual: ${retiredBandLinks})`);
 
 console.log(`\n=== AUDIT SUMMARY: Passed: ${passed}, Warnings: ${warnings}, Failures: ${errors} ===`);
 process.exit(errors > 0 ? 1 : 0);
